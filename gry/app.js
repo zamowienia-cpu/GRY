@@ -27,7 +27,10 @@ const titles = {
   memory: "Memory",
   count: "Policz obrazki",
   letter: "Pierwsza litera",
-  odd: "Co tu nie pasuje?"
+  odd: "Co tu nie pasuje?",
+  math: "Matematyczna misja",
+  sequence: "Detektyw wzorów",
+  cipher: "Łamacze szyfrów"
 };
 const settings = {};
 let moves;
@@ -107,7 +110,11 @@ function start(mode, focus = true) {
   const level = settings[mode] || "easy";
   get("difficulty").value = level;
   const size = mode === "memory" ? (level === "hard" ? 6 : 3) : (level === "hard" ? 6 : 4);
-  order = shuffled(items).slice(0, size);
+  const createPuzzle = puzzleGenerators[mode];
+  order = createPuzzle
+    ? createPuzzle(size, level === "hard")
+    : shuffled(items).slice(0, size);
+  get("puzzle-clue").hidden = true;
   get("home").hidden = true;
   get("play").hidden = false;
   get("game-title").textContent = titles[mode];
@@ -179,8 +186,12 @@ function question(target, hard) {
 }
 
 function showQuestion() {
-  const { prompt, example, options } = question(order[round], get("difficulty").value === "hard");
+  const { prompt, example, options, clue, explanation } = puzzleGenerators[game]
+    ? order[round]
+    : question(order[round], get("difficulty").value === "hard");
   get("prompt").textContent = prompt;
+  get("puzzle-clue").textContent = clue || "";
+  get("puzzle-clue").hidden = !clue;
   get("progress").textContent = "Runda " + (round + 1) + " z " + order.length;
   get("feedback").textContent = "";
   advance.hidden = true;
@@ -192,7 +203,7 @@ function showQuestion() {
     span.setAttribute("aria-label", game === "count" ? "Obrazek" : item.photo ? "Zdjęcie karty" : item.emoji);
     return span;
   }));
-  get("listen").onclick = () => say(prompt);
+  get("listen").onclick = () => say(clue ? prompt + ". " + clue : prompt);
   let retried = false;
   const choices = options.map(option => {
     const card = button(option.label);
@@ -215,6 +226,7 @@ function showQuestion() {
       get("feedback").textContent = finished
         ? "Brawo! Skuteczność za pierwszym razem: " + score + " z " + order.length + "."
         : "Brawo! Dobra odpowiedź.";
+      if (explanation) get("feedback").textContent += " " + explanation;
       if (finished) completeRun();
       advance.textContent = finished ? "Zagraj jeszcze raz" : "Następna runda";
       advance.onclick = () => {

@@ -1,12 +1,18 @@
 # Fabryka gier
 
-Pięć prostych gier edukacyjnych po polsku, każda w dwóch poziomach trudności.
+Osiem gier edukacyjnych po polsku, każda w dwóch poziomach trudności.
 
 - **Znajdź obrazek** – dopasuj obrazek do nazwy lub nazwę do obrazka.
 - **Memory** – odkryj trzy lub sześć par. Gra liczy próby i znalezione pary.
 - **Policz obrazki** – policz elementy i wskaż odpowiednią liczbę.
 - **Pierwsza litera** – wybierz pierwszą literę nazwy.
 - **Co tu nie pasuje?** – wskaż inny obrazek.
+
+Dla graczy w wieku 10–12 lat:
+
+- **Matematyczna misja** – kolejność działań, ułamki, pola, równania, procenty i liczby ujemne.
+- **Detektyw wzorów** – odkryj regułę ciągu i wskaż kolejną liczbę.
+- **Łamacze szyfrów** – odszyfruj słowa, cofając litery w alfabecie, także z nazw kart.
 
 W panelu **Moje obrazki** można edytować nazwy sześciu kart oraz dodawać i usuwać zdjęcia używane w grach. Zmiany zapisują się w pamięci lokalnej przeglądarki. Ustawienia trzech kart z poprzedniej wersji są odczytywane automatycznie pod tym samym adresem witryny. Przycisk **Posłuchaj** korzysta z głosu dostępnego w przeglądarce lub systemie.
 

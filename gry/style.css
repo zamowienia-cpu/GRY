@@ -132,3 +132,14 @@ dialog h2 + p { margin-top: 8px; }
   .brand { gap: .35rem; font-size: .95rem; }
   .brand img { width: 33px; height: 46px; }
 }
+#puzzle-clue {
+  max-width: 650px;
+  margin: 12px auto 0;
+  padding: 12px;
+  border-radius: 12px;
+  background: #f1e7ff;
+  color: #331d59;
+  font-size: clamp(1rem, 3vw, 1.35rem);
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}

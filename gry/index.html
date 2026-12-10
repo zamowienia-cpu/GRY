@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fff9ee">
   <title>Fabryka Gier · Fajna Fabryka</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script src="challenges.js" defer></script>
+  <script src="app.js?v=4" defer></script>
 </head>
 <body>
   <header class="top">
@@ -23,7 +24,7 @@
       <div class="hero">
         <div>
           <h1>Fabryka<br><em>gier.</em></h1>
-          <p>Małe gry dla małych odkrywców.<br>Wybierz grę i baw się po swojemu!</p>
+          <p>Gry dla małych i dużych odkrywców.<br>Wybierz grę i baw się po swojemu!</p>
         </div>
         <div class="art" aria-hidden="true">
           <span class="star one">✦</span><span class="star two">✧</span>
@@ -58,6 +59,24 @@
           <span class="arrow" aria-hidden="true">↗</span>
         </button>
       </div>
+      <h2>Wyzwania dla 10–12 lat</h2>
+      <div class="games">
+        <button class="game sky" data-game="math">
+          <span class="game-icon" aria-hidden="true">🧮</span>
+          <span><strong>Matematyczna misja</strong><small>Rozwiąż działania, ułamki i równania.</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="game mint" data-game="sequence">
+          <span class="game-icon" aria-hidden="true">🧠</span>
+          <span><strong>Detektyw wzorów</strong><small>Odkryj regułę ukrytą w ciągu liczb.</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="game lilac" data-game="cipher">
+          <span class="game-icon" aria-hidden="true">🔐</span>
+          <span><strong>Łamacze szyfrów</strong><small>Odszyfruj słowa zapisane tajnym kodem.</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </button>
+      </div>
     </section>
     <section id="play" hidden>
       <button id="back" class="outline">← Wróć do gier</button>
@@ -70,6 +89,7 @@
         </div>
         <p id="progress"></p>
         <p id="prompt"></p>
+        <p id="puzzle-clue" hidden></p>
         <div id="example" hidden></div>
         <div id="cards"></div>
         <p id="feedback" role="status"></p>
