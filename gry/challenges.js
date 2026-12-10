@@ -4,7 +4,12 @@ const puzzleGenerators = {
   math: mathPuzzles,
   sequence: sequencePuzzles,
   cipher: cipherPuzzles,
-  cases: casePuzzles
+  cases: casePuzzles,
+  addition: (size, hard) => arithmeticPuzzles(size, hard, ["add", "subtract"]),
+  times: (size, hard) => arithmeticPuzzles(size, hard, ["multiply", "divide"]),
+  equations: (size, hard) => arithmeticPuzzles(size, hard, ["equation"]),
+  powers: (size, hard) => arithmeticPuzzles(size, hard, ["square", "root"]),
+  order: (size, hard) => shuffledRounds(["order", "fraction"], size).map(type => mathPuzzle(type, hard))
 };
 
 function randomInt(min, max) {
@@ -255,5 +260,40 @@ function casePuzzles(size, hard) {
       example: [],
       options: shuffled([answer, ...others]).map(value => choice(value, value, null, value === answer))
     };
+  });
+}
+
+function arithmeticPuzzles(size, hard, types) {
+  return shuffledRounds(types, size).map(type => {
+    const a = randomInt(2, hard ? 10 : 6);
+    const b = randomInt(2, hard ? 10 : 6);
+    const limit = hard ? 100 : 30;
+    const sumOrDifference = randomInt(12, limit);
+    const term = randomInt(2, sumOrDifference - 2);
+    switch (type) {
+      case "add":
+        return numericPuzzle("Oblicz sumę.", `${term} + ${sumOrDifference - term}`, sumOrDifference,
+          [sumOrDifference - 1, sumOrDifference + 1, sumOrDifference - 2], `Suma wynosi ${sumOrDifference}.`);
+      case "subtract":
+        return numericPuzzle("Oblicz różnicę.", `${sumOrDifference} − ${term}`, sumOrDifference - term,
+          [term, sumOrDifference - term + 10, sumOrDifference - term - 1], "Odejmij drugą liczbę od pierwszej.");
+      case "multiply":
+        return numericPuzzle("Oblicz iloczyn.", `${a} × ${b}`, a * b,
+          [a * b + a, a * b - a, a * b + b], `${a} razy po ${b} daje ${a * b}.`);
+      case "divide":
+        return numericPuzzle("Oblicz iloraz.", `${a * b} ÷ ${a}`, b, [a, b - 1, b + 1], `Sprawdzenie: ${b} × ${a} = ${a * b}.`);
+      case "equation": {
+        const x = hard ? -b : b;
+        const right = a * x + term;
+        return numericPuzzle("Rozwiąż równanie.", `${a}x + ${term} = ${right}`, x,
+          [x + a, -x, x - 1], `Po odjęciu ${term} otrzymasz ${a}x = ${a * x}. Podziel obie strony przez ${a}.`);
+      }
+      case "square":
+        return numericPuzzle("Oblicz kwadrat liczby.", `${a}²`, a ** 2,
+          [a * 2, (a + 1) ** 2, (a - 1) ** 2], `${a}² to ${a} × ${a}.`);
+      default:
+        return numericPuzzle("Oblicz pierwiastek kwadratowy.", `√${a ** 2}`, a,
+          [a + 1, a - 1, a ** 2], `${a} × ${a} = ${a ** 2}.`);
+    }
   });
 }

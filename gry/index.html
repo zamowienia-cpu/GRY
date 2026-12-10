@@ -5,15 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fff9ee">
   <title>Fabryka Gier – gry edukacyjne dla dzieci online | Fajna Fabryka</title>
-  <meta name="description" content="Zagraj w dziewięć polskich gier edukacyjnych dla dzieci. Memory, liczenie, przypadki, matematyka i zagadki logiczne z rankingiem czasowym online.">
+  <meta name="description" content="Zagraj w łamigłówki, memory, labirynt i gry zręcznościowe albo wybierz szkolne gry edukacyjne według klasy. Rywalizuj w rankingu online.">
   <link rel="canonical" href="https://fajnafabryka.pl/gry/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Fabryka Gier – gry edukacyjne dla dzieci online | Fajna Fabryka">
-  <meta property="og:description" content="Zagraj w dziewięć polskich gier edukacyjnych dla dzieci. Memory, liczenie, przypadki, matematyka i zagadki logiczne z rankingiem czasowym online.">
+  <meta property="og:description" content="Zagraj w łamigłówki, memory, labirynt i gry zręcznościowe albo wybierz szkolne gry edukacyjne według klasy. Rywalizuj w rankingu online.">
   <meta property="og:url" content="https://fajnafabryka.pl/gry/">
-  <link rel="stylesheet" href="style.css?v=7">
-  <script src="challenges.js?v=7" defer></script>
-  <script src="app.js?v=7" defer></script>
+  <link rel="stylesheet" href="style.css?v=8">
+  <script src="challenges.js?v=8" defer></script>
+  <script src="arcade.js?v=8" defer></script>
+  <script src="app.js?v=8" defer></script>
 </head>
 <body>
   <header class="top">
@@ -37,39 +38,17 @@
           <span class="sticker fox">🦊</span><span class="sticker pear">🍐</span><span class="sticker ball">⚽</span>
         </div>
       </div>
-      <h2>W co dziś gramy?</h2>
-      <div class="games">
-        <button class="game mint" data-game="find">
-          <span class="game-icon" aria-hidden="true">🔎</span>
-          <span><strong>Znajdź obrazek</strong><small>Połącz nazwę z obrazkiem.</small></span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </button>
-        <button class="game lilac" data-game="memory">
-          <span class="game-icon" aria-hidden="true">🧩</span>
-          <span><strong>Memory</strong><small>Odkrywaj karty i łącz je w pary.</small></span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </button>
-        <button class="game peach" data-game="count">
-          <span class="game-icon" aria-hidden="true">🔢</span>
-          <span><strong>Policz obrazki</strong><small>Sprawdź, ile ich jest.</small></span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </button>
-        <button class="game sky" data-game="letter">
-          <span class="game-icon" aria-hidden="true">🔤</span>
-          <span><strong>Pierwsza litera</strong><small>Od jakiej litery zaczyna się nazwa?</small></span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </button>
+      <nav class="catalog-nav" aria-label="Działy gier">
+        <a class="primary" href="#dla-mozgu">Gry dobre dla mózgu</a>
+        <a class="outline" href="#edukacyjne">Gry edukacyjne</a>
+      </nav>
+      <section id="dla-mozgu" aria-labelledby="brain-title">
+        <h2 id="brain-title">Gry dobre dla mózgu</h2>
+        <h3>Łamigłówki</h3>
+        <div class="games">
         <button class="game lemon" data-game="odd">
           <span class="game-icon" aria-hidden="true">👀</span>
           <span><strong>Co tu nie pasuje?</strong><small>Wskaż obrazek, który jest inny.</small></span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </button>
-      </div>
-      <h2>Wyzwania dla 10–12 lat</h2>
-      <div class="games">
-        <button class="game sky" data-game="math">
-          <span class="game-icon" aria-hidden="true">🧮</span>
-          <span><strong>Matematyczna misja</strong><small>Rozwiąż działania, ułamki i równania.</small></span>
           <span class="arrow" aria-hidden="true">↗</span>
         </button>
         <button class="game mint" data-game="sequence">
@@ -82,12 +61,120 @@
           <span><strong>Łamacze szyfrów</strong><small>Odszyfruj słowa zapisane tajnym kodem.</small></span>
           <span class="arrow" aria-hidden="true">↗</span>
         </button>
-        <button class="game peach" data-game="cases">
-          <span class="game-icon" aria-hidden="true">✍️</span>
-          <span><strong>Mistrz przypadków</strong><small>Wybierz formę rzeczownika, która pasuje do zdania.</small></span>
+        </div>
+        <h3>Memory</h3>
+        <div class="games">
+        <button class="game lilac" data-game="memory">
+          <span class="game-icon" aria-hidden="true">🧩</span>
+          <span><strong>Memory</strong><small>Odkrywaj karty i łącz je w pary.</small></span>
           <span class="arrow" aria-hidden="true">↗</span>
         </button>
-      </div>
+        </div>
+        <h3>Labirynty</h3>
+        <div class="games">
+        <button class="game sky" data-game="maze">
+          <span class="game-icon" aria-hidden="true">🧭</span>
+          <span><strong>Labirynt</strong><small>Znajdź drogę do mety.</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </button>
+        </div>
+        <h3>Gry zręcznościowe</h3>
+        <div class="games">
+        <button class="game peach" data-game="reflex">
+          <span class="game-icon" aria-hidden="true">⭐</span>
+          <span><strong>Złap gwiazdę</strong><small>Trafiaj w gwiazdy pojawiające się na planszy.</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </button>
+        </div>
+      </section>
+      <section id="edukacyjne" aria-labelledby="school-title">
+        <h2 id="school-title">Gry edukacyjne</h2>
+        <p>Wybierz klasę szkoły podstawowej i temat do powtórki.</p>
+        <nav class="class-nav" aria-label="Klasy szkoły podstawowej">
+          <a class="outline" href="#klasa-1">Klasa 1</a>
+          <a class="outline" href="#klasa-2">Klasa 2</a>
+          <a class="outline" href="#klasa-3">Klasa 3</a>
+          <a class="outline" href="#klasa-4">Klasa 4</a>
+          <a class="outline" href="#klasa-5">Klasa 5</a>
+          <a class="outline" href="#klasa-6">Klasa 6</a>
+          <a class="outline" href="#klasa-7">Klasa 7</a>
+          <a class="outline" href="#klasa-8">Klasa 8</a>
+        </nav>
+        <h3 id="klasa-1">Klasa 1</h3>
+        <div class="games">
+        <button class="game peach" data-game="count">
+          <span class="game-icon" aria-hidden="true">🔢</span>
+          <span><strong>Policz obrazki</strong><small>Matematyka · Liczenie przedmiotów.</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="game sky" data-game="letter">
+          <span class="game-icon" aria-hidden="true">🔤</span>
+          <span><strong>Pierwsza litera</strong><small>Polski · Pierwsza litera wyrazu.</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="game mint" data-game="find">
+          <span class="game-icon" aria-hidden="true">🔎</span>
+          <span><strong>Znajdź obrazek</strong><small>Polski · Czytanie prostych wyrazów.</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </button>
+        </div>
+        <h3 id="klasa-2">Klasa 2</h3>
+        <div class="games">
+        <button class="game mint" data-game="addition">
+          <span class="game-icon" aria-hidden="true">➕</span>
+          <span><strong>Dodawanie i odejmowanie</strong><small>Matematyka · Liczenie w pamięci w zakresie 100.</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </button>
+        </div>
+        <h3 id="klasa-3">Klasa 3</h3>
+        <div class="games">
+        <button class="game lilac" data-game="times">
+          <span class="game-icon" aria-hidden="true">✖️</span>
+          <span><strong>Tabliczka mnożenia</strong><small>Matematyka · Mnożenie i dzielenie w zakresie 100.</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </button>
+        </div>
+        <h3 id="klasa-4">Klasa 4</h3>
+        <div class="games">
+        <button class="game sky" data-game="order">
+          <span class="game-icon" aria-hidden="true">🧮</span>
+          <span><strong>Kolejność działań</strong><small>Matematyka · Nawiasy, mnożenie i ułamki.</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </button>
+        </div>
+        <h3 id="klasa-5">Klasa 5</h3>
+        <div class="games">
+        <button class="game peach" data-game="cases">
+          <span class="game-icon" aria-hidden="true">✍️</span>
+          <span><strong>Mistrz przypadków</strong><small>Polski · Odmiana rzeczownika przez przypadki.</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </button>
+        </div>
+        <h3 id="klasa-6">Klasa 6</h3>
+        <div class="games">
+        <button class="game sky" data-game="math">
+          <span class="game-icon" aria-hidden="true">🧮</span>
+          <span><strong>Matematyczna misja</strong><small>Matematyka · Powtórka ułamków, pól i działań.</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </button>
+        </div>
+        <h3 id="klasa-7">Klasa 7</h3>
+        <div class="games">
+        <button class="game sky" data-game="equations">
+          <span class="game-icon" aria-hidden="true">⚖️</span>
+          <span><strong>Równania z x</strong><small>Matematyka · Równania z jedną niewiadomą.</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </button>
+        </div>
+        <h3 id="klasa-8">Klasa 8</h3>
+        <div class="games">
+        <button class="game mint" data-game="powers">
+          <span class="game-icon" aria-hidden="true">²</span>
+          <span><strong>Potęgi i pierwiastki</strong><small>Matematyka · Kwadraty i pierwiastki kwadratowe.</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </button>
+        </div>
+      </section>
       <nav class="game-guides" aria-labelledby="guides-title">
         <h2 id="guides-title">Zasady gier i czego uczą</h2>
         <ul>
@@ -100,6 +187,13 @@
           <li><a href="detektyw-wzorow/">Detektyw wzorów</a></li>
           <li><a href="lamacze-szyfrow/">Łamacze szyfrów</a></li>
           <li><a href="mistrz-przypadkow/">Mistrz przypadków</a></li>
+          <li><a href="labirynt/">Labirynt</a></li>
+          <li><a href="zlap-gwiazde/">Złap gwiazdę</a></li>
+          <li><a href="dodawanie-i-odejmowanie/">Dodawanie i odejmowanie</a></li>
+          <li><a href="tabliczka-mnozenia/">Tabliczka mnożenia</a></li>
+          <li><a href="rownania-z-x/">Równania z x</a></li>
+          <li><a href="potegi-i-pierwiastki/">Potęgi i pierwiastki</a></li>
+          <li><a href="kolejnosc-dzialan/">Kolejność działań</a></li>
         </ul>
       </nav>
     </section>
@@ -117,6 +211,7 @@
         <p id="puzzle-clue" hidden></p>
         <div id="example" hidden></div>
         <div id="cards"></div>
+        <div id="arcade" hidden></div>
         <p id="feedback" role="status"></p>
         <section id="result" class="result" aria-labelledby="result-time" hidden>
           <h2 id="result-time"></h2>

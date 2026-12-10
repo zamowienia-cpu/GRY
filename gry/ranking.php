@@ -5,7 +5,8 @@ header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 
-const GAMES = ['find', 'memory', 'count', 'letter', 'odd', 'math', 'sequence', 'cipher', 'cases'];
+const GAMES = ['find', 'memory', 'count', 'letter', 'odd', 'math', 'sequence', 'cipher', 'cases',
+    'maze', 'reflex', 'addition', 'times', 'equations', 'powers', 'order'];
 const SESSION_LIMIT = 12;
 const RUN_LIFETIME = 7200;
 

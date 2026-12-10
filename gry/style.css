@@ -153,3 +153,16 @@ dialog h2 + p { margin-top: 8px; }
 .game-guide p { margin-top: 10px; line-height: 1.6; }
 .game-guide a, .top a.outline { text-decoration: none; }
 .guide-play { display: inline-block; margin-top: 20px; }
+.catalog-nav, .class-nav { display: flex; flex-wrap: wrap; gap: .55rem; margin-block: 20px; }
+.catalog-nav a, .class-nav a { text-decoration: none; }
+#dla-mozgu h3, #edukacyjne h3 { margin: 24px 0 10px; }
+#edukacyjne h3 { scroll-margin-block-start: 14px; }
+#arcade { margin: 18px auto 0; max-width: 430px; }
+.maze-grid, .target-grid { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); gap: 3px; }
+.maze-cell, .target-cell { aspect-ratio: 1; display: grid; place-items: center; border-radius: 6px; background: #e8d9ff; }
+.maze-wall { background: #443064; }
+.maze-cell { background: #e8d9ff; font-size: clamp(.85rem, 3.2vw, 1.5rem); }
+.maze-cell.maze-wall { background: #443064; }
+.maze-controls { display: flex; justify-content: center; gap: .25rem; margin-top: 10px; }
+.target-cell { border: 1px solid #827490; }
+.target-cell.goal { background: #ffdd7d; font-size: clamp(1.1rem, 4vw, 1.8rem); }

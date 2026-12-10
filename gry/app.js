@@ -32,7 +32,14 @@ const titles = {
   math: "Matematyczna misja",
   sequence: "Detektyw wzorów",
   cipher: "Łamacze szyfrów",
-  cases: "Mistrz przypadków"
+  cases: "Mistrz przypadków",
+  maze: "Labirynt",
+  reflex: "Złap gwiazdę",
+  addition: "Dodawanie i odejmowanie",
+  times: "Tabliczka mnożenia",
+  equations: "Równania z x",
+  powers: "Potęgi i pierwiastki",
+  order: "Kolejność działań"
 };
 const settings = {};
 let moves;
@@ -144,8 +151,13 @@ function start(mode, focus = true) {
   get("find-mode").hidden = mode !== "find";
   get("listen").hidden = mode === "memory" || !("speechSynthesis" in window);
   get("example").hidden = true;
+  get("arcade").replaceChildren();
+  get("arcade").hidden = !Object.hasOwn(arcadeGames, mode);
+  cards.hidden = !get("arcade").hidden;
+  if (!get("arcade").hidden) get("listen").hidden = true;
   cards.className = mode === "memory" && level === "hard" ? "wide" : "";
-  if (mode === "memory") showMemory();
+  if (Object.hasOwn(arcadeGames, mode)) arcadeGames[mode](hard);
+  else if (mode === "memory") showMemory();
   else showQuestion();
   startedAt = performance.now();
   const configuration = { game: mode, level, direction: get("direction").value };
@@ -605,8 +617,12 @@ function editField(item, index) {
 }
 
 get("prompt").tabIndex = -1;
+let gameLauncher;
 for (const tile of document.querySelectorAll("[data-game]")) {
-  tile.onclick = () => start(tile.dataset.game);
+  tile.onclick = () => {
+    gameLauncher = tile;
+    start(tile.dataset.game);
+  };
 }
 
 get("difficulty").onchange = event => {
@@ -622,7 +638,7 @@ get("back").onclick = () => {
   game = undefined;
   get("play").hidden = true;
   get("home").hidden = false;
-  document.querySelector(`[data-game="${previous}"]`).focus();
+  (gameLauncher?.isConnected ? gameLauncher : document.querySelector(`[data-game="${previous}"]`))?.focus();
 };
 
 get("edit").onclick = () => {
