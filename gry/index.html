@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff9ee">
+  <title>Fabryka Gier · Fajna Fabryka</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="./"><span aria-hidden="true">✦</span> Fajna Fabryka</a>
+      <button id="edit" class="outline">✎ &nbsp;Moje obrazki</button>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <section id="home">
+      <div class="hero">
+        <div>
+          <h1>Fabryka<br><em>gier.</em></h1>
+          <p>Małe gry dla małych odkrywców.<br>Wybierz grę i baw się po swojemu!</p>
+        </div>
+        <div class="art" aria-hidden="true">
+          <span class="star one">✦</span><span class="star two">✧</span>
+          <span class="sticker fox">🦊</span><span class="sticker pear">🍐</span><span class="sticker ball">⚽</span>
+        </div>
+      </div>
+      <h2>W co dziś gramy?</h2>
+      <div class="games">
+        <button class="game mint" data-game="find">
+          <span class="game-icon" aria-hidden="true">🔎</span>
+          <span><strong>Znajdź obrazek</strong><small>Połącz nazwę z obrazkiem.</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="game lilac" data-game="memory">
+          <span class="game-icon" aria-hidden="true">🧩</span>
+          <span><strong>Memory</strong><small>Odkrywaj karty i łącz je w pary.</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </button>
+      </div>
+    </section>
+    <section id="play" hidden>
+      <button id="back" class="outline">← Wróć do gier</button>
+      <div class="board">
+        <h1 id="game-title" tabindex="-1"></h1>
+        <p id="prompt"></p>
+        <div id="cards"></div>
+        <p id="feedback" role="status"></p>
+        <button id="advance" class="primary" hidden></button>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">Fajna Fabryka <span aria-hidden="true">✦</span></footer>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="edit-form">
+      <h2 id="editor-title">Moje obrazki</h2>
+      <p>Zmień nazwy i dodaj własne zdjęcia. Zapisane karty zostaną w tej przeglądarce.</p>
+      <div id="fields"></div>
+      <p id="edit-status" role="status"></p>
+      <div class="actions">
+        <button type="button" class="outline" id="cancel">Anuluj</button>
+        <button class="primary" id="save">Zapisz obrazki</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
