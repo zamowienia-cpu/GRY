@@ -94,3 +94,19 @@ dialog h2 + p { margin-top: 8px; }
   .games { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .game { transition: none; } }
+.peach { background: #ffd9bf; }
+.sky { background: #d3ecff; }
+.lemon { background: #fff0ac; }
+.game-settings { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .75rem; margin-block: 16px; }
+.game-settings label { font-weight: 750; }
+.game-settings select { font: inherit; color: inherit; border: 1px solid var(--ink); background: white; border-radius: 9px; padding: 8px; }
+#progress { font-weight: 800; color: var(--purple); }
+#example { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; max-width: 420px; margin: 14px auto 0; }
+#example span { display: grid; place-items: center; width: clamp(42px, 11vw, 65px); aspect-ratio: 1; background: #fff0bd; border-radius: 10px; overflow: hidden; font-size: clamp(1.4rem, 5vw, 2.4rem); }
+#example img { width: 100%; height: 100%; object-fit: cover; }
+#cards.wide { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.card.text-card { aspect-ratio: auto; min-height: 64px; overflow-wrap: anywhere; padding: 3px; font-size: clamp(.85rem, 2.5vw, 1.65rem); font-weight: 900; }
+.card.tried { background: #ffe1d8; border-color: #9c3e3a; }
+@media (max-width: 420px) {
+  #cards.wide:has(.text-card) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

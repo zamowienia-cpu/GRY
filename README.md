@@ -1,8 +1,14 @@
 # Fabryka gier
 
-Dwie proste gry po polsku dla najmłodszych. „Znajdź obrazek” ćwiczy kojarzenie nazw z obrazkami, a „Memory” polega na odnalezieniu trzech par.
+Pięć prostych gier edukacyjnych po polsku, każda w dwóch poziomach trudności.
 
-W panelu **Moje obrazki** można edytować nazwy kart oraz dodawać i usuwać zdjęcia w obu grach. Zdjęcia są zmniejszane w przeglądarce przed zapisem. Zmiany zapisują się w pamięci lokalnej przeglądarki, bez konta i przesyłania zdjęć na serwer.
+- **Znajdź obrazek** – dopasuj obrazek do nazwy lub nazwę do obrazka.
+- **Memory** – odkryj trzy lub sześć par. Gra liczy próby i znalezione pary.
+- **Policz obrazki** – policz elementy i wskaż odpowiednią liczbę.
+- **Pierwsza litera** – wybierz pierwszą literę nazwy.
+- **Co tu nie pasuje?** – wskaż inny obrazek.
+
+W panelu **Moje obrazki** można edytować nazwy sześciu kart oraz dodawać i usuwać zdjęcia używane w grach. Zmiany zapisują się w pamięci lokalnej przeglądarki. Ustawienia trzech kart z poprzedniej wersji są odczytywane automatycznie pod tym samym adresem witryny. Przycisk **Posłuchaj** korzysta z głosu dostępnego w przeglądarce lub systemie.
 
 ## Uruchomienie lokalne
 

@@ -39,13 +39,35 @@
           <span><strong>Memory</strong><small>Odkrywaj karty i łącz je w pary.</small></span>
           <span class="arrow" aria-hidden="true">↗</span>
         </button>
+        <button class="game peach" data-game="count">
+          <span class="game-icon" aria-hidden="true">🔢</span>
+          <span><strong>Policz obrazki</strong><small>Sprawdź, ile ich jest.</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="game sky" data-game="letter">
+          <span class="game-icon" aria-hidden="true">🔤</span>
+          <span><strong>Pierwsza litera</strong><small>Od jakiej litery zaczyna się nazwa?</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="game lemon" data-game="odd">
+          <span class="game-icon" aria-hidden="true">👀</span>
+          <span><strong>Co tu nie pasuje?</strong><small>Wskaż obrazek, który jest inny.</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </button>
       </div>
     </section>
     <section id="play" hidden>
       <button id="back" class="outline">← Wróć do gier</button>
       <div class="board">
         <h1 id="game-title" tabindex="-1"></h1>
+        <div class="game-settings">
+          <label>Poziom <select id="difficulty"><option value="easy">Łatwy</option><option value="hard">Trudniejszy</option></select></label>
+          <label id="find-mode" hidden>Tryb <select id="direction"><option value="picture">Nazwa → obrazek</option><option value="word">Obrazek → nazwa</option></select></label>
+          <button type="button" class="outline" id="listen" hidden>🔊 Posłuchaj</button>
+        </div>
+        <p id="progress"></p>
         <p id="prompt"></p>
+        <div id="example" hidden></div>
         <div id="cards"></div>
         <p id="feedback" role="status"></p>
         <button id="advance" class="primary" hidden></button>

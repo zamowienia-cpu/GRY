@@ -3,7 +3,10 @@
 const defaults = [
   { name: "Lis", emoji: "🦊", photo: "" },
   { name: "Gruszka", emoji: "🍐", photo: "" },
-  { name: "Piłka", emoji: "⚽", photo: "" }
+  { name: "Piłka", emoji: "⚽", photo: "" },
+  { name: "Kot", emoji: "🐱", photo: "" },
+  { name: "Auto", emoji: "🚗", photo: "" },
+  { name: "Motyl", emoji: "🦋", photo: "" }
 ];
 const key = "fajna-fabryka-gry-obrazki-v1";
 const get = id => document.getElementById(id);
@@ -19,6 +22,16 @@ let matches;
 let timer;
 let draft;
 let pending = 0;
+const titles = {
+  find: "Znajdź obrazek",
+  memory: "Memory",
+  count: "Policz obrazki",
+  letter: "Pierwsza litera",
+  odd: "Co tu nie pasuje?"
+};
+const settings = {};
+let moves;
+let score;
 
 function loadItems() {
   try {
@@ -64,42 +77,142 @@ function button(label) {
   return element;
 }
 
+function stopAudio() {
+  window.speechSynthesis?.cancel();
+}
+
+function say(text) {
+  stopAudio();
+  const speech = new SpeechSynthesisUtterance(text);
+  speech.lang = "pl-PL";
+  speech.rate = .85;
+  window.speechSynthesis.speak(speech);
+}
+
 function start(mode, focus = true) {
   clearTimeout(timer);
   timer = undefined;
+  stopAudio();
   game = mode;
   round = 0;
-  order = shuffled(items);
+  moves = 0;
+  score = 0;
+  const level = settings[mode] || "easy";
+  get("difficulty").value = level;
+  const size = mode === "memory" ? (level === "hard" ? 6 : 3) : (level === "hard" ? 6 : 4);
+  order = shuffled(items).slice(0, size);
   get("home").hidden = true;
   get("play").hidden = false;
-  get("game-title").textContent = mode === "find" ? "Znajdź obrazek" : "Memory";
-  if (mode === "find") showQuestion();
-  else showMemory();
+  get("game-title").textContent = titles[mode];
+  get("find-mode").hidden = mode !== "find";
+  get("listen").hidden = mode === "memory" || !("speechSynthesis" in window);
+  get("example").hidden = true;
+  cards.className = mode === "memory" && level === "hard" ? "wide" : "";
+  if (mode === "memory") showMemory();
+  else showQuestion();
   if (focus) get("game-title").focus();
 }
 
+function choice(value, label, item, answer) {
+  return { value, label, item, answer };
+}
+
+function samePicture(firstItem, secondItem) {
+  return firstItem.photo
+    ? firstItem.photo === secondItem.photo
+    : !secondItem.photo && firstItem.emoji === secondItem.emoji;
+}
+
+function question(target, hard) {
+  const size = hard ? 4 : 3;
+  const distractors = shuffled(items.filter(item => item !== target));
+  if (game === "find") {
+    const byWord = get("direction").value === "word";
+    const choices = byWord
+      ? [target, ...distractors.filter(item => !samePicture(item, target)
+          && item.name.toLocaleLowerCase("pl") !== target.name.toLocaleLowerCase("pl"))]
+      : [target, ...distractors];
+    const unique = byWord
+      ? [...new Map(choices.map(item => [item.name.toLocaleLowerCase("pl"), item])).values()]
+      : choices;
+    return {
+      prompt: byWord ? "Jak nazywa się ten obrazek?" : "Który obrazek to: " + target.name + "?",
+      example: byWord ? [target] : [],
+      options: shuffled(unique.slice(0, size)).map(item => byWord
+        ? choice(item.name, item.name, null, item === target)
+        : choice("", item.photo ? "Zdjęcie " + (items.indexOf(item) + 1) : item.emoji, item, samePicture(item, target)
+          || item.name.toLocaleLowerCase("pl") === target.name.toLocaleLowerCase("pl")))
+    };
+  }
+  if (game === "count") {
+    const numbers = Array.from({ length: hard ? 9 : 5 }, (_, index) => index + 1);
+    const count = shuffled(numbers)[0];
+    const options = [count, ...shuffled(numbers.filter(number => number !== count)).slice(0, size - 1)];
+    return {
+      prompt: "Ile obrazków widzisz?",
+      example: Array(count).fill(target),
+      options: shuffled(options).map(number => choice(number, String(number), null, number === count))
+    };
+  }
+  if (game === "letter") {
+    const letter = [...target.name.normalize("NFC")][0].toLocaleUpperCase("pl");
+    const alphabet = [..."AĄBCĆDEĘFGHIJKLŁMNŃOÓPRSŚTUWYZŹŻ"];
+    const options = [letter, ...shuffled(alphabet.filter(value => value !== letter)).slice(0, size - 1)];
+    return {
+      prompt: "Pierwsza litera nazwy: " + target.name,
+      example: [target],
+      options: shuffled(options).map(value => choice(value, value, null, value === letter))
+    };
+  }
+  const odd = distractors.find(item => !samePicture(item, target))
+    || defaults.find(item => !samePicture(item, target));
+  const options = [choice("", odd.name, odd, true), ...Array.from({ length: size - 1 }, () => choice("", target.name, target, false))];
+  return { prompt: "Który obrazek jest inny?", example: [], options: shuffled(options) };
+}
+
 function showQuestion() {
-  const target = order[round];
-  get("prompt").textContent = "Który obrazek to: " + target.name + "?";
+  const { prompt, example, options } = question(order[round], get("difficulty").value === "hard");
+  get("prompt").textContent = prompt;
+  get("progress").textContent = "Runda " + (round + 1) + " z " + order.length;
   get("feedback").textContent = "";
   advance.hidden = true;
-  const choices = shuffled(items).map(item => {
-    const card = button(item.emoji + " · obrazek");
-    picture(card, item);
+  get("example").hidden = !example.length;
+  get("example").replaceChildren(...example.map(item => {
+    const span = document.createElement("span");
+    picture(span, item);
+    span.setAttribute("role", "img");
+    span.setAttribute("aria-label", game === "count" ? "Obrazek" : item.photo ? "Zdjęcie karty" : item.emoji);
+    return span;
+  }));
+  get("listen").onclick = () => say(prompt);
+  let retried = false;
+  const choices = options.map(option => {
+    const card = button(option.label);
+    if (option.item) picture(card, option.item);
+    else {
+      card.classList.add("text-card");
+      card.textContent = option.value;
+    }
     card.onclick = () => {
-      if (item !== target) {
+      if (!option.answer) {
+        retried = true;
+        card.classList.add("tried");
         get("feedback").textContent = "Spróbuj jeszcze raz!";
         return;
       }
+      if (!retried) score++;
       card.classList.add("matched");
-      for (const choice of choices) choice.disabled = true;
+      for (const candidate of choices) candidate.disabled = true;
       const finished = round === order.length - 1;
-      get("feedback").textContent = finished ? "Brawo! Wszystkie obrazki odnalezione." : "Brawo! To właściwy obrazek.";
-      advance.textContent = finished ? "Zagraj jeszcze raz" : "Następny obrazek";
+      get("feedback").textContent = finished
+        ? "Brawo! Skuteczność za pierwszym razem: " + score + " z " + order.length + "."
+        : "Brawo! Dobra odpowiedź.";
+      advance.textContent = finished ? "Zagraj jeszcze raz" : "Następna runda";
       advance.onclick = () => {
-        if (finished) start("find");
+        if (finished) start(game);
         else {
           round++;
+          stopAudio();
           showQuestion();
           get("prompt").focus();
         }
@@ -109,16 +222,18 @@ function showQuestion() {
     };
     return card;
   });
+  cards.classList.toggle("wide", choices.length === 4);
   cards.replaceChildren(...choices);
 }
 
 function showMemory() {
   first = undefined;
   matches = 0;
+  get("progress").textContent = "Pary: 0 z " + order.length + " · Próby: 0";
   get("prompt").textContent = "Odkryj dwie karty i znajdź parę.";
   get("feedback").textContent = "";
   advance.hidden = true;
-  const deck = shuffled([...items, ...items]).map((item, index) => {
+  const deck = shuffled([...order, ...order]).map((item, index) => {
     const card = button("");
     const hide = () => {
       card.classList.add("cover");
@@ -137,14 +252,15 @@ function showMemory() {
       }
       const previous = first;
       first = undefined;
-      if (previous.item === item) {
+      moves++;
+      if (samePicture(previous.item, item)) {
         for (const match of [previous.card, card]) {
           match.disabled = true;
           match.classList.add("matched");
         }
         matches++;
-        get("feedback").textContent = "Znalezione pary: " + matches + " z " + items.length + ".";
-        if (matches === items.length) {
+        get("feedback").textContent = "Znalezione pary: " + matches + " z " + order.length + ".";
+        if (matches === order.length) {
           get("feedback").textContent = "Brawo! Wszystkie pary odnalezione.";
           advance.textContent = "Zagraj jeszcze raz";
           advance.onclick = () => start("memory");
@@ -154,12 +270,14 @@ function showMemory() {
           deck.find(choice => !choice.disabled).focus();
         }
       } else {
+        get("feedback").textContent = "Te karty są różne. Spróbuj dalej!";
         timer = setTimeout(() => {
           previous.hide();
           hide();
           timer = undefined;
         }, 950);
       }
+      get("progress").textContent = "Pary: " + matches + " z " + order.length + " · Próby: " + moves;
     };
     return card;
   });
@@ -247,7 +365,14 @@ for (const tile of document.querySelectorAll("[data-game]")) {
   tile.onclick = () => start(tile.dataset.game);
 }
 
+get("difficulty").onchange = event => {
+  settings[game] = event.target.value;
+  start(game, false);
+};
+get("direction").onchange = () => start("find", false);
+
 get("back").onclick = () => {
+  stopAudio();
   clearTimeout(timer);
   const previous = game;
   game = undefined;
@@ -257,6 +382,7 @@ get("back").onclick = () => {
 };
 
 get("edit").onclick = () => {
+  stopAudio();
   draft = items.map(item => ({ ...item }));
   pending = 0;
   get("save").disabled = false;
