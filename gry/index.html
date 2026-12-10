@@ -11,8 +11,11 @@
 <body>
   <header class="top">
     <div class="wrap bar">
-      <a class="brand" href="./"><span aria-hidden="true">✦</span> Fajna Fabryka</a>
-      <button id="edit" class="outline">✎ &nbsp;Moje obrazki</button>
+      <a class="brand" href="./"><img src="logo.svg" width="40" height="56" alt=""><span>Fajna Fabryka</span></a>
+      <div class="top-actions">
+        <button id="open-rankings" class="outline">🏆 Ranking</button>
+        <button id="edit" class="outline">✎ Moje obrazki</button>
+      </div>
     </div>
   </header>
   <main class="wrap" id="main">
@@ -70,11 +73,35 @@
         <div id="example" hidden></div>
         <div id="cards"></div>
         <p id="feedback" role="status"></p>
+        <section id="result" class="result" aria-labelledby="result-time" hidden>
+          <h2 id="result-time"></h2>
+          <form id="score-form">
+            <label for="nickname">Pseudonim gracza</label>
+            <div class="score-actions">
+              <input id="nickname" type="text" maxlength="24" autocomplete="off" required>
+              <button class="primary" type="submit">Zapisz wynik</button>
+            </div>
+          </form>
+          <p id="score-status" role="status"></p>
+          <button type="button" class="outline" id="result-rankings">Zobacz ranking</button>
+        </section>
         <button id="advance" class="primary" hidden></button>
       </div>
     </section>
   </main>
-  <footer class="wrap">Fajna Fabryka <span aria-hidden="true">✦</span></footer>
+  <footer class="wrap">by Agatka i Olcia</footer>
+  <dialog id="rankings" aria-labelledby="rankings-title">
+    <h2 id="rankings-title">Ranking</h2>
+    <p>Najlepsze czasy zapisane w tej przeglądarce.</p>
+    <div class="game-settings">
+      <label>Gra <select id="rank-game"></select></label>
+      <label>Poziom <select id="rank-level"><option value="easy">Łatwy</option><option value="hard">Trudniejszy</option></select></label>
+      <label id="rank-mode">Tryb <select id="rank-direction"><option value="picture">Nazwa → obrazek</option><option value="word">Obrazek → nazwa</option></select></label>
+    </div>
+    <p id="rank-empty" role="status" hidden></p>
+    <ol id="rank-list" class="rank-list" aria-label="Najlepsze czasy"></ol>
+    <form method="dialog" class="actions"><button class="outline">Zamknij</button></form>
+  </dialog>
   <dialog id="editor" aria-labelledby="editor-title">
     <form id="edit-form">
       <h2 id="editor-title">Moje obrazki</h2>

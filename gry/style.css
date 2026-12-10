@@ -110,3 +110,25 @@ dialog h2 + p { margin-top: 8px; }
 @media (max-width: 420px) {
   #cards.wide:has(.text-card) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+.brand { display: inline-flex; align-items: center; gap: .55rem; line-height: 1.1; }
+.brand img { flex: none; width: 40px; height: 56px; object-fit: contain; }
+.brand span { color: inherit; margin: 0; }
+.top-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.result { max-width: 430px; margin: 0 auto 16px; padding: 16px; border: 1px solid #d5bee9; border-radius: 18px; background: #f7efff; }
+.result h2 { font-variant-numeric: tabular-nums; }
+#score-form { margin-top: 12px; }
+#score-form label { display: block; font-weight: 750; margin-bottom: 6px; }
+.score-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+#nickname { flex: 1 1 140px; min-width: 0; border: 1px solid #827490; border-radius: 10px; padding: 9px; }
+#result-rankings { margin-top: 8px; }
+#score-status:not(:empty) { margin-top: 10px; }
+.rank-list { padding-left: 2rem; }
+.rank-list li { padding: .6rem .5rem; border-bottom: 1px solid #e1d3eb; }
+.rank-list li span { display: inline-block; max-width: 65%; overflow-wrap: anywhere; }
+.rank-list li strong { float: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 450px) {
+  .bar { width: calc(100% - 24px); padding-block: 6px; }
+  .top-actions button { padding: 8px; font-size: .82rem; }
+  .brand { gap: .35rem; font-size: .95rem; }
+  .brand img { width: 33px; height: 46px; }
+}

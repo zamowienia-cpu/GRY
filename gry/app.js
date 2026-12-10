@@ -32,6 +32,11 @@ const titles = {
 const settings = {};
 let moves;
 let score;
+let startedAt;
+let completedRun;
+const rankingKey = "fajna-fabryka-gry-ranking-v1";
+const rankingDialog = get("rankings");
+const nickname = get("nickname");
 
 function loadItems() {
   try {
@@ -97,6 +102,8 @@ function start(mode, focus = true) {
   round = 0;
   moves = 0;
   score = 0;
+  completedRun = undefined;
+  get("result").hidden = true;
   const level = settings[mode] || "easy";
   get("difficulty").value = level;
   const size = mode === "memory" ? (level === "hard" ? 6 : 3) : (level === "hard" ? 6 : 4);
@@ -110,6 +117,7 @@ function start(mode, focus = true) {
   cards.className = mode === "memory" && level === "hard" ? "wide" : "";
   if (mode === "memory") showMemory();
   else showQuestion();
+  startedAt = performance.now();
   if (focus) get("game-title").focus();
 }
 
@@ -207,6 +215,7 @@ function showQuestion() {
       get("feedback").textContent = finished
         ? "Brawo! Skuteczność za pierwszym razem: " + score + " z " + order.length + "."
         : "Brawo! Dobra odpowiedź.";
+      if (finished) completeRun();
       advance.textContent = finished ? "Zagraj jeszcze raz" : "Następna runda";
       advance.onclick = () => {
         if (finished) start(game);
@@ -218,7 +227,8 @@ function showQuestion() {
         }
       };
       advance.hidden = false;
-      advance.focus();
+      if (finished) nickname.focus();
+      else advance.focus();
     };
     return card;
   });
@@ -265,7 +275,8 @@ function showMemory() {
           advance.textContent = "Zagraj jeszcze raz";
           advance.onclick = () => start("memory");
           advance.hidden = false;
-          advance.focus();
+          completeRun();
+          nickname.focus();
         } else {
           deck.find(choice => !choice.disabled).focus();
         }
@@ -283,6 +294,121 @@ function showMemory() {
   });
   cards.replaceChildren(...deck);
 }
+
+function formatTime(milliseconds) {
+  const tenths = Math.floor(milliseconds / 100);
+  const minutes = Math.floor(tenths / 600);
+  const seconds = String(Math.floor(tenths / 10) % 60).padStart(2, "0");
+  return minutes + ":" + seconds + "," + (tenths % 10);
+}
+
+function completeRun() {
+  completedRun = {
+    game,
+    level: get("difficulty").value,
+    direction: get("direction").value,
+    time: Math.max(0, Math.round(performance.now() - startedAt))
+  };
+  get("result-time").textContent = "Twój czas: " + formatTime(completedRun.time);
+  get("score-form").reset();
+  nickname.setCustomValidity("");
+  get("score-form").hidden = false;
+  get("score-status").textContent = "";
+  get("result").hidden = false;
+}
+
+function category({ game, level, direction }) {
+  return game === "find" ? [game, level, direction].join(":") : [game, level].join(":");
+}
+
+function readRankings() {
+  const saved = JSON.parse(localStorage.getItem(rankingKey));
+  return saved && typeof saved === "object" && !Array.isArray(saved) ? saved : {};
+}
+
+function entriesFor(rankings, id) {
+  const entries = rankings[id];
+  return Array.isArray(entries)
+    ? entries.filter(entry => typeof entry?.name === "string" && entry.name.trim()
+      && Number.isSafeInteger(entry.time) && entry.time >= 0)
+    : [];
+}
+
+function showRankings() {
+  const selected = {
+    game: get("rank-game").value,
+    level: get("rank-level").value,
+    direction: get("rank-direction").value
+  };
+  get("rank-mode").hidden = selected.game !== "find";
+  const list = get("rank-list");
+  const empty = get("rank-empty");
+  list.replaceChildren();
+  empty.hidden = false;
+  try {
+    const entries = entriesFor(readRankings(), category(selected)).sort((a, b) => a.time - b.time);
+    for (const entry of entries.slice(0, 10)) {
+      const row = document.createElement("li");
+      const name = document.createElement("span");
+      const time = document.createElement("strong");
+      name.textContent = entry.name;
+      time.textContent = formatTime(entry.time);
+      row.append(name, time);
+      list.append(row);
+    }
+    empty.hidden = entries.length > 0;
+    empty.textContent = "Na tym poziomie nie ma jeszcze wyników.";
+  } catch {
+    empty.textContent = "Nie udało się odczytać rankingu.";
+  }
+}
+
+function openRankings() {
+  get("rank-game").value = game || "find";
+  get("rank-level").value = game ? get("difficulty").value : "easy";
+  get("rank-direction").value = get("direction").value;
+  showRankings();
+  rankingDialog.showModal();
+}
+
+for (const [mode, title] of Object.entries(titles)) {
+  get("rank-game").add(new Option(title, mode));
+}
+for (const filter of ["rank-game", "rank-level", "rank-direction"]) {
+  get(filter).onchange = showRankings;
+}
+get("open-rankings").onclick = openRankings;
+get("result-rankings").onclick = openRankings;
+nickname.oninput = () => nickname.setCustomValidity(nickname.value.trim() ? "" : "Wpisz pseudonim.");
+
+get("score-form").onsubmit = event => {
+  event.preventDefault();
+  if (!completedRun || event.currentTarget.hidden) return;
+  const name = nickname.value.trim().normalize("NFC");
+  if (!name) return;
+  const id = category(completedRun);
+  const status = get("score-status");
+  try {
+    const rankings = readRankings();
+    const entries = entriesFor(rankings, id);
+    const previous = entries.find(entry => entry.name.toLocaleLowerCase("pl") === name.toLocaleLowerCase("pl"));
+    if (previous && previous.time <= completedRun.time) {
+      status.textContent = "Twój najlepszy czas: " + formatTime(previous.time) + ".";
+    } else {
+      const result = { name, time: completedRun.time };
+      const next = [...entries.filter(entry => entry !== previous), result]
+        .sort((a, b) => a.time - b.time).slice(0, 10);
+      rankings[id] = next;
+      localStorage.setItem(rankingKey, JSON.stringify(rankings));
+      status.textContent = next.includes(result) ? "Wynik zapisany!" : "Tym razem poza pierwszą dziesiątką.";
+    }
+  } catch {
+    status.textContent = "Nie udało się zapisać wyniku w tej przeglądarce.";
+    return;
+  }
+  event.currentTarget.hidden = true;
+  get("result-rankings").focus();
+};
 
 async function makePhoto(file) {
   if (!["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"].includes(file.type) || file.size > 20 * 1024 * 1024) {

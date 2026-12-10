@@ -10,6 +10,8 @@ Pięć prostych gier edukacyjnych po polsku, każda w dwóch poziomach trudnośc
 
 W panelu **Moje obrazki** można edytować nazwy sześciu kart oraz dodawać i usuwać zdjęcia używane w grach. Zmiany zapisują się w pamięci lokalnej przeglądarki. Ustawienia trzech kart z poprzedniej wersji są odczytywane automatycznie pod tym samym adresem witryny. Przycisk **Posłuchaj** korzysta z głosu dostępnego w przeglądarce lub systemie.
 
+Ranking przechowuje do dziesięciu najlepszych czasów na poziom każdej gry, po jednym wyniku na pseudonim. Tryby „Znajdź obrazek” mają osobne tablice. Czas biegnie od uruchomienia rozgrywki do ostatniej poprawnej odpowiedzi lub ostatniej pary. Zapis działa lokalnie w przeglądarce.
+
 ## Uruchomienie lokalne
 
 W katalogu repozytorium uruchom `python3 -m http.server 3000` i wejdź na `http://localhost:3000/gry/`.
