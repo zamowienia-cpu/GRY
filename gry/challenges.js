@@ -3,7 +3,8 @@
 const puzzleGenerators = {
   math: mathPuzzles,
   sequence: sequencePuzzles,
-  cipher: cipherPuzzles
+  cipher: cipherPuzzles,
+  cases: casePuzzles
 };
 
 function randomInt(min, max) {
@@ -147,6 +148,92 @@ function cipherPuzzles(size, hard) {
       explanation: `${encrypted} to po odszyfrowaniu ${word}.`,
       example: [],
       options: options.map(value => choice(value, value, null, value === word))
+    };
+  });
+}
+
+const nounCases = [
+  {
+    name: "Mianownik",
+    question: "kto? co?",
+    singular: [
+      ["pies", "Na kanapie śpi ____.", "pies", "psa", "psem", "psu"],
+      ["piłka", "Po boisku toczy się ____.", "piłka", "piłkę", "piłką", "piłki"]
+    ],
+    plural: ["gwiazda", "Na niebie świecą ____.", "gwiazdy", "gwiazdom", "gwiazdami", "gwiazd"]
+  },
+  {
+    name: "Dopełniacz",
+    question: "kogo? czego?",
+    singular: [
+      ["zeszyt", "W plecaku nie ma ____.", "zeszytu", "zeszyt", "zeszytem", "zeszytowi"],
+      ["mąka", "Do ciasta nie dodajemy ____.", "mąki", "mąka", "mąkę", "mąką"]
+    ],
+    plural: ["jabłko", "W koszyku nie ma ____.", "jabłek", "jabłka", "jabłkami", "jabłkom"]
+  },
+  {
+    name: "Celownik",
+    question: "komu? czemu?",
+    singular: [
+      ["siostra", "Podaruję ____ książkę.", "siostrze", "siostry", "siostrą", "siostrę"],
+      ["kot", "Naleję ____ wody do miski.", "kotu", "kota", "kotem", "kot"]
+    ],
+    plural: ["gość", "Rozdaliśmy ____ mapy miasta.", "gościom", "gośćmi", "gości", "goście"]
+  },
+  {
+    name: "Biernik",
+    question: "kogo? co?",
+    singular: [
+      ["mapa", "Rozkładam ____ na stole.", "mapę", "mapa", "mapą", "mapy"],
+      ["wiewiórka", "W parku widzę ____.", "wiewiórkę", "wiewiórka", "wiewiórką", "wiewiórki"]
+    ],
+    plural: ["muszla", "Na brzegu zbieramy ____.", "muszle", "muszli", "muszlami", "muszlom"]
+  },
+  {
+    name: "Narzędnik",
+    question: "kim? czym? (z kim? z czym?)",
+    singular: [
+      ["ołówek", "Rysuję ____.", "ołówkiem", "ołówek", "ołówka", "ołówkowi"],
+      ["kredka", "Narysuj kółko ____.", "kredką", "kredka", "kredkę", "kredce"]
+    ],
+    plural: ["warzywo", "Podajemy ryż z ____.", "warzywami", "warzyw", "warzywom", "warzywa"]
+  },
+  {
+    name: "Miejscownik",
+    question: "o kim? o czym?",
+    singular: [
+      ["podróż", "Rozmawiamy o ____.", "podróży", "podróż", "podróżą", "podróżom"],
+      ["zamek", "Czytam o starym ____.", "zamku", "zamek", "zamkiem", "zamkowi"]
+    ],
+    plural: ["planeta", "Czytamy o ____ Układu Słonecznego.", "planetach", "planetami", "planetom", "planety"]
+  },
+  {
+    name: "Wołacz",
+    question: "bezpośredni zwrot do kogoś",
+    singular: [
+      ["Ola", "____, chodź z nami!", "Olu", "Ola", "Olę", "Olą"],
+      ["przyjaciel", "Drogi ____, dziękuję za pomoc!", "przyjacielu", "przyjaciel", "przyjaciela", "przyjacielem"]
+    ],
+    plural: ["kolega", "Drodzy ____, zapraszam was do stołu!", "koledzy", "kolegów", "kolegami", "kolegom"]
+  }
+];
+
+function casePuzzles(size, hard) {
+  const cases = hard ? nounCases : shuffled(nounCases).slice(0, size);
+  const pluralCases = hard ? new Set(shuffled(cases).slice(0, 3)) : new Set();
+  return shuffled(cases).map(nounCase => {
+    const plural = pluralCases.has(nounCase);
+    const [noun, sentence, answer, ...others] = plural
+      ? nounCase.plural
+      : shuffled(nounCase.singular)[0];
+    const hint = hard ? "" : ` · ${nounCase.name} (${nounCase.question})`;
+    const explanation = sentence.replace("____", answer) + ` ${nounCase.name} · ${nounCase.question}`;
+    return {
+      prompt: sentence,
+      clue: `Rzeczownik: ${noun} · liczba ${plural ? "mnoga" : "pojedyncza"}${hint}`,
+      explanation,
+      example: [],
+      options: shuffled([answer, ...others]).map(value => choice(value, value, null, value === answer))
     };
   });
 }

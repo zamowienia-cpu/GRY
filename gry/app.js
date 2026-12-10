@@ -30,7 +30,8 @@ const titles = {
   odd: "Co tu nie pasuje?",
   math: "Matematyczna misja",
   sequence: "Detektyw wzorów",
-  cipher: "Łamacze szyfrów"
+  cipher: "Łamacze szyfrów",
+  cases: "Mistrz przypadków"
 };
 const settings = {};
 let moves;
