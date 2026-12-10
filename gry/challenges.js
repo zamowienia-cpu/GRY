@@ -26,7 +26,7 @@ function mathPuzzles(size, hard) {
   const types = hard
     ? ["order", "fraction", "equation", "percent", "area", "negative"]
     : ["order", "fraction", "equation", "area"];
-  return shuffled(types).slice(0, size).map(type => mathPuzzle(type, hard));
+  return shuffledRounds(types, size).map(type => mathPuzzle(type, hard));
 }
 
 function mathPuzzle(type, hard) {
@@ -79,7 +79,7 @@ function sequencePuzzles(size, hard) {
   const types = hard
     ? ["add", "grow", "multiply", "alternate", "sum", "squares"]
     : ["add", "subtract", "multiply", "alternate"];
-  return shuffled(types).slice(0, size).map(type => {
+  return shuffledRounds(types, size).map(type => {
     const start = randomInt(2, 6);
     const step = randomInt(2, hard ? 8 : 5);
     const values = [type === "subtract" ? start + 5 * step : start];
@@ -136,8 +136,11 @@ function shiftWord(word, shift) {
 function cipherPuzzles(size, hard) {
   const cardWords = items.map(item => item.name.normalize("NFC").toLocaleUpperCase("pl"))
     .filter(word => word.length <= 16 && /[A-ZĄĆĘŁŃÓŚŹŻ]/.test(word));
-  const words = [...new Set([...cardWords, "KOD", "MOST", "LAS", "MAPA", "SOWA", "ZAMEK"])];
-  return shuffled(words).slice(0, size).map(word => {
+  const words = [...new Set([...cardWords, "KOD", "MOST", "LAS", "MAPA", "SOWA", "ZAMEK",
+    "ŚLAD", "SKARB", "BURSZTYN", "GÓRA", "DROGA", "RZEKA", "ŹRÓDŁO", "ŻAGIEL", "OGRÓD",
+    "IGŁA", "LATARNIA", "PODRÓŻ", "ZAGADKA", "KSIĄŻKA", "KŁÓDKA", "ZEGAR", "KOMPAS",
+    "WYSPA", "FALA", "KSIĘŻYC", "WĄWÓZ", "RYŚ", "NIEDŹWIEDŹ", "PĘDZEL"])];
+  return shuffledRounds(words, size).map(word => {
     const shift = hard ? randomInt(2, 5) : 1;
     const encrypted = shiftWord(word, shift);
     const options = shuffled([word, shiftWord(word, -1), shiftWord(word, 1), shiftWord(word, 2)]);
@@ -158,7 +161,9 @@ const nounCases = [
     question: "kto? co?",
     singular: [
       ["pies", "Na kanapie śpi ____.", "pies", "psa", "psem", "psu"],
-      ["piłka", "Po boisku toczy się ____.", "piłka", "piłkę", "piłką", "piłki"]
+      ["piłka", "Po boisku toczy się ____.", "piłka", "piłkę", "piłką", "piłki"],
+      ["pociąg", "Na stację wjeżdża ____.", "pociąg", "pociągu", "pociągiem", "pociągowi"],
+      ["chmura", "Nad górami unosi się ____.", "chmura", "chmurę", "chmurą", "chmurze"]
     ],
     plural: ["gwiazda", "Na niebie świecą ____.", "gwiazdy", "gwiazdom", "gwiazdami", "gwiazd"]
   },
@@ -167,7 +172,9 @@ const nounCases = [
     question: "kogo? czego?",
     singular: [
       ["zeszyt", "W plecaku nie ma ____.", "zeszytu", "zeszyt", "zeszytem", "zeszytowi"],
-      ["mąka", "Do ciasta nie dodajemy ____.", "mąki", "mąka", "mąkę", "mąką"]
+      ["mąka", "Do ciasta nie dodajemy ____.", "mąki", "mąka", "mąkę", "mąką"],
+      ["klucz", "Szukam ____ do bramy.", "klucza", "klucz", "kluczem", "kluczowi"],
+      ["latarka", "Zapomnieliśmy ____.", "latarki", "latarka", "latarką", "latarkę"]
     ],
     plural: ["jabłko", "W koszyku nie ma ____.", "jabłek", "jabłka", "jabłkami", "jabłkom"]
   },
@@ -176,7 +183,9 @@ const nounCases = [
     question: "komu? czemu?",
     singular: [
       ["siostra", "Podaruję ____ książkę.", "siostrze", "siostry", "siostrą", "siostrę"],
-      ["kot", "Naleję ____ wody do miski.", "kotu", "kota", "kotem", "kot"]
+      ["kot", "Naleję ____ wody do miski.", "kotu", "kota", "kotem", "kot"],
+      ["babcia", "Przeczytamy ____ ten list.", "babci", "babcię", "babcią", "babcia"],
+      ["brat", "Pożyczę ____ rower.", "bratu", "bratem", "brata", "brat"]
     ],
     plural: ["gość", "Rozdaliśmy ____ mapy miasta.", "gościom", "gośćmi", "gości", "goście"]
   },
@@ -185,7 +194,9 @@ const nounCases = [
     question: "kogo? co?",
     singular: [
       ["mapa", "Rozkładam ____ na stole.", "mapę", "mapa", "mapą", "mapy"],
-      ["wiewiórka", "W parku widzę ____.", "wiewiórkę", "wiewiórka", "wiewiórką", "wiewiórki"]
+      ["wiewiórka", "W parku widzę ____.", "wiewiórkę", "wiewiórka", "wiewiórką", "wiewiórki"],
+      ["kolacja", "Przygotowuję ____.", "kolację", "kolacja", "kolacją", "kolacji"],
+      ["paczka", "Odbieramy ____ na poczcie.", "paczkę", "paczka", "paczką", "paczce"]
     ],
     plural: ["muszla", "Na brzegu zbieramy ____.", "muszle", "muszli", "muszlami", "muszlom"]
   },
@@ -194,7 +205,9 @@ const nounCases = [
     question: "kim? czym? (z kim? z czym?)",
     singular: [
       ["ołówek", "Rysuję ____.", "ołówkiem", "ołówek", "ołówka", "ołówkowi"],
-      ["kredka", "Narysuj kółko ____.", "kredką", "kredka", "kredkę", "kredce"]
+      ["kredka", "Narysuj kółko ____.", "kredką", "kredka", "kredkę", "kredce"],
+      ["pędzel", "Maluję ____.", "pędzlem", "pędzel", "pędzla", "pędzlowi"],
+      ["rower", "Jadę do szkoły ____.", "rowerem", "roweru", "rowerowi", "rower"]
     ],
     plural: ["warzywo", "Podajemy ryż z ____.", "warzywami", "warzyw", "warzywom", "warzywa"]
   },
@@ -203,7 +216,9 @@ const nounCases = [
     question: "o kim? o czym?",
     singular: [
       ["podróż", "Rozmawiamy o ____.", "podróży", "podróż", "podróżą", "podróżom"],
-      ["zamek", "Czytam o starym ____.", "zamku", "zamek", "zamkiem", "zamkowi"]
+      ["zamek", "Czytam o starym ____.", "zamku", "zamek", "zamkiem", "zamkowi"],
+      ["las", "Opowiadamy o ____.", "lesie", "las", "lasem", "lasu"],
+      ["ławka", "Siedzę na ____.", "ławce", "ławkę", "ławką", "ławka"]
     ],
     plural: ["planeta", "Czytamy o ____ Układu Słonecznego.", "planetach", "planetami", "planetom", "planety"]
   },
@@ -212,21 +227,26 @@ const nounCases = [
     question: "bezpośredni zwrot do kogoś",
     singular: [
       ["Ola", "____, chodź z nami!", "Olu", "Ola", "Olę", "Olą"],
-      ["przyjaciel", "Drogi ____, dziękuję za pomoc!", "przyjacielu", "przyjaciel", "przyjaciela", "przyjacielem"]
+      ["przyjaciel", "Drogi ____, dziękuję za pomoc!", "przyjacielu", "przyjaciel", "przyjaciela", "przyjacielem"],
+      ["tata", "____, pokaż mi zdjęcie!", "Tato", "Tata", "Tatę", "Tatą"],
+      ["babcia", "____, posłuchaj tej piosenki!", "Babciu", "Babcia", "Babcię", "Babcią"]
     ],
     plural: ["kolega", "Drodzy ____, zapraszam was do stołu!", "koledzy", "kolegów", "kolegami", "kolegom"]
   }
 ];
 
 function casePuzzles(size, hard) {
-  const cases = hard ? nounCases : shuffled(nounCases).slice(0, size);
-  const pluralCases = hard ? new Set(shuffled(cases).slice(0, 3)) : new Set();
-  return shuffled(cases).map(nounCase => {
-    const plural = pluralCases.has(nounCase);
-    const [noun, sentence, answer, ...others] = plural
-      ? nounCase.plural
-      : shuffled(nounCase.singular)[0];
-    const hint = hard ? "" : ` · ${nounCase.name} (${nounCase.question})`;
+  const pool = nounCases.flatMap(nounCase => {
+    const examples = nounCase.singular.map(data => ({ nounCase, data, plural: false }));
+    if (hard) examples.push({ nounCase, data: nounCase.plural, plural: true });
+    return examples;
+  });
+  const required = nounCases.map(nounCase => shuffled(pool.filter(entry => entry.nounCase === nounCase))[0]);
+  const remaining = pool.filter(entry => !required.includes(entry));
+  const selected = [...required, ...shuffled(remaining).slice(0, size - required.length)];
+  return shuffled(selected).map(({ nounCase, data, plural }) => {
+    const [noun, sentence, answer, ...others] = data;
+    const hint = ` · ${nounCase.name}` + (hard ? "" : ` (${nounCase.question})`);
     const explanation = sentence.replace("____", answer) + ` ${nounCase.name} · ${nounCase.question}`;
     return {
       prompt: sentence,

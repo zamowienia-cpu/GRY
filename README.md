@@ -1,9 +1,10 @@
 # Fabryka gier
 
 Dziewięć gier edukacyjnych po polsku, każda w dwóch poziomach trudności.
+Na poziomie łatwym gra obejmuje 20 zadań, a na trudniejszym 30. Ranking nowych rozgrywek używa osobnych tablic dla tych długości.
 
 - **Znajdź obrazek** – dopasuj obrazek do nazwy lub nazwę do obrazka.
-- **Memory** – odkryj trzy lub sześć par. Gra liczy próby i znalezione pary.
+- **Memory** – odkryj 20 lub 30 par na kilku planszach. Gra liczy próby i znalezione pary.
 - **Policz obrazki** – policz elementy i wskaż odpowiednią liczbę.
 - **Pierwsza litera** – wybierz pierwszą literę nazwy.
 - **Co tu nie pasuje?** – wskaż inny obrazek.
@@ -13,7 +14,7 @@ Dla graczy w wieku 10–12 lat:
 - **Matematyczna misja** – kolejność działań, ułamki, pola, równania, procenty i liczby ujemne.
 - **Detektyw wzorów** – odkryj regułę ciągu i wskaż kolejną liczbę.
 - **Łamacze szyfrów** – odszyfruj słowa, cofając litery w alfabecie, także z nazw kart.
-- **Mistrz przypadków** – dobierz odpowiednią formę rzeczownika do zdania. Na poziomie łatwym podajemy przypadek jako podpowiedź, a na trudniejszym ćwiczymy wszystkie siedem przypadków w liczbie pojedynczej i mnogiej.
+- **Mistrz przypadków** – dobierz odpowiednią formę rzeczownika do zdania. Nazwa przypadku jest widoczna na obu poziomach. Na łatwym pojawia się też pytanie pomocnicze, a na trudniejszym są zadania w liczbie pojedynczej i mnogiej.
 
 W panelu **Moje obrazki** można edytować nazwy sześciu kart oraz dodawać i usuwać zdjęcia używane w grach. Zmiany zapisują się w pamięci lokalnej przeglądarki. Ustawienia trzech kart z poprzedniej wersji są odczytywane automatycznie pod tym samym adresem witryny. Przycisk **Posłuchaj** korzysta z głosu dostępnego w przeglądarce lub systemie.
 

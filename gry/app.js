@@ -19,6 +19,7 @@ let order;
 let round;
 let first;
 let matches;
+let boardMatches;
 let timer;
 let draft;
 let pending = 0;
@@ -67,6 +68,18 @@ function shuffled(values) {
   return result;
 }
 
+function shuffledRounds(values, count) {
+  const rounds = [];
+  while (rounds.length < count) {
+    const batch = shuffled(values);
+    if (batch.length > 1 && batch[0] === rounds.at(-1)) {
+      [batch[0], batch[1]] = [batch[1], batch[0]];
+    }
+    rounds.push(...batch.slice(0, count - rounds.length));
+  }
+  return rounds;
+}
+
 function picture(container, item) {
   if (item.photo) {
     const image = new Image();
@@ -110,11 +123,17 @@ function start(mode, focus = true) {
   get("result").hidden = true;
   const level = settings[mode] || "easy";
   get("difficulty").value = level;
-  const size = mode === "memory" ? (level === "hard" ? 6 : 3) : (level === "hard" ? 6 : 4);
-  const createPuzzle = puzzleGenerators[mode];
-  order = createPuzzle
-    ? createPuzzle(size, level === "hard")
-    : shuffled(items).slice(0, size);
+  const hard = level === "hard";
+  const size = levelSize(level);
+  if (mode === "memory") {
+    const pairs = hard ? 6 : 3;
+    order = Array.from({ length: Math.ceil(size / pairs) }, (_, index) =>
+      shuffled(items).slice(0, Math.min(pairs, size - index * pairs)));
+    matches = 0;
+  } else {
+    const createPuzzle = puzzleGenerators[mode];
+    order = createPuzzle ? createPuzzle(size, hard) : shuffledRounds(items, size);
+  }
   get("puzzle-clue").hidden = true;
   get("home").hidden = true;
   get("play").hidden = false;
@@ -249,14 +268,25 @@ function showQuestion() {
   cards.replaceChildren(...choices);
 }
 
+function levelSize(level) {
+  return level === "hard" ? 30 : 20;
+}
+
+function updateMemoryProgress() {
+  get("progress").textContent = "Plansza " + (round + 1) + " z " + order.length
+    + " · Pary: " + matches + " z " + levelSize(get("difficulty").value)
+    + " · Próby: " + moves;
+}
+
 function showMemory() {
   first = undefined;
-  matches = 0;
-  get("progress").textContent = "Pary: 0 z " + order.length + " · Próby: 0";
+  boardMatches = 0;
+  const board = order[round];
+  updateMemoryProgress();
   get("prompt").textContent = "Odkryj dwie karty i znajdź parę.";
   get("feedback").textContent = "";
   advance.hidden = true;
-  const deck = shuffled([...order, ...order]).map((item, index) => {
+  const deck = shuffled([...board, ...board]).map((item, index) => {
     const card = button("");
     const hide = () => {
       card.classList.add("cover");
@@ -282,15 +312,28 @@ function showMemory() {
           match.classList.add("matched");
         }
         matches++;
-        get("feedback").textContent = "Znalezione pary: " + matches + " z " + order.length + ".";
-        if (matches === order.length) {
-          get("feedback").textContent = "Brawo! Wszystkie pary odnalezione.";
-          advance.textContent = "Zagraj jeszcze raz";
-          advance.onclick = () => start("memory");
+        boardMatches++;
+        if (boardMatches === board.length) {
+          const finished = round === order.length - 1;
+          get("feedback").textContent = finished ? "Brawo! Wszystkie pary odnalezione." : "Brawo! Plansza ukończona.";
+          advance.textContent = finished ? "Zagraj jeszcze raz" : "Następna plansza";
+          advance.onclick = () => {
+            if (finished) start("memory");
+            else {
+              round++;
+              showMemory();
+              get("prompt").focus();
+            }
+          };
           advance.hidden = false;
-          completeRun();
-          nickname.focus();
+          if (finished) {
+            completeRun();
+            nickname.focus();
+          } else {
+            advance.focus();
+          }
         } else {
+          get("feedback").textContent = "Para odnaleziona!";
           deck.find(choice => !choice.disabled).focus();
         }
       } else {
@@ -301,7 +344,7 @@ function showMemory() {
           timer = undefined;
         }, 950);
       }
-      get("progress").textContent = "Pary: " + matches + " z " + order.length + " · Próby: " + moves;
+      updateMemoryProgress();
     };
     return card;
   });
@@ -331,7 +374,9 @@ function completeRun() {
 }
 
 function category({ game, level, direction }) {
-  return game === "find" ? [game, level, direction].join(":") : [game, level].join(":");
+  const parts = [game, level, levelSize(level)];
+  if (game === "find") parts.push(direction);
+  return parts.join(":");
 }
 
 function readRankings() {
