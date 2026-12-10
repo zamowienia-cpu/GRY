@@ -39,6 +39,9 @@ let moves;
 let score;
 let startedAt;
 let completedRun;
+let onlineRun;
+let startQueue = Promise.resolve();
+let rankRequest = 0;
 const rankingKey = "fajna-fabryka-gry-ranking-v1";
 const rankingDialog = get("rankings");
 const nickname = get("nickname");
@@ -145,6 +148,9 @@ function start(mode, focus = true) {
   if (mode === "memory") showMemory();
   else showQuestion();
   startedAt = performance.now();
+  const configuration = { game: mode, level, direction: get("direction").value };
+  onlineRun = startQueue.then(() => rankingApi({ ...configuration, action: "start" })).catch(() => null);
+  startQueue = onlineRun;
   if (focus) get("game-title").focus();
 }
 
@@ -358,6 +364,22 @@ function formatTime(milliseconds) {
   return minutes + ":" + seconds + "," + (tenths % 10);
 }
 
+async function rankingApi(payload, query) {
+  const url = new URL("ranking.php", location.href);
+  if (query) url.search = new URLSearchParams(query);
+  const response = await fetch(url, {
+    ...(payload ? {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    } : {}),
+    signal: AbortSignal.timeout(8000)
+  });
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error);
+  return result;
+}
+
 function completeRun() {
   completedRun = {
     game,
@@ -365,10 +387,19 @@ function completeRun() {
     direction: get("direction").value,
     time: Math.max(0, Math.round(performance.now() - startedAt))
   };
-  get("result-time").textContent = "Twój czas: " + formatTime(completedRun.time);
+  const run = completedRun;
+  run.online = onlineRun.then(async started => {
+    if (!started?.token) return null;
+    const finish = await rankingApi({ action: "finish", token: started.token });
+    if (completedRun === run) get("result-time").textContent = "Twój czas: " + formatTime(finish.time);
+    return started.token;
+  }).catch(() => null);
+  get("result-time").textContent = "Twój czas: " + formatTime(run.time);
   get("score-form").reset();
   nickname.setCustomValidity("");
   get("score-form").hidden = false;
+  get("save-online").disabled = false;
+  get("save-local").disabled = false;
   get("score-status").textContent = "";
   get("result").hidden = false;
 }
@@ -392,7 +423,7 @@ function entriesFor(rankings, id) {
     : [];
 }
 
-function showRankings() {
+async function showRankings() {
   const selected = {
     game: get("rank-game").value,
     level: get("rank-level").value,
@@ -401,10 +432,16 @@ function showRankings() {
   get("rank-mode").hidden = selected.game !== "find";
   const list = get("rank-list");
   const empty = get("rank-empty");
+  const scope = get("rank-scope").value;
+  const request = ++rankRequest;
   list.replaceChildren();
   empty.hidden = false;
+  empty.textContent = "Wczytywanie rankingu…";
   try {
-    const entries = entriesFor(readRankings(), category(selected)).sort((a, b) => a.time - b.time);
+    const entries = scope === "online"
+      ? (await rankingApi(null, selected)).entries
+      : entriesFor(readRankings(), category(selected)).sort((a, b) => a.time - b.time);
+    if (request !== rankRequest) return;
     for (const entry of entries.slice(0, 10)) {
       const row = document.createElement("li");
       const name = document.createElement("span");
@@ -417,7 +454,9 @@ function showRankings() {
     empty.hidden = entries.length > 0;
     empty.textContent = "Na tym poziomie nie ma jeszcze wyników.";
   } catch {
-    empty.textContent = "Nie udało się odczytać rankingu.";
+    if (request === rankRequest) empty.textContent = scope === "online"
+      ? "Ranking wspólny jest chwilowo niedostępny."
+      : "Nie udało się odczytać rankingu na tym urządzeniu.";
   }
 }
 
@@ -432,40 +471,61 @@ function openRankings() {
 for (const [mode, title] of Object.entries(titles)) {
   get("rank-game").add(new Option(title, mode));
 }
-for (const filter of ["rank-game", "rank-level", "rank-direction"]) {
+for (const filter of ["rank-scope", "rank-game", "rank-level", "rank-direction"]) {
   get(filter).onchange = showRankings;
 }
 get("open-rankings").onclick = openRankings;
 get("result-rankings").onclick = openRankings;
 nickname.oninput = () => nickname.setCustomValidity(nickname.value.trim() ? "" : "Wpisz pseudonim.");
 
-get("score-form").onsubmit = event => {
+function saveLocalScore(run, name) {
+  const id = category(run);
+  const rankings = readRankings();
+  const entries = entriesFor(rankings, id);
+  const previous = entries.find(entry => entry.name.toLocaleLowerCase("pl") === name.toLocaleLowerCase("pl"));
+  if (previous && previous.time <= run.time) return "Twój najlepszy czas: " + formatTime(previous.time) + ".";
+  const result = { name, time: run.time };
+  const next = [...entries.filter(entry => entry !== previous), result]
+    .sort((a, b) => a.time - b.time).slice(0, 10);
+  rankings[id] = next;
+  localStorage.setItem(rankingKey, JSON.stringify(rankings));
+  return next.includes(result) ? "Zapisano na tym urządzeniu." : "Tym razem poza pierwszą dziesiątką.";
+}
+
+get("score-form").onsubmit = async event => {
   event.preventDefault();
-  if (!completedRun || event.currentTarget.hidden) return;
+  const form = event.currentTarget;
+  const run = completedRun;
   const name = nickname.value.trim().normalize("NFC");
-  if (!name) return;
-  const id = category(completedRun);
+  if (!run || form.hidden || !name || run.saving) return;
+  const local = event.submitter?.id === "save-local";
   const status = get("score-status");
+  run.saving = true;
+  get("save-online").disabled = get("save-local").disabled = true;
+  status.textContent = "Zapisywanie wyniku…";
   try {
-    const rankings = readRankings();
-    const entries = entriesFor(rankings, id);
-    const previous = entries.find(entry => entry.name.toLocaleLowerCase("pl") === name.toLocaleLowerCase("pl"));
-    if (previous && previous.time <= completedRun.time) {
-      status.textContent = "Twój najlepszy czas: " + formatTime(previous.time) + ".";
+    let message;
+    if (local) {
+      message = saveLocalScore(run, name);
     } else {
-      const result = { name, time: completedRun.time };
-      const next = [...entries.filter(entry => entry !== previous), result]
-        .sort((a, b) => a.time - b.time).slice(0, 10);
-      rankings[id] = next;
-      localStorage.setItem(rankingKey, JSON.stringify(rankings));
-      status.textContent = next.includes(result) ? "Wynik zapisany!" : "Tym razem poza pierwszą dziesiątką.";
+      const token = await run.online;
+      if (!token) throw new Error("Ranking wspólny jest niedostępny dla tej rozgrywki. Możesz zapisać wynik na tym urządzeniu.");
+      const result = await rankingApi({ action: "save", token, name });
+      message = result.saved ? "Wynik zapisany w rankingu wspólnym."
+        : "Twój najlepszy czas w rankingu wspólnym: " + formatTime(result.best) + ".";
     }
-  } catch {
-    status.textContent = "Nie udało się zapisać wyniku w tej przeglądarce.";
-    return;
+    if (completedRun !== run) return;
+    status.textContent = message;
+    get("rank-scope").value = local ? "local" : "online";
+    form.hidden = true;
+    get("result-rankings").focus();
+  } catch (error) {
+    if (completedRun === run) status.textContent = local || error instanceof TypeError || error instanceof SyntaxError
+      ? "Nie udało się zapisać wyniku. Spróbuj ponownie." : error.message;
+  } finally {
+    run.saving = false;
+    if (completedRun === run) get("save-online").disabled = get("save-local").disabled = false;
   }
-  event.currentTarget.hidden = true;
-  get("result-rankings").focus();
 };
 
 async function makePhoto(file) {
@@ -589,3 +649,6 @@ get("edit-form").onsubmit = event => {
   editor.close();
   if (game) start(game, false);
 };
+
+const initialGame = new URLSearchParams(location.search).get("gra");
+if (Object.hasOwn(titles, initialGame)) start(initialGame);

@@ -4,10 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fff9ee">
-  <title>Fabryka Gier · Fajna Fabryka</title>
-  <link rel="stylesheet" href="style.css?v=6">
-  <script src="challenges.js?v=6" defer></script>
-  <script src="app.js?v=6" defer></script>
+  <title>Fabryka Gier – gry edukacyjne dla dzieci online | Fajna Fabryka</title>
+  <meta name="description" content="Zagraj w dziewięć polskich gier edukacyjnych dla dzieci. Memory, liczenie, przypadki, matematyka i zagadki logiczne z rankingiem czasowym online.">
+  <link rel="canonical" href="https://fajnafabryka.pl/gry/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fabryka Gier – gry edukacyjne dla dzieci online | Fajna Fabryka">
+  <meta property="og:description" content="Zagraj w dziewięć polskich gier edukacyjnych dla dzieci. Memory, liczenie, przypadki, matematyka i zagadki logiczne z rankingiem czasowym online.">
+  <meta property="og:url" content="https://fajnafabryka.pl/gry/">
+  <link rel="stylesheet" href="style.css?v=7">
+  <script src="challenges.js?v=7" defer></script>
+  <script src="app.js?v=7" defer></script>
 </head>
 <body>
   <header class="top">
@@ -82,6 +88,20 @@
           <span class="arrow" aria-hidden="true">↗</span>
         </button>
       </div>
+      <nav class="game-guides" aria-labelledby="guides-title">
+        <h2 id="guides-title">Zasady gier i czego uczą</h2>
+        <ul>
+          <li><a href="znajdz-obrazek/">Znajdź obrazek</a></li>
+          <li><a href="memory/">Memory dla dzieci</a></li>
+          <li><a href="policz-obrazki/">Policz obrazki</a></li>
+          <li><a href="pierwsza-litera/">Pierwsza litera</a></li>
+          <li><a href="co-tu-nie-pasuje/">Co tu nie pasuje?</a></li>
+          <li><a href="matematyczna-misja/">Matematyczna misja</a></li>
+          <li><a href="detektyw-wzorow/">Detektyw wzorów</a></li>
+          <li><a href="lamacze-szyfrow/">Łamacze szyfrów</a></li>
+          <li><a href="mistrz-przypadkow/">Mistrz przypadków</a></li>
+        </ul>
+      </nav>
     </section>
     <section id="play" hidden>
       <button id="back" class="outline">← Wróć do gier</button>
@@ -104,8 +124,10 @@
             <label for="nickname">Pseudonim gracza</label>
             <div class="score-actions">
               <input id="nickname" type="text" maxlength="24" autocomplete="off" required>
-              <button class="primary" type="submit">Zapisz wynik</button>
+              <button id="save-online" class="primary" type="submit">Zapisz online</button>
+              <button id="save-local" class="outline" type="submit">Zapisz na urządzeniu</button>
             </div>
+            <p class="score-note">W rankingu online pseudonim jest publiczny. Wybierz wymyśloną nazwę.</p>
           </form>
           <p id="score-status" role="status"></p>
           <button type="button" class="outline" id="result-rankings">Zobacz ranking</button>
@@ -117,8 +139,9 @@
   <footer class="wrap">by Agatka i Olcia</footer>
   <dialog id="rankings" aria-labelledby="rankings-title">
     <h2 id="rankings-title">Ranking</h2>
-    <p>Najlepsze czasy zapisane w tej przeglądarce.</p>
+    <p>Porównaj czasy graczy z różnych urządzeń.</p>
     <div class="game-settings">
+      <label>Ranking <select id="rank-scope"><option value="online">Wspólny online</option><option value="local">Na tym urządzeniu</option></select></label>
       <label>Gra <select id="rank-game"></select></label>
       <label>Poziom <select id="rank-level"><option value="easy">Łatwy</option><option value="hard">Trudniejszy</option></select></label>
       <label id="rank-mode">Tryb <select id="rank-direction"><option value="picture">Nazwa → obrazek</option><option value="word">Obrazek → nazwa</option></select></label>

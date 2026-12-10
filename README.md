@@ -18,12 +18,20 @@ Dla graczy w wieku 10–12 lat:
 
 W panelu **Moje obrazki** można edytować nazwy sześciu kart oraz dodawać i usuwać zdjęcia używane w grach. Zmiany zapisują się w pamięci lokalnej przeglądarki. Ustawienia trzech kart z poprzedniej wersji są odczytywane automatycznie pod tym samym adresem witryny. Przycisk **Posłuchaj** korzysta z głosu dostępnego w przeglądarce lub systemie.
 
-Ranking przechowuje do dziesięciu najlepszych czasów na poziom każdej gry, po jednym wyniku na pseudonim. Tryby „Znajdź obrazek” mają osobne tablice. Czas biegnie od uruchomienia rozgrywki do ostatniej poprawnej odpowiedzi lub ostatniej pary. Zapis działa lokalnie w przeglądarce.
+## Ranking
+
+Wspólny ranking pokazuje do dziesięciu najlepszych czasów na poziom każdej gry. Tryby „Znajdź obrazek” mają osobne tablice. Serwer mierzy czas od rozpoczęcia do zgłoszenia ukończenia rozgrywki. Rozwiązania zadań są rozliczane w przeglądarce. Ranking jest przeznaczony do zabawy.
+
+Po zapisaniu wyniku online widoczny jest pseudonim oraz czas. Przeglądarka zachowuje identyfikator w ciasteczku, dzięki czemu z jednego urządzenia na daną tablicę trafia tylko najlepszy wynik. Lista wspólna działa między urządzeniami. Opcja „Na tym urządzeniu” nadal pokazuje wyniki zapisane lokalnie. Zdjęcia i nazwy kart pozostają w przeglądarce.
 
 ## Uruchomienie lokalne
 
-W katalogu repozytorium uruchom `python3 -m http.server 3000` i wejdź na `http://localhost:3000/gry/`.
+Wymagany jest PHP 8.1+ z rozszerzeniem PDO SQLite i obsługą zapisywalnych sesji. Z katalogu repozytorium uruchom `php -S localhost:3000` i wejdź na `http://localhost:3000/gry/`. Dla własnego katalogu danych użyj np. `GRY_DATA_DIR=/tmp/fabryka-gier-dane php -S localhost:3000`.
 
-## Wdrożenie
+## Wdrożenie przez FTP
 
-Skopiuj katalog `gry` do katalogu publicznego witryny. Serwer powinien obsługiwać `index.html` i przekierować `/gry` do `/gry/`. Projekt nie wymaga kompilacji, bazy danych ani zewnętrznych bibliotek.
+1. Wgraj zawartość katalogu `gry` do istniejącego katalogu publicznego `gry`, razem z podkatalogami gier, `ranking.php` i `sitemap.xml`.
+2. W panelu hostingu sprawdź wersję PHP (minimum 8.1) oraz dostępność PDO SQLite. PHP musi móc zapisywać sesje i dane rankingu.
+3. Jeżeli katalog publiczny domeny to np. `/home/uzytkownik/public_html`, baza domyślnie powstanie w `/home/uzytkownik/fabryka-gier-data/ranking.sqlite`. Jeśli PHP nie ma prawa utworzyć folderu, utwórz go poza katalogiem publicznym i nadaj użytkownikowi PHP prawo zapisu lub ustaw `GRY_DATA_DIR` na inną zapisywalną ścieżkę poza katalogiem publicznym.
+4. Sprawdź endpoint `https://fajnafabryka.pl/gry/ranking.php?game=memory&level=easy`. Dla nowej bazy odpowiedź to `{"entries":[]}`. Potem zapisz testowy wynik i otwórz ranking na innym urządzeniu.
+5. Zgłoś `https://fajnafabryka.pl/gry/sitemap.xml` w Google Search Console. Mapa zawiera stronę główną i dziewięć adresów gier. Na stronie sklepu dodaj link do `/gry/`, żeby można było trafić na gry z menu lub stopki.
