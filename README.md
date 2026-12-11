@@ -39,3 +39,19 @@ Wymagany jest PHP 8.1+ z rozszerzeniem PDO SQLite i obsługą zapisywalnych sesj
 3. Jeżeli katalog publiczny domeny to np. `/home/uzytkownik/public_html`, baza domyślnie powstanie w `/home/uzytkownik/fabryka-gier-data/ranking.sqlite`. Jeśli PHP nie ma prawa utworzyć folderu, utwórz go poza katalogiem publicznym i nadaj użytkownikowi PHP prawo zapisu lub ustaw `GRY_DATA_DIR` na inną zapisywalną ścieżkę poza katalogiem publicznym.
 4. Sprawdź endpoint `https://fajnafabryka.pl/gry/ranking.php?game=memory&level=easy`. Dla nowej bazy odpowiedź to `{"entries":[]}`. Potem zapisz testowy wynik i otwórz ranking na innym urządzeniu.
 5. Zgłoś `https://fajnafabryka.pl/gry/sitemap.xml` w Google Search Console. Mapa zawiera stronę główną i siedemnaście adresów gier. Na stronie sklepu dodaj link do `/gry/`, żeby można było trafić na gry z menu lub stopki.
+
+## Automatyczne wdrożenie na OVH
+
+Workflow **Wdróż gry na OVH** działa po zmianach w `gry/` na gałęzi `main`. Pierwszy raz można uruchomić go ręcznie w zakładce **Actions**. Wdrożenie używa jawnego FTPS na porcie 21, weryfikuje certyfikat serwera i aktualizuje pliki śledzone w `gry/`.
+
+1. W [panelu OVHcloud](https://www.ovh.com/manager/) wybierz **Web Cloud → Hosting → Twój hosting → FTP – SSH**. Odczytaj **serwer FTP** (pełną nazwę hosta) i **login**. Hasło ustawisz lub zmienisz z menu przy użytkowniku FTP. Użyj konta ograniczonego do katalogu gier, jeśli Twój pakiet pozwala je utworzyć.
+2. W zakładce **Multisite** sprawdź **Folder główny** domeny `fajnafabryka.pl`. Ścieżka w ustawieniach GitHuba ma prowadzić do istniejącego katalogu `gry` z perspektywy konta FTP. Przykład dla konta, które po połączeniu widzi katalog `www`: `www/gry`. Użyj `.` wyłącznie wtedy, gdy po zalogowaniu od razu widzisz pliki gier, w tym `index.html`.
+3. W repozytorium wejdź w **Settings → Secrets and variables → Actions → Variables → New repository variable** i dodaj:
+   - `OVH_FTP_HOST` — serwer FTP z OVH, bez `ftp://` i bez portu.
+   - `OVH_FTP_USER` — login FTP.
+   - `OVH_FTP_DIR` — ścieżka katalogu gier.
+   - `OVH_FTP_PORT` — opcjonalnie, domyślnie `21`.
+4. W tym samym widoku wybierz **Secrets → New repository secret**. W polu **Name** wpisz `OVH_FTP_PASSWORD`, a w polu **Secret** wklej hasło FTP. Zatwierdź **Add secret**.
+5. Otwórz **Actions → Wdróż gry na OVH → Run workflow**, wybierz `main` i uruchom. Końcowy krok porównuje zawartość publicznego `/gry/index.html` z wdrożoną wersją.
+
+Przed wysłaniem plików skrypt sprawdza istniejący `index.html` w katalogu docelowym. Każdy plik najpierw trafia na serwer pod tymczasową nazwą, a potem zastępuje odpowiedni plik. Baza rankingu poza katalogiem publicznym i dodatkowe pliki na hostingu pozostają na serwerze.
