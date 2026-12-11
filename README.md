@@ -26,7 +26,7 @@ Nowe gry w dziale „Gry dobre dla mózgu” to **Labirynt** (20 lub 30 punktów
 
 Wspólny ranking pokazuje do dziesięciu najlepszych czasów na poziom każdej gry. Tryby „Znajdź obrazek” mają osobne tablice. Serwer mierzy czas od rozpoczęcia do zgłoszenia ukończenia rozgrywki. Rozwiązania zadań są rozliczane w przeglądarce. Ranking jest przeznaczony do zabawy.
 
-Po zapisaniu wyniku online widoczny jest pseudonim oraz czas. Przeglądarka zachowuje identyfikator w ciasteczku, dzięki czemu z jednego urządzenia na daną tablicę trafia tylko najlepszy wynik. Lista wspólna działa między urządzeniami. Opcja „Na tym urządzeniu” nadal pokazuje wyniki zapisane lokalnie. Zdjęcia i nazwy kart pozostają w przeglądarce.
+Po zapisaniu wyniku online widoczny jest pseudonim oraz czas. Przeglądarka zachowuje identyfikator w ciasteczku, dzięki czemu z jednego urządzenia na daną tablicę trafia tylko najlepszy wynik. Lista wspólna działa między urządzeniami. Wyniki trafiają wyłącznie do rankingu wspólnego. Zdjęcia i nazwy kart pozostają w przeglądarce.
 
 ## Uruchomienie lokalne
 

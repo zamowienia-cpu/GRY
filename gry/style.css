@@ -155,7 +155,8 @@ dialog h2 + p { margin-top: 8px; }
 .guide-play { display: inline-block; margin-top: 20px; }
 .catalog-nav, .class-nav { display: flex; flex-wrap: wrap; gap: .55rem; margin-block: 20px; }
 .catalog-nav a, .class-nav a { text-decoration: none; }
-#dla-mozgu h3, #edukacyjne h3 { margin: 24px 0 10px; }
+#dla-mozgu > .games { margin-top: 16px; }
+#edukacyjne h3 { margin: 24px 0 10px; }
 #edukacyjne h3 { scroll-margin-block-start: 14px; }
 #arcade { margin: 18px auto 0; max-width: 430px; }
 .maze-grid, .target-grid { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); gap: 3px; }

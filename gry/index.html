@@ -11,10 +11,10 @@
   <meta property="og:title" content="Fabryka Gier – gry edukacyjne dla dzieci online | Fajna Fabryka">
   <meta property="og:description" content="Zagraj w łamigłówki, memory, labirynt i gry zręcznościowe albo wybierz szkolne gry edukacyjne według klasy. Rywalizuj w rankingu online.">
   <meta property="og:url" content="https://fajnafabryka.pl/gry/">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=10">
   <script src="challenges.js?v=9" defer></script>
   <script src="arcade.js?v=8" defer></script>
-  <script src="app.js?v=9" defer></script>
+  <script src="app.js?v=10" defer></script>
 </head>
 <body>
   <header class="top">
@@ -44,47 +44,37 @@
       </nav>
       <section id="dla-mozgu" aria-labelledby="brain-title">
         <h2 id="brain-title">Gry dobre dla mózgu</h2>
-        <h3>Łamigłówki</h3>
         <div class="games">
-        <button class="game lemon" data-game="odd">
-          <span class="game-icon" aria-hidden="true">👀</span>
-          <span><strong>Co tu nie pasuje?</strong><small>Wskaż obrazek, który jest inny.</small></span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </button>
-        <button class="game mint" data-game="sequence">
-          <span class="game-icon" aria-hidden="true">🧠</span>
-          <span><strong>Detektyw wzorów</strong><small>Odkryj regułę ukrytą w ciągu liczb.</small></span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </button>
-        <button class="game lilac" data-game="cipher">
-          <span class="game-icon" aria-hidden="true">🔐</span>
-          <span><strong>Łamacze szyfrów</strong><small>Odszyfruj słowa zapisane tajnym kodem.</small></span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </button>
-        </div>
-        <h3>Memory</h3>
-        <div class="games">
-        <button class="game lilac" data-game="memory">
-          <span class="game-icon" aria-hidden="true">🧩</span>
-          <span><strong>Memory</strong><small>Odkrywaj karty i łącz je w pary.</small></span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </button>
-        </div>
-        <h3>Labirynty</h3>
-        <div class="games">
-        <button class="game sky" data-game="maze">
-          <span class="game-icon" aria-hidden="true">🧭</span>
-          <span><strong>Labirynt</strong><small>Znajdź drogę do mety.</small></span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </button>
-        </div>
-        <h3>Gry zręcznościowe</h3>
-        <div class="games">
-        <button class="game peach" data-game="reflex">
-          <span class="game-icon" aria-hidden="true">⭐</span>
-          <span><strong>Złap gwiazdę</strong><small>Trafiaj w gwiazdy pojawiające się na planszy.</small></span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </button>
+          <button class="game lemon" data-game="odd">
+            <span class="game-icon" aria-hidden="true">👀</span>
+            <span><strong>Co tu nie pasuje?</strong><small>Wskaż obrazek, który jest inny.</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="game mint" data-game="sequence">
+            <span class="game-icon" aria-hidden="true">🧠</span>
+            <span><strong>Detektyw wzorów</strong><small>Odkryj regułę ukrytą w ciągu liczb.</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="game lilac" data-game="cipher">
+            <span class="game-icon" aria-hidden="true">🔐</span>
+            <span><strong>Łamacze szyfrów</strong><small>Odszyfruj słowa zapisane tajnym kodem.</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="game lilac" data-game="memory">
+            <span class="game-icon" aria-hidden="true">🧩</span>
+            <span><strong>Memory</strong><small>Odkrywaj karty i łącz je w pary.</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="game sky" data-game="maze">
+            <span class="game-icon" aria-hidden="true">🧭</span>
+            <span><strong>Labirynt</strong><small>Znajdź drogę do mety.</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="game peach" data-game="reflex">
+            <span class="game-icon" aria-hidden="true">⭐</span>
+            <span><strong>Złap gwiazdę</strong><small>Trafiaj w gwiazdy pojawiające się na planszy.</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
         </div>
       </section>
       <section id="edukacyjne" aria-labelledby="school-title">
@@ -225,8 +215,7 @@
             <label for="nickname">Pseudonim gracza</label>
             <div class="score-actions">
               <input id="nickname" type="text" maxlength="24" autocomplete="off" required>
-              <button id="save-online" class="primary" type="submit">Zapisz online</button>
-              <button id="save-local" class="outline" type="submit">Zapisz na urządzeniu</button>
+              <button id="save-online" class="primary" type="submit">Zapisz wynik</button>
             </div>
             <p class="score-note">W rankingu online pseudonim jest publiczny. Wybierz wymyśloną nazwę.</p>
           </form>
@@ -242,7 +231,6 @@
     <h2 id="rankings-title">Ranking</h2>
     <p>Porównaj czasy graczy z różnych urządzeń.</p>
     <div class="game-settings">
-      <label>Ranking <select id="rank-scope"><option value="online">Wspólny online</option><option value="local">Na tym urządzeniu</option></select></label>
       <label>Gra <select id="rank-game"></select></label>
       <label>Poziom <select id="rank-level"><option value="easy">Łatwy</option><option value="hard">Trudniejszy</option></select></label>
       <label id="rank-mode">Tryb <select id="rank-direction"><option value="picture">Nazwa → obrazek</option><option value="word">Obrazek → nazwa</option></select></label>
