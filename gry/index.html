@@ -11,11 +11,12 @@
   <meta property="og:title" content="Fabryka Gier – gry edukacyjne dla dzieci online | Fajna Fabryka">
   <meta property="og:description" content="Zagraj w łamigłówki, memory, labirynt i gry zręcznościowe albo wybierz szkolne gry edukacyjne według klasy. Rywalizuj w rankingu online.">
   <meta property="og:url" content="https://fajnafabryka.pl/gry/">
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=12">
   <script src="challenges.js?v=9" defer></script>
   <script src="arcade.js?v=8" defer></script>
-  <script src="class-one.js?v=11" defer></script>
-  <script src="app.js?v=11" defer></script>
+  <script src="class-one.js?v=12" defer></script>
+  <script src="class-two.js?v=12" defer></script>
+  <script src="app.js?v=12" defer></script>
 </head>
 <body>
   <header class="top">
@@ -152,12 +153,74 @@
           </button>
         </div>
         <h3 id="klasa-2">Klasa 2</h3>
+        <h4>Edukacja polonistyczna</h4>
+        <div class="games">
+          <button class="game sky" data-game="texts2">
+            <span class="game-icon" aria-hidden="true">📖</span>
+            <span><strong>Czytanie i słuchanie</strong><small>Czytaj na głos lub po cichu, odsłuchuj opowiadania i odpowiadaj na pytania o tekst.</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="game peach" data-game="writing2">
+            <span class="game-icon" aria-hidden="true">✒️</span>
+            <span><strong>Pisanie i kaligrafia</strong><small>Ćwicz pismo w liniaturze oraz przepisywanie zdań, zapis z pamięci i dyktando.</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="game mint" data-game="composition2">
+            <span class="game-icon" aria-hidden="true">📝</span>
+            <span><strong>Formy wypowiedzi</strong><small>Napisz krótkie opowiadanie, opis, życzenia lub list i porównaj tekst z przykładem.</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="game lilac" data-game="spelling2">
+            <span class="game-icon" aria-hidden="true">🔤</span>
+            <span><strong>Ortografia i gramatyka</strong><small>Ćwicz ó i u, rz i ż, ch i h, wielkie litery oraz podstawowe części mowy.</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+        </div>
+        <h4>Edukacja matematyczna</h4>
         <div class="games">
         <button class="game mint" data-game="addition">
           <span class="game-icon" aria-hidden="true">➕</span>
           <span><strong>Dodawanie i odejmowanie</strong><small>Matematyka · Liczenie w pamięci w zakresie 100.</small></span>
           <span class="arrow" aria-hidden="true">↗</span>
         </button>
+          <button class="game mint" data-game="multiply2">
+            <span class="game-icon" aria-hidden="true">✖️</span>
+            <span><strong>Mnożenie i dzielenie</strong><small>Zamieniaj powtarzające się dodawanie na mnożenie i dziel przedmioty po równo.</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="game sky" data-game="wordproblems2">
+            <span class="game-icon" aria-hidden="true">🧮</span>
+            <span><strong>Zadania tekstowe</strong><small>Rozwiązuj zadania z treścią. Zapisz działanie i wpisz odpowiedź.</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="game peach" data-game="practical2">
+            <span class="game-icon" aria-hidden="true">🕒</span>
+            <span><strong>Obliczenia praktyczne</strong><small>Odczytuj zegar i kalendarz, licz złote i grosze oraz przeliczaj miary.</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="game lemon" data-game="geometry2">
+            <span class="game-icon" aria-hidden="true">📐</span>
+            <span><strong>Geometria</strong><small>Rozpoznawaj koło, trójkąt, kwadrat i prostokąt. Rysuj odcinki między punktami.</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+        </div>
+        <h4>Edukacja przyrodnicza i społeczna</h4>
+        <div class="games">
+          <button class="game mint" data-game="nature2">
+            <span class="game-icon" aria-hidden="true">🌳</span>
+            <span><strong>Świat przyrody</strong><small>Poznawaj budowę roślin, pory roku i zwierzęta lasu, łąki i pola.</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="game sky" data-game="health2">
+            <span class="game-icon" aria-hidden="true">♻️</span>
+            <span><strong>Ekologia i zdrowie</strong><small>Ćwicz segregację odpadów, ochronę przyrody, zdrowe odżywianie i higienę.</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="game lilac" data-game="citizenship2">
+            <span class="game-icon" aria-hidden="true">🚦</span>
+            <span><strong>Społeczeństwo i bezpieczeństwo</strong><small>Poznaj prawa i obowiązki ucznia, zasady ruchu, numery alarmowe i symbole Polski.</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
         </div>
         <h3 id="klasa-3">Klasa 3</h3>
         <div class="games">
@@ -233,6 +296,17 @@
           <li><a href="czytanie-i-alfabet/">Czytanie i alfabet</a></li>
           <li><a href="pisanie-w-liniaturze/">Pisanie w liniaturze</a></li>
           <li><a href="swiadomosc-jezykowa/">Świadomość językowa</a></li>
+          <li><a href="czytanie-i-sluchanie/">Czytanie i słuchanie</a></li>
+          <li><a href="pisanie-i-kaligrafia/">Pisanie i kaligrafia</a></li>
+          <li><a href="formy-wypowiedzi/">Formy wypowiedzi</a></li>
+          <li><a href="ortografia-i-gramatyka/">Ortografia i gramatyka</a></li>
+          <li><a href="mnozenie-i-dzielenie/">Mnożenie i dzielenie</a></li>
+          <li><a href="zadania-tekstowe/">Zadania tekstowe</a></li>
+          <li><a href="obliczenia-praktyczne/">Obliczenia praktyczne</a></li>
+          <li><a href="geometria-klasa-2/">Geometria</a></li>
+          <li><a href="swiat-przyrody/">Świat przyrody</a></li>
+          <li><a href="ekologia-i-zdrowie/">Ekologia i zdrowie</a></li>
+          <li><a href="spoleczenstwo-i-bezpieczenstwo/">Społeczeństwo i bezpieczeństwo</a></li>
           <li><a href="sluchanie-i-mowienie/">Słuchanie i mówienie</a></li>
           <li><a href="liczby-i-dzialania/">Liczby i działania</a></li>
           <li><a href="geometria-i-przestrzen/">Geometria i przestrzeń</a></li>
@@ -260,7 +334,10 @@
         </details>
         <div id="ruler" class="ruler" role="img" hidden></div>
         <div id="example" hidden></div>
+        <div id="school-clock" class="school-clock" role="img" hidden></div>
+        <div id="school-segment" class="school-segment" role="group" aria-label="Punkty odcinka" hidden></div>
         <form id="typed-answer" class="writing-actions" hidden>
+          <label id="calculation-label" hidden>Obliczenie <input id="typed-calculation" type="text" maxlength="60" autocomplete="off"></label>
           <input id="typed-value" type="text" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" autocomplete="off" aria-label="Wpisz liczbę" required>
           <button class="primary">Sprawdź</button>
         </form>

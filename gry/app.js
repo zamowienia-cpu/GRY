@@ -47,7 +47,18 @@ const titles = {
   measures: "Pomiary i obliczenia praktyczne",
   nature: "Środowisko i pory roku",
   safety: "Bezpieczeństwo",
-  community: "Relacje i tożsamość"
+  community: "Relacje i tożsamość",
+  texts2: "Czytanie i słuchanie",
+  writing2: "Pisanie i kaligrafia",
+  composition2: "Formy wypowiedzi",
+  spelling2: "Ortografia i gramatyka",
+  multiply2: "Mnożenie i dzielenie",
+  wordproblems2: "Zadania tekstowe",
+  practical2: "Obliczenia praktyczne",
+  geometry2: "Geometria",
+  nature2: "Świat przyrody",
+  health2: "Ekologia i zdrowie",
+  citizenship2: "Społeczeństwo i bezpieczeństwo"
 };
 const settings = {};
 let moves;
@@ -159,6 +170,8 @@ function start(mode, focus = true) {
   get("example").hidden = true;
   get("puzzle-text").hidden = true;
   get("typed-answer").hidden = true;
+  get("school-clock").hidden = true;
+  get("school-segment").hidden = true;
   get("ruler").hidden = true;
   get("arcade").classList.remove("writing-panel");
   get("arcade").replaceChildren();
@@ -196,7 +209,7 @@ function question(target, hard) {
 }
 
 function showQuestion() {
-  const { prompt, example, options, clue, explanation, written, speech, ruler, typed } = puzzleGenerators[game]
+  const { prompt, example, options, clue, explanation, written, speech, openText, ruler, typed, calculations, answerLabel, clock, segment } = puzzleGenerators[game]
     ? order[round]
     : question(order[round], get("difficulty").value === "hard");
   get("prompt").textContent = prompt;
@@ -205,9 +218,10 @@ function showQuestion() {
   get("puzzle-clue").classList.toggle("written-letter", Boolean(written));
   const transcript = get("puzzle-text");
   transcript.hidden = !speech;
-  transcript.open = !!speech && !("speechSynthesis" in window);
+  transcript.open = !!speech && (openText || !("speechSynthesis" in window));
   get("transcript").textContent = speech || "";
   showRuler(ruler);
+  showClock(clock);
   get("progress").textContent = "Runda " + (round + 1) + " z " + order.length;
   get("feedback").textContent = "";
   advance.hidden = true;
@@ -225,7 +239,12 @@ function showQuestion() {
   const typedValue = get("typed-value");
   typedForm.hidden = !typed;
   typedForm.reset();
-  cards.hidden = Boolean(typed);
+  const calculation = get("typed-calculation");
+  calculation.required = Boolean(calculations);
+  calculation.disabled = !calculations;
+  get("calculation-label").hidden = !calculations;
+  typedValue.setAttribute("aria-label", answerLabel || "Wpisz liczbę");
+  cards.hidden = Boolean(typed || segment);
   let retried = false;
   const choices = options.map(option => {
     const card = button(option.label);
@@ -270,10 +289,26 @@ function showQuestion() {
   cards.classList.toggle("wide", choices.length === 4);
   cards.classList.toggle("school-cards", schoolQuizModes.includes(game));
   cards.replaceChildren(...choices);
+  showSegment(segment, () => {
+    choices[options.findIndex(option => option.answer)].click();
+  }, () => {
+    retried = true;
+    get("feedback").textContent = "To inne końce odcinka. Spróbuj jeszcze raz.";
+  });
   if (typed) {
     typedForm.onsubmit = event => {
       event.preventDefault();
-      const answerIndex = options.findIndex(option => option.value === Number(typedValue.value));
+      const entered = Number(typedValue.value);
+      if (calculations) {
+        const normalize = value => value.replace(/\s/g, "").replace(/−/g, "-");
+        const expression = normalize(calculation.value).replace(new RegExp(`=${entered}$`), "");
+        if (!calculations.some(value => normalize(value) === expression)) {
+          retried = true;
+          get("feedback").textContent = "Sprawdź działania i wpisz je w kolejności z zadania.";
+          return;
+        }
+      }
+      const answerIndex = options.findIndex(option => option.value === entered);
       if (answerIndex < 0) {
         retried = true;
         get("feedback").textContent = "Spróbuj jeszcze raz!";

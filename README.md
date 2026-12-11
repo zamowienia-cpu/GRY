@@ -1,6 +1,6 @@
 # Fabryka gier
 
-Dwadzieścia cztery gry po polsku w dwóch działach: „Gry dobre dla mózgu” i „Gry edukacyjne” dopasowane do tematów klas 1–8.
+Trzydzieści pięć gier po polsku w dwóch działach: „Gry dobre dla mózgu” i „Gry edukacyjne” dopasowane do tematów klas 1–8.
 Na poziomie łatwym gra obejmuje 20 zadań, a na trudniejszym 30. Ranking nowych rozgrywek używa osobnych tablic dla tych długości.
 
 - **Memory** – odkryj 20 lub 30 par na kilku planszach. Gra liczy próby i znalezione pary.
@@ -21,6 +21,8 @@ Nowe gry w dziale „Gry dobre dla mózgu” to **Labirynt** (20 lub 30 punktów
 
 Klasa 1 obejmuje dziesięć gier z trzech obszarów: polonistycznego, matematycznego oraz przyrodniczego i społecznego. W pisaniu odręcznym gracz sam porównuje zapis z wzorem, a ćwiczenia z klawiaturą są sprawdzane automatycznie. Teksty do słuchania mają też wersję do czytania.
 
+Klasa 2 zachowuje „Dodawanie i odejmowanie” i dodaje jedenaście gier. Obejmują m.in. dyktando, redagowanie własnych tekstów, obliczenia z treścią, zegar wskazówkowy, rysowanie odcinków oraz zadania przyrodnicze i społeczne.
+
 ## Ranking
 
 Wspólny ranking pokazuje do dziesięciu najlepszych czasów na poziom każdej gry. Serwer mierzy czas od rozpoczęcia do zgłoszenia ukończenia rozgrywki. Rozwiązania zadań są rozliczane w przeglądarce. Ranking jest przeznaczony do zabawy.
@@ -37,7 +39,7 @@ Wymagany jest PHP 8.1+ z rozszerzeniem PDO SQLite i obsługą zapisywalnych sesj
 2. W panelu hostingu sprawdź wersję PHP (minimum 8.1) oraz dostępność PDO SQLite. PHP musi móc zapisywać sesje i dane rankingu.
 3. Jeżeli katalog publiczny domeny to np. `/home/uzytkownik/public_html`, baza domyślnie powstanie w `/home/uzytkownik/fabryka-gier-data/ranking.sqlite`. Jeśli PHP nie ma prawa utworzyć folderu, utwórz go poza katalogiem publicznym i nadaj użytkownikowi PHP prawo zapisu lub ustaw `GRY_DATA_DIR` na inną zapisywalną ścieżkę poza katalogiem publicznym.
 4. Sprawdź endpoint `https://fajnafabryka.pl/gry/ranking.php?game=memory&level=easy`. Dla nowej bazy odpowiedź to `{"entries":[]}`. Potem zapisz testowy wynik i otwórz ranking na innym urządzeniu.
-5. Zgłoś `https://fajnafabryka.pl/gry/sitemap.xml` w Google Search Console. Mapa zawiera stronę główną i dwadzieścia cztery adresy gier. Na stronie sklepu dodaj link do `/gry/`, żeby można było trafić na gry z menu lub stopki.
+5. Zgłoś `https://fajnafabryka.pl/gry/sitemap.xml` w Google Search Console. Mapa zawiera stronę główną i trzydzieści pięć adresów gier. Na stronie sklepu dodaj link do `/gry/`, żeby można było trafić na gry z menu lub stopki.
 
 ## Automatyczne wdrożenie na OVH
 

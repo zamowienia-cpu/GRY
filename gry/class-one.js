@@ -296,19 +296,19 @@ const copyWords = ["mama", "dom", "sowa", "mapa", "Ola ma kota.", "Tata czyta.",
   "Ania ma psa.", "Kuba lubi las.", "Pies pije wodę.", "Ola rysuje mapę.", "Kotek śpi.",
   "Rano pada deszcz.", "Pola ma zielony zeszyt.", "W ogrodzie rośnie fasola."];
 
-function playWriting(hard) {
+function playWriting(hard, activity) {
   const panel = get("arcade");
   panel.classList.add("writing-panel");
   const total = levelSize(get("difficulty").value);
   const letters = shuffled(polishLetters.flatMap(letter => [letter, letter.toLowerCase()]));
   const words = shuffled(copyWords);
-  const tasks = hard
+  const [gameId, tasks] = activity || ["writing", hard
     ? [...letters.slice(0, 10).map(text => ["free", text]),
        ...words.slice(0, 5).map(text => ["copy", text]),
        ...shuffledRounds(copyWords, 15).map(text => ["memory", text])]
     : [...letters.slice(0, 10).map(text => ["trace", text]),
        ...letters.slice(10, 15).map(text => ["free", text]),
-       ...words.slice(0, 5).map(text => ["copy", text])];
+       ...words.slice(0, 5).map(text => ["copy", text])]];
   let index = 0;
   let completed = false;
 
@@ -316,7 +316,7 @@ function playWriting(hard) {
     if (completed) return;
     completed = true;
     if (index + 1 === total) {
-      finishArcade("writing", message + " Wszystkie zadania ukończone.");
+      finishArcade(gameId, message + " Wszystkie zadania ukończone.");
       return;
     }
     get("feedback").textContent = message;
@@ -411,7 +411,8 @@ function playWriting(hard) {
 
     get("prompt").textContent = mode === "copy"
       ? "Przepisz wyraz lub zdanie. Zwróć uwagę na wielkie litery i kropkę."
-      : "Przeczytaj wzór, ukryj go i zapisz tekst z pamięci.";
+      : mode === "dictation" ? "Odsłuchaj zdanie i zapisz je ze słuchu."
+        : "Przeczytaj wzór, ukryj go i zapisz tekst z pamięci.";
     const form = document.createElement("form");
     form.className = "writing-actions";
     const input = document.createElement("input");
@@ -446,7 +447,24 @@ function playWriting(hard) {
       input.disabled = check.disabled = true;
       accept("Brawo! Zapis jest poprawny.");
     };
-    panel.replaceChildren(model, hide, form);
+    if (mode === "dictation") {
+      model.hidden = true;
+      const audio = document.createElement("button");
+      audio.className = "outline";
+      audio.type = "button";
+      audio.textContent = "Odsłuchaj zdanie";
+      audio.hidden = !("speechSynthesis" in window);
+      audio.onclick = () => say(text);
+      const reveal = document.createElement("details");
+      const summary = document.createElement("summary");
+      summary.textContent = "Pokaż tekst zamiast odsłuchu";
+      const transcript = document.createElement("p");
+      transcript.textContent = text;
+      reveal.append(summary, transcript);
+      panel.replaceChildren(model, audio, reveal, form);
+    } else {
+      panel.replaceChildren(model, hide, form);
+    }
   }
 
   show();

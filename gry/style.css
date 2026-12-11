@@ -191,3 +191,20 @@ dialog h2 + p { margin-top: 8px; }
 .writing-paper canvas { display: block; position: relative; width: 100%; touch-action: none; }
 .writing-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-top: 12px; }
 .writing-actions input { min-width: 0; padding: 8px; border: 1px solid #827490; border-radius: 8px; }
+.school-clock { position: relative; width: min(52vw, 190px); aspect-ratio: 1; margin: 14px auto; border: 3px solid var(--ink); border-radius: 50%; background: #fffaf0; }
+.clock-number { position: absolute; transform: translate(-50%, -50%); font-weight: 800; font-size: .9rem; }
+.clock-hand { position: absolute; left: calc(50% - 2px); bottom: 50%; width: 4px; background: var(--ink); border-radius: 3px; transform-origin: bottom; }
+.clock-short { height: 24%; }
+.clock-long { height: 34%; background: var(--purple); }
+.school-segment { position: relative; display: grid; grid-template-columns: repeat(var(--points), minmax(0, 1fr)); max-width: 470px; margin: 14px auto; }
+.school-segment.vertical { width: 56px; grid-template-columns: 1fr; grid-template-rows: repeat(var(--points), 34px); }
+.segment-point { min-width: 0; min-height: 34px; padding: 2px; position: relative; border: 1px solid var(--ink); margin: 1px; border-radius: 8px; background: #f3e6ff; font-weight: 800; }
+.segment-point[aria-pressed="true"] { background: #ffda7c; }
+.segment-line { position: absolute; left: var(--segment-start); width: var(--segment-length); top: 50%; height: 4px; background: #a83949; z-index: 1; pointer-events: none; }
+.vertical .segment-line { left: 50%; top: var(--segment-start); width: 4px; height: var(--segment-length); }
+.segment-line.correct { background: #32754f; }
+#calculation-label { display: flex; align-items: center; gap: .45rem; }
+#typed-value { width: 7em; }
+.composition-form { display: grid; justify-items: center; gap: .65rem; margin: 10px 0; }
+.composition-form textarea { width: 100%; padding: 10px; border: 1px solid #827490; border-radius: 8px; font: inherit; }
+.composition-form + div { text-align: left; }
