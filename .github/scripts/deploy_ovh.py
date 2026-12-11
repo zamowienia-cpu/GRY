@@ -50,7 +50,15 @@ def destination(sftp, directory):
     candidates = [directory]
     if directory != "." and not directory.startswith("/"):
         candidates.append("/" + directory)
-    for candidate in candidates:
+    try:
+        home = sftp.normalize(".")
+        print(f"Katalog startowy SFTP: {home}")
+        if home != "/" and not directory.startswith("/"):
+            candidates.extend([str(PurePosixPath(home, directory)), home])
+    except OSError as error:
+        print(f"Nie można ustalić katalogu startowego SFTP: {error}")
+    candidates.append(".")
+    for candidate in dict.fromkeys(candidates):
         index = str(PurePosixPath(candidate, "index.html"))
         try:
             with sftp.open(index, "rb") as current:
