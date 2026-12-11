@@ -58,7 +58,16 @@ const titles = {
   geometry2: "Geometria",
   nature2: "Świat przyrody",
   health2: "Ekologia i zdrowie",
-  citizenship2: "Społeczeństwo i bezpieczeństwo"
+  citizenship2: "Społeczeństwo i bezpieczeństwo",
+  reading3: "Czytanie i praca z tekstem",
+  writing3: "Pisanie i redagowanie",
+  grammar3: "Gramatyka i ortografia",
+  numbers3: "Liczby i działania do 1000",
+  problems3: "Wieloetapowe zadania tekstowe",
+  practical3: "Geometria i praktyczne obliczenia",
+  nature3: "Przyroda i ekologia",
+  health3: "Człowiek i zdrowie",
+  poland3: "Geografia i historia Polski"
 };
 const settings = {};
 let moves;
@@ -171,6 +180,7 @@ function start(mode, focus = true) {
   get("puzzle-text").hidden = true;
   get("typed-answer").hidden = true;
   get("school-clock").hidden = true;
+  get("school-map").hidden = true;
   get("school-segment").hidden = true;
   get("ruler").hidden = true;
   get("arcade").classList.remove("writing-panel");
@@ -209,7 +219,7 @@ function question(target, hard) {
 }
 
 function showQuestion() {
-  const { prompt, example, options, clue, explanation, written, speech, openText, ruler, typed, calculations, answerLabel, clock, segment } = puzzleGenerators[game]
+  const { prompt, example, options, clue, explanation, written, speech, openText, ruler, typed, calculations, answerLabel, clock, segment, map } = puzzleGenerators[game]
     ? order[round]
     : question(order[round], get("difficulty").value === "hard");
   get("prompt").textContent = prompt;
@@ -222,6 +232,7 @@ function showQuestion() {
   get("transcript").textContent = speech || "";
   showRuler(ruler);
   showClock(clock);
+  showPolandMap(map);
   get("progress").textContent = "Runda " + (round + 1) + " z " + order.length;
   get("feedback").textContent = "";
   advance.hidden = true;
@@ -244,6 +255,8 @@ function showQuestion() {
   calculation.disabled = !calculations;
   get("calculation-label").hidden = !calculations;
   typedValue.setAttribute("aria-label", answerLabel || "Wpisz liczbę");
+  typedValue.maxLength = game === "problems3" ? 4 : 2;
+  typedValue.pattern = game === "problems3" ? "[0-9]{1,4}" : "[0-9]{1,2}";
   cards.hidden = Boolean(typed || segment);
   let retried = false;
   const choices = options.map(option => {
@@ -300,7 +313,7 @@ function showQuestion() {
       event.preventDefault();
       const entered = Number(typedValue.value);
       if (calculations) {
-        const normalize = value => value.replace(/\s/g, "").replace(/−/g, "-");
+        const normalize = value => value.replace(/(?:\r?\n|;)+/g, ";").replace(/\s/g, "").replace(/−/g, "-").replace(/[×·x]/gi, "*");
         const expression = normalize(calculation.value).replace(new RegExp(`=${entered}$`), "");
         if (!calculations.some(value => normalize(value) === expression)) {
           retried = true;

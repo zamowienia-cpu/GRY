@@ -11,12 +11,13 @@
   <meta property="og:title" content="Fabryka Gier – gry edukacyjne dla dzieci online | Fajna Fabryka">
   <meta property="og:description" content="Zagraj w łamigłówki, memory, labirynt i gry zręcznościowe albo wybierz szkolne gry edukacyjne według klasy. Rywalizuj w rankingu online.">
   <meta property="og:url" content="https://fajnafabryka.pl/gry/">
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=13">
   <script src="challenges.js?v=9" defer></script>
   <script src="arcade.js?v=8" defer></script>
-  <script src="class-one.js?v=12" defer></script>
-  <script src="class-two.js?v=12" defer></script>
-  <script src="app.js?v=12" defer></script>
+  <script src="class-one.js?v=13" defer></script>
+  <script src="class-two.js?v=13" defer></script>
+  <script src="class-three.js?v=13" defer></script>
+  <script src="app.js?v=13" defer></script>
 </head>
 <body>
   <header class="top">
@@ -222,13 +223,65 @@
             <span class="arrow" aria-hidden="true">↗</span>
           </button>
         </div>
-        <h3 id="klasa-3">Klasa 3</h3>
+        <h3 id="klasa-3">Klasa 2</h3>
+        <h4>Edukacja polonistyczna</h4>
+        <div class="games">
+          <button class="game sky" data-game="reading3">
+            <span class="game-icon" aria-hidden="true">📖</span>
+            <span><strong>Czytanie i praca z tekstem</strong><small>Czytaj ze zrozumieniem i wskaż bohaterów, miejsce, czas oraz kolejność zdarzeń.</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="game peach" data-game="writing3">
+            <span class="game-icon" aria-hidden="true">✍️</span>
+            <span><strong>Pisanie i redagowanie</strong><small>Ćwicz dyktanda, zapis z pamięci oraz samodzielne tworzenie dłuższych tekstów.</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="game lilac" data-game="grammar3">
+            <span class="game-icon" aria-hidden="true">🔤</span>
+            <span><strong>Gramatyka i ortografia</strong><small>Rozpoznawaj części mowy i ćwicz alfabet, sylaby, pisownię oraz interpunkcję.</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+        </div>
+        <h4>Edukacja matematyczna</h4>
         <div class="games">
         <button class="game lilac" data-game="times">
           <span class="game-icon" aria-hidden="true">✖️</span>
           <span><strong>Tabliczka mnożenia</strong><small>Matematyka · Mnożenie i dzielenie w zakresie 100.</small></span>
           <span class="arrow" aria-hidden="true">↗</span>
         </button>
+          <button class="game mint" data-game="numbers3">
+            <span class="game-icon" aria-hidden="true">🔢</span>
+            <span><strong>Liczby i działania do 1000</strong><small>Licz do 1000, ćwicz dodawanie, odejmowanie, dzielenie i równania z x.</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="game sky" data-game="problems3">
+            <span class="game-icon" aria-hidden="true">🧮</span>
+            <span><strong>Wieloetapowe zadania tekstowe</strong><small>Rozwiąż zadanie w kilku krokach. Wpisz obliczenia oraz wynik.</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="game lemon" data-game="practical3">
+            <span class="game-icon" aria-hidden="true">📐</span>
+            <span><strong>Geometria i praktyczne obliczenia</strong><small>Rozpoznawaj figury, licz ich obwody i ćwicz obliczenia z życia codziennego.</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+        </div>
+        <h4>Edukacja przyrodnicza i społeczna</h4>
+        <div class="games">
+          <button class="game mint" data-game="nature3">
+            <span class="game-icon" aria-hidden="true">🌍</span>
+            <span><strong>Przyroda i ekologia</strong><small>Poznaj ekosystemy, pogodę, Układ Słoneczny i zasady ochrony przyrody.</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="game peach" data-game="health3">
+            <span class="game-icon" aria-hidden="true">🍎</span>
+            <span><strong>Człowiek i zdrowie</strong><small>Poznaj podstawy działania organizmu, zdrowe nawyki i numery alarmowe.</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="game sky" data-game="poland3">
+            <span class="game-icon" aria-hidden="true">🗺️</span>
+            <span><strong>Geografia i historia Polski</strong><small>Rozpoznaj rzeki, góry i krainy na mapie. Powtórz ważne wydarzenia i symbole narodowe.</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
         </div>
         <h3 id="klasa-4">Klasa 4</h3>
         <div class="games">
@@ -302,6 +355,15 @@
           <li><a href="ortografia-i-gramatyka/">Ortografia i gramatyka</a></li>
           <li><a href="mnozenie-i-dzielenie/">Mnożenie i dzielenie</a></li>
           <li><a href="zadania-tekstowe/">Zadania tekstowe</a></li>
+          <li><a href="czytanie-i-praca-z-tekstem/">Czytanie i praca z tekstem</a></li>
+          <li><a href="pisanie-i-redagowanie/">Pisanie i redagowanie</a></li>
+          <li><a href="gramatyka-i-ortografia-klasa-3/">Gramatyka i ortografia</a></li>
+          <li><a href="liczby-do-1000/">Liczby i działania do 1000</a></li>
+          <li><a href="wieloetapowe-zadania-tekstowe/">Wieloetapowe zadania tekstowe</a></li>
+          <li><a href="geometria-i-praktyczne-obliczenia/">Geometria i praktyczne obliczenia</a></li>
+          <li><a href="przyroda-i-ekologia/">Przyroda i ekologia</a></li>
+          <li><a href="czlowiek-i-zdrowie/">Człowiek i zdrowie</a></li>
+          <li><a href="geografia-i-historia-polski/">Geografia i historia Polski</a></li>
           <li><a href="obliczenia-praktyczne/">Obliczenia praktyczne</a></li>
           <li><a href="geometria-klasa-2/">Geometria</a></li>
           <li><a href="swiat-przyrody/">Świat przyrody</a></li>
@@ -334,6 +396,11 @@
         </details>
         <div id="ruler" class="ruler" role="img" hidden></div>
         <div id="example" hidden></div>
+        <div id="school-map" class="school-map" role="img" hidden>
+          <img src="images/polska-mapa.png" width="520" height="490" alt="" loading="lazy">
+          <span class="map-north" aria-hidden="true">↑ N</span>
+          <span class="map-marker" aria-hidden="true"></span>
+        </div>
         <div id="school-clock" class="school-clock" role="img" hidden></div>
         <div id="school-segment" class="school-segment" role="group" aria-label="Punkty odcinka" hidden></div>
         <form id="typed-answer" class="writing-actions" hidden>

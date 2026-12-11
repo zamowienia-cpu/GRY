@@ -373,42 +373,7 @@ function playComposition(hard) {
     advance.hidden = true;
     get("feedback").textContent = "";
     get("progress").textContent = `Runda ${index + 1} z ${total}`;
-    const { topic, prompt, model } = tasks[index];
-    get("prompt").textContent = topic.title;
-    const situation = document.createElement("p");
-    situation.textContent = prompt;
-    const form = document.createElement("form");
-    form.className = "composition-form";
-    const text = document.createElement("textarea");
-    text.rows = 5;
-    text.maxLength = 1000;
-    text.required = true;
-    text.setAttribute("aria-label", "Twoja wypowiedź");
-    const button = document.createElement("button");
-    button.className = "primary";
-    button.textContent = "Porównaj z przykładem";
-    const details = document.createElement("div");
-    details.hidden = true;
-    const list = document.createElement("ul");
-    for (const point of topic.points) {
-      const row = document.createElement("li");
-      row.textContent = point;
-      list.append(row);
-    }
-    const example = document.createElement("p");
-    example.textContent = "Przykład: " + model;
-    details.append(list, example);
-    form.append(text, button);
-    panel.replaceChildren(situation, form, details);
-    form.onsubmit = event => {
-      event.preventDefault();
-      if (text.value.trim().length < (hard ? 20 : 10)) {
-        get("feedback").textContent = "Rozwiń swoją wypowiedź o kolejne zdanie.";
-        return;
-      }
-      text.readOnly = button.disabled = true;
-      details.hidden = false;
-      const feedback = "Przeczytaj swój tekst i porównaj go z przykładem.";
+    renderComposition(panel, tasks[index], hard ? 20 : 10, feedback => {
       if (++index === total) {
         finishArcade("composition2", feedback);
         return;
@@ -421,9 +386,48 @@ function playComposition(hard) {
       };
       advance.hidden = false;
       advance.focus();
-    };
+    });
   }
   show();
+}
+
+function renderComposition(panel, { topic, prompt, model }, minimum, accept) {
+  get("prompt").textContent = topic.title;
+  const situation = document.createElement("p");
+  situation.textContent = prompt;
+  const form = document.createElement("form");
+  form.className = "composition-form";
+  const text = document.createElement("textarea");
+  text.rows = 5;
+  text.maxLength = 1000;
+  text.required = true;
+  text.setAttribute("aria-label", "Twoja wypowiedź");
+  const button = document.createElement("button");
+  button.className = "primary";
+  button.textContent = "Porównaj z przykładem";
+  const details = document.createElement("div");
+  details.hidden = true;
+  const list = document.createElement("ul");
+  for (const point of topic.points) {
+    const row = document.createElement("li");
+    row.textContent = point;
+    list.append(row);
+  }
+  const example = document.createElement("p");
+  example.textContent = "Przykład: " + model;
+  details.append(list, example);
+  form.append(text, button);
+  panel.replaceChildren(situation, form, details);
+  form.onsubmit = event => {
+    event.preventDefault();
+    if (text.value.trim().length < minimum) {
+      get("feedback").textContent = "Rozwiń swoją wypowiedź o kolejne zdanie.";
+      return;
+    }
+    text.readOnly = button.disabled = true;
+    details.hidden = false;
+    accept("Przeczytaj swój tekst i porównaj go z przykładem.");
+  };
 }
 
 const natureTwo = [

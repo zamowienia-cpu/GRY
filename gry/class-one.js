@@ -336,6 +336,10 @@ function playWriting(hard, activity) {
     get("feedback").textContent = "";
     get("progress").textContent = `Runda ${index + 1} z ${total}`;
     const [mode, text] = tasks[index];
+    if (mode === "composition") {
+      renderComposition(panel, text, hard ? 70 : 45, accept);
+      return;
+    }
     const model = document.createElement("p");
     model.className = "writing-model";
     model.textContent = text;

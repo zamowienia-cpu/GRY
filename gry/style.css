@@ -208,3 +208,7 @@ dialog h2 + p { margin-top: 8px; }
 .composition-form { display: grid; justify-items: center; gap: .65rem; margin: 10px 0; }
 .composition-form textarea { width: 100%; padding: 10px; border: 1px solid #827490; border-radius: 8px; font: inherit; }
 .composition-form + div { text-align: left; }
+.school-map { position: relative; width: min(100%, 330px); margin: 14px auto; border: 1px solid #827490; border-radius: 12px; overflow: hidden; }
+.school-map img { display: block; width: 100%; height: auto; }
+.map-marker { position: absolute; width: 14px; height: 14px; border-radius: 50%; border: 2px solid white; background: #81204d; transform: translate(-50%, -50%); box-shadow: 0 0 0 1px #46152e; }
+.map-north { position: absolute; right: 7%; top: 5%; font-weight: 900; }
