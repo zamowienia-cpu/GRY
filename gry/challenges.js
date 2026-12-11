@@ -9,6 +9,7 @@ const puzzleGenerators = {
   times: (size, hard) => arithmeticPuzzles(size, hard, ["multiply", "divide"]),
   equations: (size, hard) => arithmeticPuzzles(size, hard, ["equation"]),
   powers: (size, hard) => arithmeticPuzzles(size, hard, ["square", "root"]),
+  units: unitPuzzles,
   order: (size, hard) => shuffledRounds(["order", "fraction"], size).map(type => mathPuzzle(type, hard))
 };
 
@@ -295,5 +296,47 @@ function arithmeticPuzzles(size, hard, types) {
         return numericPuzzle("Oblicz pierwiastek kwadratowy.", `√${a ** 2}`, a,
           [a + 1, a - 1, a ** 2], `${a} × ${a} = ${a ** 2}.`);
     }
+  });
+}
+
+const unitPairs = [
+  ["kg", "dag", 100],
+  ["kg", "g", 1000],
+  ["dag", "g", 10],
+  ["m", "dm", 10],
+  ["m", "cm", 100],
+  ["m", "mm", 1000],
+  ["dm", "cm", 10],
+  ["cm", "mm", 10]
+];
+const advancedUnitPairs = [["t", "kg", 1000], ["km", "m", 1000], ["dm", "mm", 100]];
+const unitNumber = new Intl.NumberFormat("pl-PL", { maximumFractionDigits: 3 });
+
+function unitPuzzles(size, hard) {
+  const pairs = hard ? [...unitPairs, ...advancedUnitPairs] : unitPairs;
+  const forms = hard ? ["decimalUp", "decimalDown", "mixed"] : ["toSmaller", "toLarger"];
+  const rounds = shuffledRounds(pairs.flatMap(pair => forms.map(form => ({ pair, form }))), size);
+  return rounds.map(({ pair: [larger, smaller, factor], form }) => {
+    const whole = randomInt(1, hard ? 12 : 9);
+    const part = hard ? randomInt(1, 9) * (factor / 10) : 0;
+    const smallValue = whole * factor + part;
+    const largeValue = smallValue / factor;
+    const targetLarger = form === "toLarger" || form === "decimalUp";
+    const source = form === "mixed"
+      ? `${whole} ${larger} ${part} ${smaller}`
+      : targetLarger ? `${unitNumber.format(smallValue)} ${smaller}`
+        : `${unitNumber.format(largeValue)} ${larger}`;
+    const targetUnit = targetLarger ? larger : smaller;
+    const answer = targetLarger ? largeValue : smallValue;
+    const prompt = "Zamień na wskazaną jednostkę.";
+    const relation = `1 ${larger} = ${unitNumber.format(factor)} ${smaller}.`;
+    const explanation = `${relation} Zatem ${source} = ${unitNumber.format(answer)} ${targetUnit}.`;
+    const puzzle = numericPuzzle(prompt, `${source} = ? ${targetUnit}`, answer,
+      [answer * 10, answer / 10, answer + (targetLarger ? 1 : factor)], explanation);
+    puzzle.options = puzzle.options.map(option => {
+      const label = `${unitNumber.format(option.value)} ${targetUnit}`;
+      return choice(label, label, null, option.answer);
+    });
+    return puzzle;
   });
 }

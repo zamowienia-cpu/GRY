@@ -39,7 +39,8 @@ const titles = {
   times: "Tabliczka mnożenia",
   equations: "Równania z x",
   powers: "Potęgi i pierwiastki",
-  order: "Kolejność działań"
+  order: "Kolejność działań",
+  units: "Mistrz jednostek"
 };
 const settings = {};
 let moves;

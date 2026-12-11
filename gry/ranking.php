@@ -6,7 +6,7 @@ header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 
 const GAMES = ['find', 'memory', 'count', 'letter', 'odd', 'math', 'sequence', 'cipher', 'cases',
-    'maze', 'reflex', 'addition', 'times', 'equations', 'powers', 'order'];
+    'maze', 'reflex', 'addition', 'times', 'equations', 'powers', 'order', 'units'];
 const SESSION_LIMIT = 12;
 const RUN_LIFETIME = 7200;
 
