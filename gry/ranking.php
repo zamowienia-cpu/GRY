@@ -26,11 +26,13 @@ function category(array $input): string
     $game = $input['game'] ?? '';
     $level = $input['level'] ?? '';
     $direction = $input['direction'] ?? '';
-    if (!in_array($game, GAMES, true) || !in_array($level, ['easy', 'hard'], true)
+    $sizes = ['easy' => 20, 'hard' => 30, 'veryHard' => 40, 'extreme' => 60];
+    if (!in_array($game, GAMES, true) || !is_string($level) || !isset($sizes[$level])
+        || ($sizes[$level] > 30 && !in_array($game, ['maze', 'memory'], true))
         || ($game === 'find' && !in_array($direction, ['picture', 'word'], true))) {
         respond(400, ['error' => 'Wybierz prawidłową grę i poziom.']);
     }
-    $category = $game . ':' . $level . ':' . ($level === 'hard' ? '30' : '20');
+    $category = $game . ':' . $level . ':' . $sizes[$level];
     return $game === 'find' ? $category . ':' . $direction : $category;
 }
 

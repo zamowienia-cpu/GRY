@@ -48,16 +48,17 @@ function makeMaze(size) {
   return { paths, checkpoints };
 }
 
-function playMaze(hard) {
+function playMaze() {
   const host = get("arcade");
-  const size = hard ? 9 : 7;
-  const total = levelSize(get("difficulty").value);
+  const level = get("difficulty").value;
+  const size = { easy: 7, hard: 9, veryHard: 11, extreme: 15 }[level];
+  const total = levelSize(level);
   let picked = 0;
   let boardNumber = 0;
   let finished = false;
   let paths, checkpoints, player, cells;
   const grid = document.createElement("div");
-  grid.className = "maze-grid";
+  grid.className = size >= 11 ? "maze-grid maze-dense" : "maze-grid";
   grid.style.setProperty("--columns", size);
   grid.setAttribute("role", "img");
   grid.tabIndex = 0;

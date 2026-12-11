@@ -1,9 +1,9 @@
 # Fabryka gier
 
 Czterdzieści cztery gry po polsku w dwóch działach: „Gry dobre dla mózgu” i „Gry edukacyjne” dopasowane do tematów klas 1–8.
-Na poziomie łatwym gra obejmuje 20 zadań, a na trudniejszym 30. Ranking nowych rozgrywek używa osobnych tablic dla tych długości.
+Na poziomie łatwym gra obejmuje 20 zadań, a na trudniejszym 30. Memory i Labirynt mają także tryby bardzo trudny (40) i ekstremalny (60). Każdy poziom ma osobną tablicę wyników.
 
-- **Memory** – odkryj 20 lub 30 par na kilku planszach. Gra liczy próby i znalezione pary.
+- **Memory** – odkryj 20, 30, 40 lub 60 par na kilku planszach. Gra liczy próby i znalezione pary.
 - **Co tu nie pasuje?** – wskaż inny obrazek.
 
 Łamigłówki i inne tematy szkolne:
@@ -15,7 +15,7 @@ Na poziomie łatwym gra obejmuje 20 zadań, a na trudniejszym 30. Ranking nowych
 
 W panelu **Moje obrazki** można edytować nazwy sześciu kart oraz dodawać i usuwać zdjęcia używane w grach. Zmiany zapisują się w pamięci lokalnej przeglądarki. Ustawienia trzech kart z poprzedniej wersji są odczytywane automatycznie pod tym samym adresem witryny. Przycisk **Posłuchaj** korzysta z głosu dostępnego w przeglądarce lub systemie.
 
-Nowe gry w dziale „Gry dobre dla mózgu” to **Labirynt** (20 lub 30 punktów trasy) i **Złap gwiazdę** (20 lub 30 trafień). Dział edukacyjny obejmuje również **Dodawanie i odejmowanie** (klasa 2), **Tabliczkę mnożenia** (klasa 3), **Kolejność działań** (klasa 4), **Równania z x** (klasa 7) oraz **Potęgi i pierwiastki** (klasa 8).
+Nowe gry w dziale „Gry dobre dla mózgu” to **Labirynt** (20, 30, 40 lub 60 punktów trasy) i **Złap gwiazdę** (20 lub 30 trafień). Dział edukacyjny obejmuje również **Dodawanie i odejmowanie** (klasa 2), **Tabliczkę mnożenia** (klasa 3), **Kolejność działań** (klasa 4), **Równania z x** (klasa 7) oraz **Potęgi i pierwiastki** (klasa 8).
 
 **Mistrz jednostek** (klasa 4) ćwiczy przeliczanie jednostek masy i długości. Łatwy poziom obejmuje całkowite wartości, a trudniejszy także liczby dziesiętne i zapisy takie jak 2 kg 35 dag.
 

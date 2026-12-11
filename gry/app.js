@@ -8,6 +8,17 @@ const defaults = [
   { name: "Auto", emoji: "🚗", photo: "" },
   { name: "Motyl", emoji: "🦋", photo: "" }
 ];
+const extraMemoryCards = [
+  { name: "Jeż", emoji: "🦔" },
+  { name: "Żółw", emoji: "🐢" },
+  { name: "Sowa", emoji: "🦉" },
+  { name: "Słońce", emoji: "☀️" },
+  { name: "Żaglówka", emoji: "⛵" },
+  { name: "Gitara", emoji: "🎸" }
+];
+const basicLevels = { easy: "Łatwy", hard: "Trudniejszy" };
+const advancedLevels = { veryHard: "Bardzo trudny", extreme: "Ekstremalny" };
+
 const key = "fajna-fabryka-gry-obrazki-v1";
 const get = id => document.getElementById(id);
 const cards = get("cards");
@@ -159,13 +170,16 @@ function start(mode, focus = true) {
   completedRun = undefined;
   get("result").hidden = true;
   const level = settings[mode] || "easy";
-  get("difficulty").value = level;
+  selectLevels(get("difficulty"), mode, level);
   const hard = level === "hard";
   const size = levelSize(level);
   if (mode === "memory") {
-    const pairs = hard ? 6 : 3;
-    order = Array.from({ length: Math.ceil(size / pairs) }, (_, index) =>
-      shuffled(items).slice(0, Math.min(pairs, size - index * pairs)));
+    const pairs = { easy: 3, hard: 6, veryHard: 8, extreme: 12 }[level];
+    order = Array.from({ length: Math.ceil(size / pairs) }, (_, index) => {
+      const remaining = Math.min(pairs, size - index * pairs);
+      return remaining <= items.length ? shuffled(items).slice(0, remaining)
+        : [...items, ...shuffled(extraMemoryCards).slice(0, remaining - items.length)];
+    });
     matches = 0;
   } else {
     const createPuzzle = puzzleGenerators[mode];
@@ -188,7 +202,10 @@ function start(mode, focus = true) {
   get("arcade").hidden = !Object.hasOwn(arcadeGames, mode);
   cards.hidden = !get("arcade").hidden;
   if (!get("arcade").hidden) get("listen").hidden = true;
-  cards.className = mode === "memory" && level === "hard" ? "wide" : "";
+  cards.className = "";
+  if (mode === "memory" && level !== "easy") cards.classList.add("wide");
+  if (mode === "memory" && Object.hasOwn(advancedLevels, level)) cards.classList.add("memory-dense");
+  if (mode === "memory" && level === "extreme") cards.classList.add("memory-extreme");
   if (Object.hasOwn(arcadeGames, mode)) arcadeGames[mode](hard);
   else if (mode === "memory") showMemory();
   else showQuestion();
@@ -332,8 +349,14 @@ function showQuestion() {
   }
 }
 
+function selectLevels(select, mode, selected) {
+  const available = mode === "memory" || mode === "maze" ? { ...basicLevels, ...advancedLevels } : basicLevels;
+  select.replaceChildren(...Object.entries(available).map(([level, label]) => new Option(label, level)));
+  select.value = Object.hasOwn(available, selected) ? selected : "easy";
+}
+
 function levelSize(level) {
-  return level === "hard" ? 30 : 20;
+  return { easy: 20, hard: 30, veryHard: 40, extreme: 60 }[level];
 }
 
 function updateMemoryProgress() {
@@ -489,7 +512,7 @@ async function showRankings() {
 
 function openRankings() {
   get("rank-game").value = game || "memory";
-  get("rank-level").value = game ? get("difficulty").value : "easy";
+  selectLevels(get("rank-level"), get("rank-game").value, game ? get("difficulty").value : "easy");
   showRankings();
   rankingDialog.showModal();
 }
@@ -497,9 +520,12 @@ function openRankings() {
 for (const [mode, title] of Object.entries(titles)) {
   get("rank-game").add(new Option(title, mode));
 }
-for (const filter of ["rank-game", "rank-level"]) {
-  get(filter).onchange = showRankings;
-}
+get("rank-game").onchange = event => {
+  const levels = get("rank-level");
+  selectLevels(levels, event.target.value, levels.value);
+  showRankings();
+};
+get("rank-level").onchange = showRankings;
 get("open-rankings").onclick = openRankings;
 get("result-rankings").onclick = openRankings;
 nickname.oninput = () => nickname.setCustomValidity(nickname.value.trim() ? "" : "Wpisz pseudonim.");

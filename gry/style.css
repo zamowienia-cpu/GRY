@@ -212,3 +212,11 @@ dialog h2 + p { margin-top: 8px; }
 .school-map img { display: block; width: 100%; height: auto; }
 .map-marker { position: absolute; width: 14px; height: 14px; border-radius: 50%; border: 2px solid white; background: #81204d; transform: translate(-50%, -50%); box-shadow: 0 0 0 1px #46152e; }
 .map-north { position: absolute; right: 7%; top: 5%; font-weight: 900; }
+#cards.memory-dense { gap: 5px; }
+#cards.memory-dense .card { font-size: clamp(1.2rem, 5vw, 2.8rem); border-radius: 12px; }
+#cards.memory-extreme { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.maze-dense { gap: 2px; }
+.maze-dense .maze-cell { border-radius: 3px; font-size: clamp(.55rem, 2.6vw, 1.15rem); }
+@media (max-width: 520px) {
+  #cards.memory-extreme { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
