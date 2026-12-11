@@ -25,10 +25,13 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
-      - name: Wgraj katalog gry przez FTPS i zweryfikuj publiczną stronę
+      - name: Zainstaluj klienta SFTP
+        run: python3 -m pip install --disable-pip-version-check paramiko==4.0.0
+      - name: Wgraj katalog gry przez SFTP i zweryfikuj publiczną stronę
         env:
           OVH_FTP_HOST: ${{ vars.OVH_FTP_HOST }}
-          OVH_FTP_PORT: ${{ vars.OVH_FTP_PORT }}
+          OVH_SFTP_PORT: ${{ vars.OVH_SFTP_PORT }}
+          OVH_SFTP_FINGERPRINT: ${{ vars.OVH_SFTP_FINGERPRINT }}
           OVH_FTP_USER: ${{ vars.OVH_FTP_USER }}
           OVH_FTP_DIR: ${{ vars.OVH_FTP_DIR }}
           OVH_FTP_PASSWORD: ${{ secrets.OVH_FTP_PASSWORD }}

@@ -1,14 +1,17 @@
-"""Publish the tracked contents of gry to its existing OVH directory via FTPS."""
+"""Publish the tracked contents of gry to its existing OVH directory via SFTP."""
 
-from ftplib import FTP_TLS, all_errors, error_perm
-from io import BytesIO
+from base64 import b64encode
+from hashlib import sha256
+from hmac import compare_digest
 import os
 from pathlib import Path, PurePosixPath
 import re
-import ssl
+import socket
 import subprocess
 from urllib.request import Request, urlopen
 from uuid import uuid4
+
+import paramiko
 
 
 REPOSITORY = Path(__file__).resolve().parents[2]
@@ -43,33 +46,35 @@ def tracked_files():
     return sorted(paths, key=lambda path: (path == Path("gry/index.html"), path.suffix == ".html", path))
 
 
-def open_directory(ftp, root, parents):
-    ftp.cwd(root)
-    for part in parents:
+def upload(sftp, root, local):
+    remote = PurePosixPath(root, local.relative_to("gry").as_posix())
+    parent = PurePosixPath(root)
+    for part in local.relative_to("gry").parts[:-1]:
+        parent /= part
         try:
-            ftp.cwd(part)
-        except error_perm as error:
-            if not str(error).startswith("550 "):
-                raise
-            ftp.mkd(part)
-            ftp.cwd(part)
-
-
-def upload(ftp, root, local):
-    remote = local.relative_to("gry")
-    open_directory(ftp, root, remote.parts[:-1])
-    temporary = f".ff-upload-{uuid4().hex}.tmp"
+            sftp.stat(str(parent))
+        except FileNotFoundError:
+            sftp.mkdir(str(parent))
+    temporary = remote.with_name(f".ff-upload-{uuid4().hex}.tmp")
     try:
-        with (REPOSITORY / local).open("rb") as source:
-            ftp.storbinary(f"STOR {temporary}", source)
-        ftp.rename(temporary, remote.name)
-    except all_errors:
+        sftp.put(str(REPOSITORY / local), str(temporary))
         try:
-            ftp.delete(temporary)
-        except all_errors:
+            sftp.posix_rename(str(temporary), str(remote))
+        except OSError as error:
+            if "unsupported" not in str(error).lower() and "not supported" not in str(error).lower():
+                raise
+            sftp.rename(str(temporary), str(remote))
+    except OSError:
+        try:
+            sftp.remove(str(temporary))
+        except OSError:
             pass
         raise
-    print(f"Wgrano {remote}")
+    print(f"Wgrano {local.relative_to('gry')}")
+
+
+def fingerprint(key):
+    return "SHA256:" + b64encode(sha256(key.asbytes()).digest()).decode("ascii").rstrip("=")
 
 
 def verify_site(expected):
@@ -86,32 +91,39 @@ def main():
     host = required("OVH_FTP_HOST")
     user = required("OVH_FTP_USER")
     password = required("OVH_FTP_PASSWORD")
-    port = int(os.environ.get("OVH_FTP_PORT") or "21")
+    port = int(os.environ.get("OVH_SFTP_PORT") or "22")
     if not re.fullmatch(r"[a-zA-Z0-9.-]+", host) or not 1 <= port <= 65535:
-        raise ValueError("Podaj samą nazwę serwera FTPS i prawidłowy port.")
+        raise ValueError("Podaj samą nazwę serwera SFTP i prawidłowy port.")
     files = tracked_files()
     index = Path("gry/index.html")
     if index not in files:
         raise ValueError("Brakuje pliku gry/index.html w repozytorium.")
     expected = (REPOSITORY / index).read_bytes()
-    with FTP_TLS(context=ssl.create_default_context(), timeout=30) as ftp:
-        ftp.connect(host, port)
-        ftp.login(user, password)
-        ftp.prot_p()
-        ftp.cwd(directory)
-        root = ftp.pwd()
-        current = BytesIO()
-        ftp.retrbinary("RETR index.html", current.write)
-        content = current.getvalue()
-        if b"Fabryka" not in content or b"data-game=" not in content:
-            raise ValueError("Docelowy index.html nie jest stroną Fabryki Gier. Sprawdź OVH_FTP_DIR.")
-        for path in files:
-            upload(ftp, root, path)
+    with socket.create_connection((host, port), timeout=15) as connection:
+        with paramiko.Transport(connection) as transport:
+            transport.start_client(timeout=15)
+            observed = fingerprint(transport.get_remote_server_key())
+            trusted = os.environ.get("OVH_SFTP_FINGERPRINT", "").strip()
+            if not trusted:
+                raise ValueError(f"Odcisk klucza zgłoszony przez serwer: {observed}. "
+                                 "Porównaj z zaufanym odciskiem OVH i ustaw OVH_SFTP_FINGERPRINT.")
+            if not compare_digest(observed, trusted):
+                raise ValueError(f"Klucz serwera SFTP nie jest zgodny z OVH_SFTP_FINGERPRINT. Odczytano {observed}.")
+            transport.auth_password(user, password)
+            with paramiko.SFTPClient.from_transport(transport) as sftp:
+                sftp.get_channel().settimeout(30)
+                root = sftp.normalize(directory)
+                with sftp.open(str(PurePosixPath(root, "index.html")), "rb") as current:
+                    content = current.read(256 * 1024)
+                if b"Fabryka" not in content or b"data-game=" not in content:
+                    raise ValueError("Docelowy index.html nie jest stroną Fabryki Gier. Sprawdź OVH_FTP_DIR.")
+                for path in files:
+                    upload(sftp, root, path)
     verify_site(expected)
 
 
 if __name__ == "__main__":
     try:
         main()
-    except (ValueError, *all_errors) as error:
+    except (ValueError, OSError, EOFError, paramiko.SSHException) as error:
         raise SystemExit(f"Wdrożenie przerwane: {error}") from None
