@@ -167,3 +167,27 @@ dialog h2 + p { margin-top: 8px; }
 .maze-controls { display: flex; justify-content: center; gap: .25rem; margin-top: 10px; }
 .target-cell { border: 1px solid #827490; }
 .target-cell.goal { background: #ffdd7d; font-size: clamp(1.1rem, 4vw, 1.8rem); }
+@font-face {
+  font-family: "Playwrite PL";
+  src: url("fonts/playwrite-pl.woff2") format("woff2");
+  font-display: swap;
+}
+#klasa-1 ~ h4 { margin: 22px 0 10px; }
+#cards.school-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#puzzle-clue.written-letter, .writing-model { font-family: "Playwrite PL", cursive; font-size: clamp(1.7rem, 5vw, 2.8rem); }
+#puzzle-text { margin: 12px auto; max-width: 38rem; }
+#puzzle-text summary { cursor: pointer; font-weight: 800; }
+#puzzle-text p { margin: 8px; line-height: 1.5; }
+.ruler { position: relative; margin: 18px auto 0; width: min(94%, 390px); padding-top: 16px; }
+.ruler-line { position: absolute; top: 0; height: 7px; background: #b82139; border-radius: 2px; }
+.ruler-scale { position: relative; height: 28px; background: #ffdf97; color: var(--ink); }
+.ruler-scale span { padding: 8px 0 3px; position: absolute; transform: translateX(-50%); font-size: .82rem; }
+.ruler-scale span::before { content: ""; position: absolute; top: 0; left: 50%; height: 7px; border-left: 1px solid currentColor; }
+#arcade.writing-panel { max-width: 540px; }
+.writing-model { line-height: 1.8; margin-bottom: 12px; }
+.writing-paper { position: relative; overflow: hidden; background: #fffcf1; border: 1px solid #827490; border-radius: 12px; }
+.writing-paper::before { content: ""; position: absolute; inset: 20% 0; border-top: 1px solid #aebede; border-bottom: 1px solid #aebede; background: linear-gradient(transparent 49%, #aebede 50%, transparent 51%); }
+.writing-paper span { position: absolute; inset: 0; display: grid; place-items: center; color: #aa96bb; font-family: "Playwrite PL", cursive; font-size: clamp(2.4rem, 13vw, 6rem); line-height: 1; pointer-events: none; }
+.writing-paper canvas { display: block; position: relative; width: 100%; touch-action: none; }
+.writing-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-top: 12px; }
+.writing-actions input { min-width: 0; padding: 8px; border: 1px solid #827490; border-radius: 8px; }

@@ -11,10 +11,11 @@
   <meta property="og:title" content="Fabryka Gier – gry edukacyjne dla dzieci online | Fajna Fabryka">
   <meta property="og:description" content="Zagraj w łamigłówki, memory, labirynt i gry zręcznościowe albo wybierz szkolne gry edukacyjne według klasy. Rywalizuj w rankingu online.">
   <meta property="og:url" content="https://fajnafabryka.pl/gry/">
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=11">
   <script src="challenges.js?v=9" defer></script>
   <script src="arcade.js?v=8" defer></script>
-  <script src="app.js?v=10" defer></script>
+  <script src="class-one.js?v=11" defer></script>
+  <script src="app.js?v=11" defer></script>
 </head>
 <body>
   <header class="top">
@@ -91,22 +92,64 @@
           <a class="outline" href="#klasa-8">Klasa 8</a>
         </nav>
         <h3 id="klasa-1">Klasa 1</h3>
+        <h4>Edukacja polonistyczna</h4>
         <div class="games">
-        <button class="game peach" data-game="count">
-          <span class="game-icon" aria-hidden="true">🔢</span>
-          <span><strong>Policz obrazki</strong><small>Matematyka · Liczenie przedmiotów.</small></span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </button>
-        <button class="game sky" data-game="letter">
-          <span class="game-icon" aria-hidden="true">🔤</span>
-          <span><strong>Pierwsza litera</strong><small>Polski · Pierwsza litera wyrazu.</small></span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </button>
-        <button class="game mint" data-game="find">
-          <span class="game-icon" aria-hidden="true">🔎</span>
-          <span><strong>Znajdź obrazek</strong><small>Polski · Czytanie prostych wyrazów.</small></span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </button>
+          <button class="game sky" data-game="reading">
+            <span class="game-icon" aria-hidden="true">🔤</span>
+            <span><strong>Czytanie i alfabet</strong><small>Poznawaj litery drukowane i pisane, składaj głoski i dziel wyrazy na sylaby.</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="game peach" data-game="writing">
+            <span class="game-icon" aria-hidden="true">✍️</span>
+            <span><strong>Pisanie w liniaturze</strong><small>Pisz litery po śladzie i samodzielnie. Przepisuj wyrazy i krótkie zdania.</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="game mint" data-game="language">
+            <span class="game-icon" aria-hidden="true">💬</span>
+            <span><strong>Świadomość językowa</strong><small>Rozróżniaj głoski, litery i dwuznaki. Ćwicz wielkie litery w imionach i zdaniach.</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="game lilac" data-game="listening">
+            <span class="game-icon" aria-hidden="true">🎧</span>
+            <span><strong>Słuchanie i mówienie</strong><small>Słuchaj poleceń, opowiadań i fragmentów o pierwszych lekturach. Ćwicz pełne zdania.</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+        </div>
+        <h4>Edukacja matematyczna</h4>
+        <div class="games">
+          <button class="game lemon" data-game="numbers">
+            <span class="game-icon" aria-hidden="true">🔢</span>
+            <span><strong>Liczby i działania</strong><small>Licz w przód i wspak do 20, porównuj zbiory oraz dodawaj i odejmuj.</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="game sky" data-game="shapes">
+            <span class="game-icon" aria-hidden="true">🔺</span>
+            <span><strong>Geometria i przestrzeń</strong><small>Rozpoznawaj kierunki i figury. Uzupełniaj lustrzane odbicia.</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="game mint" data-game="measures">
+            <span class="game-icon" aria-hidden="true">📏</span>
+            <span><strong>Pomiary i obliczenia praktyczne</strong><small>Czytaj linijkę i zegar. Porównuj masę, licz monety i porządkuj kalendarz.</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+        </div>
+        <h4>Edukacja przyrodnicza i społeczna</h4>
+        <div class="games">
+          <button class="game mint" data-game="nature">
+            <span class="game-icon" aria-hidden="true">🌿</span>
+            <span><strong>Środowisko i pory roku</strong><small>Poznawaj rośliny i zwierzęta, pogodę oraz zasady dbania o przyrodę.</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="game peach" data-game="safety">
+            <span class="game-icon" aria-hidden="true">🚦</span>
+            <span><strong>Bezpieczeństwo</strong><small>Poznaj numer alarmowy, znaki drogowe i zasady bezpiecznego przechodzenia przez jezdnię.</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="game lilac" data-game="community">
+            <span class="game-icon" aria-hidden="true">🤝</span>
+            <span><strong>Relacje i tożsamość</strong><small>Ćwicz współpracę i zasady w klasie. Rozpoznawaj flagę, godło i hymn Polski.</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
         </div>
         <h3 id="klasa-2">Klasa 2</h3>
         <div class="games">
@@ -173,10 +216,7 @@
       <nav class="game-guides" aria-labelledby="guides-title">
         <h2 id="guides-title">Zasady gier i czego uczą</h2>
         <ul>
-          <li><a href="znajdz-obrazek/">Znajdź obrazek</a></li>
           <li><a href="memory/">Memory dla dzieci</a></li>
-          <li><a href="policz-obrazki/">Policz obrazki</a></li>
-          <li><a href="pierwsza-litera/">Pierwsza litera</a></li>
           <li><a href="co-tu-nie-pasuje/">Co tu nie pasuje?</a></li>
           <li><a href="matematyczna-misja/">Matematyczna misja</a></li>
           <li><a href="detektyw-wzorow/">Detektyw wzorów</a></li>
@@ -190,6 +230,16 @@
           <li><a href="potegi-i-pierwiastki/">Potęgi i pierwiastki</a></li>
           <li><a href="kolejnosc-dzialan/">Kolejność działań</a></li>
           <li><a href="mistrz-jednostek/">Mistrz jednostek</a></li>
+          <li><a href="czytanie-i-alfabet/">Czytanie i alfabet</a></li>
+          <li><a href="pisanie-w-liniaturze/">Pisanie w liniaturze</a></li>
+          <li><a href="swiadomosc-jezykowa/">Świadomość językowa</a></li>
+          <li><a href="sluchanie-i-mowienie/">Słuchanie i mówienie</a></li>
+          <li><a href="liczby-i-dzialania/">Liczby i działania</a></li>
+          <li><a href="geometria-i-przestrzen/">Geometria i przestrzeń</a></li>
+          <li><a href="pomiary-praktyczne/">Pomiary i obliczenia praktyczne</a></li>
+          <li><a href="srodowisko-i-pory-roku/">Środowisko i pory roku</a></li>
+          <li><a href="bezpieczenstwo/">Bezpieczeństwo</a></li>
+          <li><a href="relacje-i-tozsamosc/">Relacje i tożsamość</a></li>
         </ul>
       </nav>
     </section>
@@ -199,13 +249,21 @@
         <h1 id="game-title" tabindex="-1"></h1>
         <div class="game-settings">
           <label>Poziom <select id="difficulty"><option value="easy">Łatwy</option><option value="hard">Trudniejszy</option></select></label>
-          <label id="find-mode" hidden>Tryb <select id="direction"><option value="picture">Nazwa → obrazek</option><option value="word">Obrazek → nazwa</option></select></label>
           <button type="button" class="outline" id="listen" hidden>🔊 Posłuchaj</button>
         </div>
         <p id="progress"></p>
         <p id="prompt"></p>
         <p id="puzzle-clue" hidden></p>
+        <details id="puzzle-text" hidden>
+          <summary>Pokaż tekst</summary>
+          <p id="transcript"></p>
+        </details>
+        <div id="ruler" class="ruler" role="img" hidden></div>
         <div id="example" hidden></div>
+        <form id="typed-answer" class="writing-actions" hidden>
+          <input id="typed-value" type="text" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" autocomplete="off" aria-label="Wpisz liczbę" required>
+          <button class="primary">Sprawdź</button>
+        </form>
         <div id="cards"></div>
         <div id="arcade" hidden></div>
         <p id="feedback" role="status"></p>
@@ -233,7 +291,6 @@
     <div class="game-settings">
       <label>Gra <select id="rank-game"></select></label>
       <label>Poziom <select id="rank-level"><option value="easy">Łatwy</option><option value="hard">Trudniejszy</option></select></label>
-      <label id="rank-mode">Tryb <select id="rank-direction"><option value="picture">Nazwa → obrazek</option><option value="word">Obrazek → nazwa</option></select></label>
     </div>
     <p id="rank-empty" role="status" hidden></p>
     <ol id="rank-list" class="rank-list" aria-label="Najlepsze czasy"></ol>

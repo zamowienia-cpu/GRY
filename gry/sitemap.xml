@@ -4,16 +4,7 @@
     <loc>https://fajnafabryka.pl/gry/</loc>
   </url>
   <url>
-    <loc>https://fajnafabryka.pl/gry/znajdz-obrazek/</loc>
-  </url>
-  <url>
     <loc>https://fajnafabryka.pl/gry/memory/</loc>
-  </url>
-  <url>
-    <loc>https://fajnafabryka.pl/gry/policz-obrazki/</loc>
-  </url>
-  <url>
-    <loc>https://fajnafabryka.pl/gry/pierwsza-litera/</loc>
   </url>
   <url>
     <loc>https://fajnafabryka.pl/gry/co-tu-nie-pasuje/</loc>
@@ -53,5 +44,35 @@
   </url>
   <url>
     <loc>https://fajnafabryka.pl/gry/mistrz-jednostek/</loc>
+  </url>
+  <url>
+    <loc>https://fajnafabryka.pl/gry/czytanie-i-alfabet/</loc>
+  </url>
+  <url>
+    <loc>https://fajnafabryka.pl/gry/pisanie-w-liniaturze/</loc>
+  </url>
+  <url>
+    <loc>https://fajnafabryka.pl/gry/swiadomosc-jezykowa/</loc>
+  </url>
+  <url>
+    <loc>https://fajnafabryka.pl/gry/sluchanie-i-mowienie/</loc>
+  </url>
+  <url>
+    <loc>https://fajnafabryka.pl/gry/liczby-i-dzialania/</loc>
+  </url>
+  <url>
+    <loc>https://fajnafabryka.pl/gry/geometria-i-przestrzen/</loc>
+  </url>
+  <url>
+    <loc>https://fajnafabryka.pl/gry/pomiary-praktyczne/</loc>
+  </url>
+  <url>
+    <loc>https://fajnafabryka.pl/gry/srodowisko-i-pory-roku/</loc>
+  </url>
+  <url>
+    <loc>https://fajnafabryka.pl/gry/bezpieczenstwo/</loc>
+  </url>
+  <url>
+    <loc>https://fajnafabryka.pl/gry/relacje-i-tozsamosc/</loc>
   </url>
 </urlset>
