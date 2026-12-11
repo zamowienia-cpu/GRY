@@ -46,6 +46,25 @@ def tracked_files():
     return sorted(paths, key=lambda path: (path == Path("gry/index.html"), path.suffix == ".html", path))
 
 
+def destination(sftp, directory):
+    candidates = [directory]
+    if directory != "." and not directory.startswith("/"):
+        candidates.append("/" + directory)
+    for candidate in candidates:
+        index = str(PurePosixPath(candidate, "index.html"))
+        try:
+            with sftp.open(index, "rb") as current:
+                content = current.read(256 * 1024)
+        except OSError as error:
+            print(f"Sprawdzenie katalogu {candidate}: {error}")
+            continue
+        if b"Fabryka" in content and b"data-game=" in content:
+            print(f"Potwierdzono katalog gier SFTP: {candidate}")
+            return candidate
+        print(f"Plik w {candidate} nie jest stroną Fabryki Gier.")
+    raise ValueError("Nie można odczytać istniejącej strony gier. Sprawdź OVH_FTP_DIR ze ścieżką wyświetlaną w WinSCP.")
+
+
 def upload(sftp, root, local):
     remote = PurePosixPath(root, local.relative_to("gry").as_posix())
     parent = PurePosixPath(root)
@@ -112,13 +131,12 @@ def main():
             transport.auth_password(user, password)
             with paramiko.SFTPClient.from_transport(transport) as sftp:
                 sftp.get_channel().settimeout(30)
-                root = sftp.normalize(directory)
-                with sftp.open(str(PurePosixPath(root, "index.html")), "rb") as current:
-                    content = current.read(256 * 1024)
-                if b"Fabryka" not in content or b"data-game=" not in content:
-                    raise ValueError("Docelowy index.html nie jest stroną Fabryki Gier. Sprawdź OVH_FTP_DIR.")
+                root = destination(sftp, directory)
                 for path in files:
-                    upload(sftp, root, path)
+                    try:
+                        upload(sftp, root, path)
+                    except OSError as error:
+                        raise ValueError(f"Błąd zapisu {path}: {error}") from error
     verify_site(expected)
 
 
