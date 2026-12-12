@@ -220,3 +220,5 @@ dialog h2 + p { margin-top: 8px; }
 @media (max-width: 520px) {
   #cards.memory-extreme { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+.games-footer { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1rem; }
+.games-footer .footer-credit { margin-left: auto; color: var(--ink); }

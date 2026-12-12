@@ -687,3 +687,18 @@ const requestedGame = new URLSearchParams(location.search).get("gra");
 const replacedGames = { find: "reading", letter: "reading", count: "numbers" };
 const initialGame = Object.hasOwn(replacedGames, requestedGame) ? replacedGames[requestedGame] : requestedGame;
 if (Object.hasOwn(titles, initialGame)) start(initialGame);
+
+
+async function showVisitCount() {
+  try {
+    const { visits } = await rankingApi({ action: "visit" });
+    if (!Number.isSafeInteger(visits) || visits < 0) return;
+    const counter = get("visit-count");
+    counter.textContent = "Odwiedziny: " + new Intl.NumberFormat("pl-PL").format(visits);
+    counter.hidden = false;
+  } catch {
+    // The visit count is optional when the server is unavailable.
+  }
+}
+
+showVisitCount();

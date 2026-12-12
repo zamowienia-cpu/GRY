@@ -82,9 +82,33 @@ function getPlayer(): string
     return $player;
 }
 
+function visitCount(bool $register): int
+{
+    $database = database();
+    if ($register) {
+        $database->exec('CREATE TABLE IF NOT EXISTS visits (
+            id INTEGER PRIMARY KEY CHECK (id = 1), total INTEGER NOT NULL
+        )');
+        if (($_COOKIE['fabryka_gry_visit'] ?? '') !== '1') {
+            $database->exec('INSERT INTO visits (id, total) VALUES (1, 1)
+                ON CONFLICT(id) DO UPDATE SET total = visits.total + 1');
+            setcookie('fabryka_gry_visit', '1', [
+                'expires' => time() + 1800, 'path' => '/gry/', 'secure' => secureCookie(),
+                'httponly' => true, 'samesite' => 'Lax'
+            ]);
+        }
+    } elseif (!$database->query("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'visits'")->fetchColumn()) {
+        return 0;
+    }
+    return (int) $database->query('SELECT total FROM visits WHERE id = 1')->fetchColumn();
+}
+
 try {
     $method = $_SERVER['REQUEST_METHOD'];
     if ($method === 'GET') {
+        if (($_GET['visits'] ?? '') === '1') {
+            respond(200, ['visits' => visitCount(false)]);
+        }
         $category = category($_GET);
         $statement = database()->prepare('SELECT name, time FROM scores WHERE category = ?
             ORDER BY time, saved_at, player LIMIT 10');
@@ -102,6 +126,9 @@ try {
     $input = json_decode($body, true);
     if (strlen($body) > 2048 || !is_array($input)) {
         respond(400, ['error' => 'Nieprawidłowe zgłoszenie.']);
+    }
+    if (($input['action'] ?? '') === 'visit') {
+        respond(200, ['visits' => visitCount(true)]);
     }
     session_name('fabryka_gry_run');
     if (!session_start([
