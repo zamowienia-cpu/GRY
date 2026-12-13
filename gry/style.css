@@ -236,3 +236,13 @@ dialog h2 + p { margin-top: 8px; }
 }
 .sponsor-banner p { flex: 1 1 28rem; margin: 0; line-height: 1.5; }
 .sponsor-banner a { max-width: 100%; text-decoration: none; overflow-wrap: anywhere; }
+.snow-tile { background: #d7efff; }
+.snow-scene { padding: clamp(10px, 3vw, 22px); border: 2px solid #6c93b0; border-radius: 22px; background: radial-gradient(circle, #fff 1px, transparent 2px) 0 0 / 23px 23px, #d7efff; }
+.snow-grid { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); gap: 7px; }
+.snow-cell { min-width: 0; min-height: 48px; aspect-ratio: 1.15; padding: 0; border: 1px solid #7998af; border-radius: 13px; background: #f4fbff; font-size: clamp(1.3rem, 6vw, 2.45rem); }
+.snow-cell:enabled:hover { background: #e4f6ff; }
+.snow-cell.snow-target { background: #fce1b9; border-color: #9e6d44; }
+.snow-cell.snow-reindeer { background: #e4f1d0; border-color: #819069; }
+.snow-santa { margin-top: 9px; font-size: 2.45rem; line-height: 1.1; }
+.snow-scene { position: relative; }
+.snow-projectile { position: absolute; bottom: 23px; left: 50%; width: 16px; height: 16px; border: 1px solid #aac5d5; border-radius: 50%; background: #fff; pointer-events: none; }

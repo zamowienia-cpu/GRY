@@ -1,6 +1,6 @@
 "use strict";
 
-const arcadeGames = { maze: playMaze, reflex: playReflex };
+const arcadeGames = { maze: playMaze, reflex: playReflex, snowball: playSnowball };
 const directions = {
   ArrowUp: [-1, 0],
   ArrowDown: [1, 0],
@@ -221,4 +221,118 @@ function playReflex(hard) {
   }
   progress();
   newTarget();
+}
+
+function playSnowball(hard) {
+  const host = get("arcade");
+  const columns = hard ? 4 : 3;
+  const total = levelSize(get("difficulty").value);
+  let hits = 0;
+  let misses = 0;
+  let target = -1;
+  let reindeer = new Set();
+  let active = 0;
+
+  const scene = document.createElement("div");
+  scene.className = "snow-scene";
+  const grid = document.createElement("div");
+  grid.className = "snow-grid";
+  grid.style.setProperty("--columns", columns);
+  grid.setAttribute("role", "group");
+  grid.setAttribute("aria-label", "Śnieżne podwórko");
+  const santa = document.createElement("div");
+  santa.className = "snow-santa";
+  santa.textContent = "🎅";
+  santa.setAttribute("aria-hidden", "true");
+  scene.append(grid, santa);
+  host.append(scene);
+
+  get("prompt").textContent = "Rzuć śnieżką w psotnika 👺, omijaj renifery 🦌. Dotknij pola lub użyj strzałek i Enter.";
+  get("feedback").textContent = "";
+  advance.hidden = true;
+
+  const cells = Array.from({ length: columns * 3 }, (_, index) => {
+    const cell = document.createElement("button");
+    cell.type = "button";
+    cell.className = "snow-cell";
+    cell.tabIndex = index === 0 ? 0 : -1;
+    cell.onfocus = () => {
+      cells[active].tabIndex = -1;
+      active = index;
+      cell.tabIndex = 0;
+    };
+    cell.onclick = () => throwSnowball(index);
+    return cell;
+  });
+  grid.replaceChildren(...cells);
+  grid.onkeydown = event => {
+    if (!Object.hasOwn(directions, event.key)) return;
+    event.preventDefault();
+    const [dy, dx] = directions[event.key];
+    const y = Math.max(0, Math.min(2, Math.floor(active / columns) + dy));
+    const x = Math.max(0, Math.min(columns - 1, active % columns + dx));
+    cells[y * columns + x].focus();
+  };
+
+  function updateProgress() {
+    get("progress").textContent = `Trafienia: ${hits} z ${total} · Pudła: ${misses}`;
+  }
+
+  function newTargets() {
+    clearTimeout(timer);
+    const positions = shuffled(cells.map((_, index) => index).filter(index => index !== target));
+    target = positions[0];
+    reindeer = new Set(positions.slice(1, hard ? 3 : 2));
+    cells.forEach((cell, index) => {
+      const isTarget = index === target;
+      const isReindeer = reindeer.has(index);
+      cell.classList.toggle("snow-target", isTarget);
+      cell.classList.toggle("snow-reindeer", isReindeer);
+      cell.textContent = isTarget ? "👺" : isReindeer ? "🦌" : "";
+      const occupant = isTarget ? "Psotnik" : isReindeer ? "Renifer" : "Puste pole";
+      cell.setAttribute("aria-label", `${occupant}, pole ${index + 1}`);
+    });
+    if (hard) {
+      timer = setTimeout(newTargets, 2400);
+    }
+  }
+
+  function throwSnowball(index) {
+    if (hits === total) return;
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const area = scene.getBoundingClientRect();
+      const end = cells[index].getBoundingClientRect();
+      const ball = document.createElement("span");
+      ball.className = "snow-projectile";
+      ball.setAttribute("aria-hidden", "true");
+      scene.append(ball);
+      const x = end.left + end.width / 2 - area.left - area.width / 2;
+      const y = end.top + end.height / 2 - (area.bottom - 34);
+      ball.animate([
+        { transform: "translate(-50%, 0) scale(1)" },
+        { transform: `translate(calc(-50% + ${x}px), ${y}px) scale(.5)`, opacity: .35 }
+      ], { duration: 230, easing: "ease-out" }).onfinish = () => ball.remove();
+    }
+    if (index !== target) {
+      misses++;
+      get("feedback").textContent = reindeer.has(index) ? "Uważaj na renifery!" : "Pudło! Szukaj psotnika.";
+      updateProgress();
+      return;
+    }
+    hits++;
+    updateProgress();
+    if (hits === total) {
+      clearTimeout(timer);
+      timer = undefined;
+      cells.forEach(cell => { cell.disabled = true; });
+      cells[index].textContent = "❄️";
+      finishArcade("snowball", "Brawo! Świąteczne prezenty są bezpieczne.");
+    } else {
+      get("feedback").textContent = "Trafienie! Szukaj kolejnego psotnika.";
+      newTargets();
+    }
+  }
+
+  updateProgress();
+  newTargets();
 }

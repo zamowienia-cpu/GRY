@@ -43,6 +43,7 @@ const titles = {
   cases: "Mistrz przypadków",
   maze: "Labirynt",
   reflex: "Złap gwiazdę",
+  snowball: "Śnieżki Mikołaja",
   addition: "Dodawanie i odejmowanie",
   times: "Tabliczka mnożenia",
   equations: "Równania z x",

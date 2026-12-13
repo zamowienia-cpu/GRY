@@ -6,7 +6,7 @@ header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 
 const GAMES = ['find', 'memory', 'count', 'letter', 'odd', 'math', 'sequence', 'cipher', 'cases',
-    'maze', 'reflex', 'addition', 'times', 'equations', 'powers', 'order', 'units',
+    'maze', 'reflex', 'snowball', 'addition', 'times', 'equations', 'powers', 'order', 'units',
     'reading', 'writing', 'language', 'listening', 'numbers', 'shapes', 'measures', 'nature', 'safety', 'community',
     'texts2', 'writing2', 'composition2', 'spelling2', 'multiply2', 'wordproblems2', 'practical2',
     'geometry2', 'nature2', 'health2', 'citizenship2',
