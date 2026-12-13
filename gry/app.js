@@ -44,6 +44,7 @@ const titles = {
   maze: "Labirynt",
   reflex: "Złap gwiazdę",
   snowball: "Śnieżki Mikołaja",
+  sleigh: "Rajd sań Mikołaja",
   addition: "Dodawanie i odejmowanie",
   times: "Tabliczka mnożenia",
   equations: "Równania z x",
@@ -210,11 +211,15 @@ function start(mode, focus = true) {
   if (Object.hasOwn(arcadeGames, mode)) arcadeGames[mode](hard);
   else if (mode === "memory") showMemory();
   else showQuestion();
+  if (mode !== "sleigh") beginTimedRun(mode, level);
+  if (focus) get("game-title").focus();
+}
+
+function beginTimedRun(mode, level) {
   startedAt = performance.now();
   const configuration = { game: mode, level };
   onlineRun = startQueue.then(() => rankingApi({ ...configuration, action: "start" })).catch(() => null);
   startQueue = onlineRun;
-  if (focus) get("game-title").focus();
 }
 
 function choice(value, label, item, answer) {

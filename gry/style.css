@@ -246,3 +246,21 @@ dialog h2 + p { margin-top: 8px; }
 .snow-santa { margin-top: 9px; font-size: 2.45rem; line-height: 1.1; }
 .snow-scene { position: relative; }
 .snow-projectile { position: absolute; bottom: 23px; left: 50%; width: 16px; height: 16px; border: 1px solid #aac5d5; border-radius: 50%; background: #fff; pointer-events: none; }
+.sleigh-road {
+  position: relative;
+  height: clamp(250px, 60vw, 350px);
+  overflow: hidden;
+  border: 2px solid #6c8cbd;
+  border-radius: 20px;
+  background:
+    linear-gradient(to right, transparent calc(100% / 3 - 1px), #bddaff55 calc(100% / 3), transparent calc(100% / 3 + 1px), transparent calc(200% / 3 - 1px), #bddaff55 calc(200% / 3), transparent calc(200% / 3 + 1px)),
+    radial-gradient(#f6f9ff 1px, transparent 2px) 0 0 / 31px 33px,
+    linear-gradient(#1b2851, #344b7d 78%, #a9c8e8 100%);
+}
+.sleigh-road::after { content: ""; position: absolute; top: 83%; left: 0; width: 100%; border-top: 1px dashed #dbefff; pointer-events: none; }
+.sleigh-player, .sleigh-object { position: absolute; transform: translate(-50%, -50%); pointer-events: none; font-size: clamp(1.7rem, 7vw, 2.75rem); line-height: 1; }
+.sleigh-player { top: 83%; z-index: 1; }
+.sleigh-object { filter: drop-shadow(0 2px 3px #101e53); }
+.sleigh-start, .sleigh-controls { margin-top: 10px; }
+.sleigh-controls { display: flex; justify-content: center; gap: .6rem; }
+.sleigh-controls button { min-width: 62px; }

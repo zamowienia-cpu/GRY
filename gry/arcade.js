@@ -1,6 +1,6 @@
 "use strict";
 
-const arcadeGames = { maze: playMaze, reflex: playReflex, snowball: playSnowball };
+const arcadeGames = { maze: playMaze, reflex: playReflex, snowball: playSnowball, sleigh: playSleigh };
 const directions = {
   ArrowUp: [-1, 0],
   ArrowDown: [1, 0],
@@ -335,4 +335,161 @@ function playSnowball(hard) {
 
   updateProgress();
   newTargets();
+}
+
+function playSleigh(hard) {
+  const host = get("arcade");
+  const level = get("difficulty").value;
+  const total = levelSize(level);
+  const road = document.createElement("div");
+  road.className = "sleigh-road";
+  road.tabIndex = 0;
+  road.setAttribute("role", "group");
+  road.setAttribute("aria-label", "Trasa sań. Użyj strzałek w lewo i w prawo.");
+  const player = document.createElement("span");
+  player.className = "sleigh-player";
+  player.textContent = "🛷";
+  player.setAttribute("aria-hidden", "true");
+  road.append(player);
+
+  const controls = document.createElement("div");
+  controls.className = "sleigh-controls";
+  const left = document.createElement("button");
+  const right = document.createElement("button");
+  for (const [button, label, symbol] of [[left, "W lewo", "←"], [right, "W prawo", "→"]]) {
+    button.className = "outline";
+    button.type = "button";
+    button.setAttribute("aria-label", label);
+    button.textContent = symbol;
+    controls.append(button);
+  }
+  const go = document.createElement("button");
+  go.className = "primary sleigh-start";
+  go.type = "button";
+  go.textContent = "Ruszaj!";
+  host.append(road, go, controls);
+
+  let lane = 1;
+  let gifts = 0;
+  let lives = 3;
+  let running = false;
+  let elapsed = 0;
+  let lastFrame;
+  let nextWave = 350;
+  const objects = new Set();
+  const speed = hard ? .067 : .045;
+  const goalLine = 83;
+  const lanePosition = position => `${(position + .5) * 100 / 3}%`;
+
+  get("prompt").textContent = "Zbieraj prezenty 🎁 i omijaj zaspy ☃️. Steruj strzałkami, przyciskami lub dotknij pasa.";
+  get("feedback").textContent = "";
+  advance.hidden = true;
+
+  function progress() {
+    get("progress").textContent = `Prezenty: ${gifts} z ${total} · Życia: ${lives}`;
+  }
+
+  function steer(position) {
+    lane = Math.max(0, Math.min(2, position));
+    player.style.left = lanePosition(lane);
+    player.dataset.lane = lane;
+    left.disabled = !running || lane === 0;
+    right.disabled = !running || lane === 2;
+  }
+
+  function spawn(kind, position) {
+    const node = document.createElement("span");
+    node.className = `sleigh-object sleigh-${kind}`;
+    node.textContent = kind === "gift" ? "🎁" : "☃️";
+    node.setAttribute("aria-hidden", "true");
+    node.style.left = lanePosition(position);
+    node.style.top = "-10%";
+    node.dataset.lane = position;
+    road.append(node);
+    objects.add({ node, kind, lane: position, y: -10 });
+  }
+
+  function finish() {
+    running = false;
+    steer(lane);
+    if (gifts === total) {
+      finishArcade("sleigh", "Brawo! Sanie są pełne prezentów.");
+      return;
+    }
+    get("feedback").textContent = "Sanie utknęły w zaspie. Spróbuj jeszcze raz!";
+    advance.textContent = "Spróbuj jeszcze raz";
+    advance.onclick = () => start("sleigh");
+    advance.hidden = false;
+    advance.focus();
+  }
+
+  function frame(now) {
+    if (!running || game !== "sleigh" || !road.isConnected) return;
+    const delta = Math.min(50, now - (lastFrame ?? now));
+    lastFrame = now;
+    if (document.hidden || editor.open || rankingDialog.open) {
+      requestAnimationFrame(frame);
+      return;
+    }
+    elapsed += delta;
+    if (elapsed >= nextWave) {
+      const [giftLane, ...obstacles] = shuffled([0, 1, 2]);
+      spawn("gift", giftLane);
+      spawn("obstacle", obstacles[0]);
+      if (hard && Math.random() < .4) spawn("obstacle", obstacles[1]);
+      nextWave += hard ? 780 : 1050;
+    }
+    for (const item of objects) {
+      item.y += delta * speed;
+      item.node.style.top = item.y + "%";
+      if (item.y < goalLine) continue;
+      objects.delete(item);
+      item.node.remove();
+      if (item.lane !== lane) continue;
+      if (item.kind === "gift") {
+        gifts++;
+        get("feedback").textContent = "Prezent zebrany!";
+      } else {
+        lives--;
+        get("feedback").textContent = "Zaspa! Tracisz jedno życie.";
+      }
+      progress();
+      if (gifts === total || lives === 0) {
+        finish();
+        return;
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  left.onclick = () => {
+    steer(lane - 1);
+    road.focus({ preventScroll: true });
+  };
+  right.onclick = () => {
+    steer(lane + 1);
+    road.focus({ preventScroll: true });
+  };
+  road.onpointerdown = event => {
+    if (!running) return;
+    const bounds = road.getBoundingClientRect();
+    steer(Math.floor((event.clientX - bounds.left) * 3 / bounds.width));
+    road.focus({ preventScroll: true });
+  };
+  road.onkeydown = event => {
+    if (!running || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    event.preventDefault();
+    steer(lane + (event.key === "ArrowLeft" ? -1 : 1));
+  };
+  go.onclick = () => {
+    go.hidden = true;
+    running = true;
+    steer(lane);
+    beginTimedRun("sleigh", level);
+    road.focus();
+    requestAnimationFrame(frame);
+  };
+
+  steer(lane);
+  progress();
 }
