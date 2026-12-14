@@ -18,7 +18,9 @@ const GAMES = ['find', 'memory', 'count', 'letter', 'odd', 'math', 'sequence', '
     'texts6', 'writing6', 'integers6', 'scale6', 'history6', 'animals6', 'earth6', 'europe6',
     'english6', 'informatics6', 'health6',
     'literature7', 'algebra7', 'history7', 'poland7', 'body7', 'physics7', 'chemistry7',
-    'english7', 'algorithms7', 'health7'];
+    'english7', 'algorithms7', 'health7',
+    'literature8', 'geometry8', 'history8', 'world8', 'genetics8', 'physics8', 'chemistry8',
+    'citizens8', 'safety8', 'english8', 'data8', 'health8'];
 const SESSION_LIMIT = 12;
 const RUN_LIFETIME = 7200;
 

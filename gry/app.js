@@ -123,7 +123,19 @@ const titles = {
   chemistry7: "Atomy i roztwory",
   english7: "English w rozmowie",
   algorithms7: "Algorytmy i arkusze",
-  health7: "Zdrowie, decyzje i granice"
+  health7: "Zdrowie, decyzje i granice",
+  literature8: "Lektury i argumentacja",
+  geometry8: "Pitagoras, bryły i szanse",
+  history8: "Polska i świat w XX wieku",
+  world8: "Kontynenty i ich kontrasty",
+  genetics8: "Geny i ekosystemy",
+  physics8: "Prąd, fale i światło",
+  chemistry8: "Chemia związków węgla",
+  citizens8: "Obywatel w Polsce i Europie",
+  safety8: "Pierwsza pomoc i alarm",
+  english8: "English w tekstach i dialogach",
+  data8: "Od danych do wyniku",
+  health8: "Zdrowie, odpoczynek i wsparcie"
 };
 const settings = {};
 let moves;
