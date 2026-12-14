@@ -113,7 +113,17 @@ const titles = {
   europe6: "Europa i sąsiedzi Polski",
   english6: "English w codziennych sytuacjach",
   informatics6: "Dane i algorytmy",
-  health6: "Zdrowe nawyki i relacje"
+  health6: "Zdrowe nawyki i relacje",
+  literature7: "Lektury i język",
+  algebra7: "Algebra, potęgi i procenty",
+  history7: "Od kongresu wiedeńskiego do niepodległości",
+  poland7: "Polska na mapie",
+  body7: "Człowiek od środka",
+  physics7: "Ruch, siły i gęstość",
+  chemistry7: "Atomy i roztwory",
+  english7: "English w rozmowie",
+  algorithms7: "Algorytmy i arkusze",
+  health7: "Zdrowie, decyzje i granice"
 };
 const settings = {};
 let moves;
