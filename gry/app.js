@@ -80,7 +80,18 @@ const titles = {
   practical3: "Geometria i praktyczne obliczenia",
   nature3: "Przyroda i ekologia",
   health3: "Człowiek i zdrowie",
-  poland3: "Geografia i historia Polski"
+  poland3: "Geografia i historia Polski",
+  texts4: "Detektyw tekstu",
+  language4: "Polski w praktyce",
+  naturals4: "Liczby, reszty i znaki rzymskie",
+  fractions4: "Pracownia ułamków",
+  history4: "Oś czasu i źródła",
+  nature4: "Badacz przyrody i mapy",
+  english4: "English na co dzień",
+  coding4: "Zaprogramuj robota",
+  music4: "Rytm i dźwięk",
+  art4: "Pracownia plastyczna",
+  tech4: "Projektant w pracowni"
 };
 const settings = {};
 let moves;
@@ -153,10 +164,10 @@ function stopAudio() {
   window.speechSynthesis?.cancel();
 }
 
-function say(text) {
+function say(text, language = "pl-PL") {
   stopAudio();
   const speech = new SpeechSynthesisUtterance(text);
-  speech.lang = "pl-PL";
+  speech.lang = language;
   speech.rate = .85;
   window.speechSynthesis.speak(speech);
 }
@@ -197,6 +208,7 @@ function start(mode, focus = true) {
   get("typed-answer").hidden = true;
   get("school-clock").hidden = true;
   get("school-map").hidden = true;
+  get("robot-board").hidden = true;
   get("school-segment").hidden = true;
   get("ruler").hidden = true;
   get("arcade").classList.remove("writing-panel");
@@ -242,7 +254,7 @@ function question(target, hard) {
 }
 
 function showQuestion() {
-  const { prompt, example, options, clue, explanation, written, speech, openText, ruler, typed, calculations, answerLabel, clock, segment, map } = puzzleGenerators[game]
+  const { prompt, example, options, clue, explanation, written, speech, openText, ruler, typed, calculations, answerLabel, clock, segment, map, robot, speechLanguage } = puzzleGenerators[game]
     ? order[round]
     : question(order[round], get("difficulty").value === "hard");
   get("prompt").textContent = prompt;
@@ -256,6 +268,7 @@ function showQuestion() {
   showRuler(ruler);
   showClock(clock);
   showPolandMap(map);
+  showRobotBoard(robot);
   get("progress").textContent = "Runda " + (round + 1) + " z " + order.length;
   get("feedback").textContent = "";
   advance.hidden = true;
@@ -268,7 +281,7 @@ function showQuestion() {
     return span;
   }));
   get("listen").textContent = speech ? "🔊 Odsłuchaj tekst" : "🔊 Posłuchaj";
-  get("listen").onclick = () => say(speech || (clue ? prompt + " " + clue : prompt));
+  get("listen").onclick = () => say(speech || (clue ? prompt + " " + clue : prompt), speech ? speechLanguage : undefined);
   const typedForm = get("typed-answer");
   const typedValue = get("typed-value");
   typedForm.hidden = !typed;

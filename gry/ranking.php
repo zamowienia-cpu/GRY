@@ -10,7 +10,9 @@ const GAMES = ['find', 'memory', 'count', 'letter', 'odd', 'math', 'sequence', '
     'reading', 'writing', 'language', 'listening', 'numbers', 'shapes', 'measures', 'nature', 'safety', 'community',
     'texts2', 'writing2', 'composition2', 'spelling2', 'multiply2', 'wordproblems2', 'practical2',
     'geometry2', 'nature2', 'health2', 'citizenship2',
-    'reading3', 'writing3', 'grammar3', 'numbers3', 'problems3', 'practical3', 'nature3', 'health3', 'poland3'];
+    'reading3', 'writing3', 'grammar3', 'numbers3', 'problems3', 'practical3', 'nature3', 'health3', 'poland3',
+    'texts4', 'language4', 'naturals4', 'fractions4', 'history4', 'nature4',
+    'english4', 'coding4', 'music4', 'art4', 'tech4'];
 const SESSION_LIMIT = 12;
 const RUN_LIFETIME = 7200;
 

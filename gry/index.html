@@ -11,13 +11,14 @@
   <meta property="og:title" content="Fabryka Gier – gry edukacyjne dla dzieci online | Fajna Fabryka">
   <meta property="og:description" content="W pełni darmowe gry dla dzieci bez reklam. Zagraj w memory i labirynt lub wybierz gry edukacyjne według klasy. Rywalizuj w rankingu online.">
   <meta property="og:url" content="https://fajnafabryka.pl/gry/">
-  <link rel="stylesheet" href="style.css?v=18">
+  <link rel="stylesheet" href="style.css?v=19">
   <script src="challenges.js?v=9" defer></script>
   <script src="arcade.js?v=18" defer></script>
   <script src="class-one.js?v=13" defer></script>
   <script src="class-two.js?v=13" defer></script>
   <script src="class-three.js?v=13" defer></script>
-  <script src="app.js?v=18" defer></script>
+  <script src="class-four.js?v=19" defer></script>
+  <script src="app.js?v=19" defer></script>
 </head>
 <body>
   <header class="top">
@@ -298,6 +299,21 @@
           </button>
         </div>
         <h3 id="klasa-4">Klasa 4</h3>
+        <p class="curriculum-note">Gry ćwiczą wybrane wymagania nowej podstawy obowiązującej w klasie IV od roku szkolnego 2026/2027. Wiele wymagań jest wspólnych dla klas IV–VI, a kolejność tematów zależy od programu szkoły. <a href="https://eli.gov.pl/eli/DU/2026/378/ogl">Podstawa programowa</a> · <a href="https://eli.gov.pl/eli/DU/2026/958/ogl">Zmiana rozporządzenia</a></p>
+        <h4>Język polski</h4>
+        <div class="games">
+          <button class="game sky" data-game="texts4">
+            <span class="game-icon" aria-hidden="true">📚</span>
+            <span><strong>Detektyw tekstu</strong><small>Odczytuj opowiadania, wiersz i ogłoszenie. Oddzielaj fakty, znaczenia i fikcję.</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="game peach" data-game="language4">
+            <span class="game-icon" aria-hidden="true">✍️</span>
+            <span><strong>Polski w praktyce</strong><small>Rozpoznawaj części mowy i zdania. Ćwicz przypadki, pisownię i interpunkcję.</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+        </div>
+        <h4>Matematyka</h4>
         <div class="games">
         <button class="game sky" data-game="order">
           <span class="game-icon" aria-hidden="true">🧮</span>
@@ -309,6 +325,69 @@
           <span><strong>Mistrz jednostek</strong><small>Matematyka · Zamiana jednostek masy i długości.</small></span>
           <span class="arrow" aria-hidden="true">↗</span>
         </button>
+          <button class="game mint" data-game="naturals4">
+            <span class="game-icon" aria-hidden="true">🔢</span>
+            <span><strong>Liczby, reszty i znaki rzymskie</strong><small>Odczytuj liczby rzymskie, zaokrąglaj i sprawdzaj resztę z dzielenia.</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="game lilac" data-game="fractions4">
+            <span class="game-icon" aria-hidden="true">🟪</span>
+            <span><strong>Pracownia ułamków</strong><small>Odczytuj ułamki z ilustracji, porównuj je, rozszerzaj i dodawaj.</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+        </div>
+        <h4>Historia</h4>
+        <div class="games">
+          <button class="game lemon" data-game="history4">
+            <span class="game-icon" aria-hidden="true">⏳</span>
+            <span><strong>Oś czasu i źródła</strong><small>Uporządkuj daty, zamień rok na wiek i oceń źródło historyczne.</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+        </div>
+        <h4>Przyroda</h4>
+        <div class="games">
+          <button class="game mint" data-game="nature4">
+            <span class="game-icon" aria-hidden="true">🧭</span>
+            <span><strong>Badacz przyrody i mapy</strong><small>Korzystaj z planu, dobieraj narzędzia i ucz się obserwować najbliższe otoczenie.</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+        </div>
+        <h4>Język obcy nowożytny · angielski</h4>
+        <div class="games">
+          <button class="game sky" data-game="english4">
+            <span class="game-icon" aria-hidden="true">🇬🇧</span>
+            <span><strong>English na co dzień</strong><small>Rozumiej krótkie angielskie wypowiedzi o szkole, domu i codziennych zajęciach.</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+        </div>
+        <h4>Informatyka</h4>
+        <div class="games">
+          <button class="game lilac" data-game="coding4">
+            <span class="game-icon" aria-hidden="true">🤖</span>
+            <span><strong>Zaprogramuj robota</strong><small>Przewiduj ruch robota na planszy i poznaj zasady bezpiecznego korzystania z sieci.</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+        </div>
+        <h4>Muzyka i plastyka</h4>
+        <div class="games">
+          <button class="game peach" data-game="music4">
+            <span class="game-icon" aria-hidden="true">♫</span>
+            <span><strong>Rytm i dźwięk</strong><small>Rozpoznawaj tempo, dynamikę, wartości nut i metrum.</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="game sky" data-game="art4">
+            <span class="game-icon" aria-hidden="true">🎨</span>
+            <span><strong>Pracownia plastyczna</strong><small>Rozpoznawaj kompozycję, kontrast, techniki oraz plany na obrazie.</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+        </div>
+        <h4>Zajęcia praktyczno-techniczne</h4>
+        <div class="games">
+          <button class="game lemon" data-game="tech4">
+            <span class="game-icon" aria-hidden="true">🛠️</span>
+            <span><strong>Projektant w pracowni</strong><small>Wybieraj materiały, planuj model i bezpiecznie organizuj pracę.</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
         </div>
         <h3 id="klasa-5">Klasa 5</h3>
         <div class="games">
@@ -356,6 +435,17 @@
           <li><a href="zlap-gwiazde/">Złap gwiazdę</a></li>
           <li><a href="sniezki-mikolaja/">Śnieżki Mikołaja</a></li>
           <li><a href="rajd-san-mikolaja/">Rajd sań Mikołaja</a></li>
+          <li><a href="detektyw-tekstu/">Detektyw tekstu</a></li>
+          <li><a href="polski-w-praktyce/">Polski w praktyce</a></li>
+          <li><a href="liczby-reszty-i-znaki-rzymskie/">Liczby, reszty i znaki rzymskie</a></li>
+          <li><a href="pracownia-ulamkow/">Pracownia ułamków</a></li>
+          <li><a href="os-czasu-i-zrodla/">Oś czasu i źródła</a></li>
+          <li><a href="badacz-przyrody-i-mapy/">Badacz przyrody i mapy</a></li>
+          <li><a href="english-na-co-dzien/">English na co dzień</a></li>
+          <li><a href="zaprogramuj-robota/">Zaprogramuj robota</a></li>
+          <li><a href="rytm-i-dzwiek/">Rytm i dźwięk</a></li>
+          <li><a href="pracownia-plastyczna/">Pracownia plastyczna</a></li>
+          <li><a href="projektant-w-pracowni/">Projektant w pracowni</a></li>
           <li><a href="dodawanie-i-odejmowanie/">Dodawanie i odejmowanie</a></li>
           <li><a href="tabliczka-mnozenia/">Tabliczka mnożenia</a></li>
           <li><a href="rownania-z-x/">Równania z x</a></li>
@@ -411,6 +501,7 @@
           <p id="transcript"></p>
         </details>
         <div id="ruler" class="ruler" role="img" hidden></div>
+        <div id="robot-board" class="robot-board" aria-label="Plansza robota, kolumny A do E, wiersze 1 do 5" role="group" hidden></div>
         <div id="example" hidden></div>
         <div id="school-map" class="school-map" role="img" hidden>
           <img src="images/polska-mapa.png" width="520" height="490" alt="" loading="lazy">

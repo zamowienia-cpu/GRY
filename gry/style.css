@@ -264,3 +264,8 @@ dialog h2 + p { margin-top: 8px; }
 .sleigh-start, .sleigh-controls { margin-top: 10px; }
 .sleigh-controls { display: flex; justify-content: center; gap: .6rem; }
 .sleigh-controls button { min-width: 62px; }
+.curriculum-note { margin: 8px 0 18px; max-width: 760px; line-height: 1.55; }
+.curriculum-note a { color: var(--purple); }
+.robot-board { width: min(100%, 300px); margin: 14px auto; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+.robot-board span { display: grid; place-items: center; min-height: 2rem; padding: 2px; border: 1px solid #b2a1c8; border-radius: 6px; background: #f8f2ff; font-weight: 750; }
+.robot-board .robot-start { background: #bde8cc; border-color: #428060; }
