@@ -102,7 +102,18 @@ const titles = {
   world5: "Krajobrazy świata",
   english5: "English w podróży",
   informatics5: "Kod i arkusz",
-  health5: "Zdrowie na co dzień"
+  health5: "Zdrowie na co dzień",
+  texts6: "Czytam i interpretuję",
+  writing6: "Piszę z planem",
+  integers6: "Liczby całkowite",
+  scale6: "Skala, pola i procenty",
+  history6: "Od renesansu do rozbiorów",
+  animals6: "Świat zwierząt",
+  earth6: "Ziemia w ruchu i współrzędne",
+  europe6: "Europa i sąsiedzi Polski",
+  english6: "English w codziennych sytuacjach",
+  informatics6: "Dane i algorytmy",
+  health6: "Zdrowe nawyki i relacje"
 };
 const settings = {};
 let moves;

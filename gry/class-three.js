@@ -394,8 +394,13 @@ function showPolandMap(location) {
   const frame = get("school-map");
   frame.hidden = !location;
   if (!location) return;
+  const image = frame.querySelector("img");
+  const source = location.image || "images/polska-mapa.png";
+  if (image.getAttribute("src") !== source) image.src = source;
   const marker = frame.querySelector(".map-marker");
-  marker.style.left = `${7 + 86 * (location.longitude - 14) / 10.5}%`;
-  marker.style.top = `${7 + 86 * (55.2 - location.latitude) / 6.7}%`;
-  frame.setAttribute("aria-label", "Mapa Polski z zaznaczoną kropką. " + location.hint);
+  const x = location.x ?? (7 + 86 * (location.longitude - 14) / 10.5);
+  const y = location.y ?? (7 + 86 * (55.2 - location.latitude) / 6.7);
+  marker.style.left = `${x}%`;
+  marker.style.top = `${y}%`;
+  frame.setAttribute("aria-label", `${location.label || "Mapa Polski"} z zaznaczoną kropką. ${location.hint}`);
 }
