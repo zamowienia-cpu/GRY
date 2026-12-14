@@ -1,6 +1,6 @@
 # Fabryka gier
 
-Pięćdziesiąt siedem gier po polsku w dwóch działach: „Gry dobre dla mózgu” i „Gry edukacyjne” dopasowane do tematów klas 1–8.
+Sześćdziesiąt osiem gier po polsku w dwóch działach: „Gry dobre dla mózgu” i „Gry edukacyjne” dopasowane do tematów klas 1–8.
 Na poziomie łatwym gra obejmuje 20 zadań, a na trudniejszym 30. Memory i Labirynt mają także tryby bardzo trudny (40) i ekstremalny (60). Każdy poziom ma osobną tablicę wyników.
 
 - **Memory** – odkryj 20, 30, 40 lub 60 par na kilku planszach. Gra liczy próby i znalezione pary.
@@ -31,6 +31,8 @@ Klasa 3 zachowuje „Tabliczkę mnożenia” i dodaje dziewięć gier. Nowe tema
 
 Klasa 4 obejmuje wybrane tematy z podstawy wprowadzonej w roku szkolnym 2026/2027. Źródła: [Dz.U. 2026 poz. 378](https://eli.gov.pl/eli/DU/2026/378/ogl), [zmiana Dz.U. 2026 poz. 958](https://eli.gov.pl/eli/DU/2026/958/ogl). Wymagania dla wielu przedmiotów opisano wspólnie dla klas IV–VI. Zadania są materiałem do powtórek.
 
+Klasa 5 w roku szkolnym 2026/2027 bazuje na rozporządzeniu [Dz.U. 2017 poz. 356](https://eli.gov.pl/eli/DU/2017/356/ogl) ze zmianami, w tym [Dz.U. 2024 poz. 996](https://eli.gov.pl/eli/DU/2024/996/ogl). Zasady przejściowe, w tym odrębne wymagania edukacji zdrowotnej, wynikają z [Dz.U. 2026 poz. 378](https://eli.gov.pl/eli/DU/2026/378/ogl) i [Dz.U. 2026 poz. 958](https://eli.gov.pl/eli/DU/2026/958/ogl). Gry obejmują wybrane zagadnienia, a kolejność ich realizacji zależy od programu szkoły.
+
 ## Ranking
 
 Wspólny ranking pokazuje do dziesięciu najlepszych czasów na poziom każdej gry. Serwer mierzy czas od rozpoczęcia do zgłoszenia ukończenia rozgrywki. Rozwiązania zadań są rozliczane w przeglądarce. Ranking jest przeznaczony do zabawy.
@@ -47,7 +49,7 @@ Wymagany jest PHP 8.1+ z rozszerzeniem PDO SQLite i obsługą zapisywalnych sesj
 2. W panelu hostingu sprawdź wersję PHP (minimum 8.1) oraz dostępność PDO SQLite. PHP musi móc zapisywać sesje i dane rankingu.
 3. Jeżeli katalog publiczny domeny to np. `/home/uzytkownik/public_html`, baza domyślnie powstanie w `/home/uzytkownik/fabryka-gier-data/ranking.sqlite`. Jeśli PHP nie ma prawa utworzyć folderu, utwórz go poza katalogiem publicznym i nadaj użytkownikowi PHP prawo zapisu lub ustaw `GRY_DATA_DIR` na inną zapisywalną ścieżkę poza katalogiem publicznym.
 4. Sprawdź endpoint `https://fajnafabryka.pl/gry/ranking.php?game=memory&level=easy`. Dla nowej bazy odpowiedź to `{"entries":[]}`. Potem zapisz testowy wynik i otwórz ranking na innym urządzeniu.
-5. Zgłoś `https://fajnafabryka.pl/gry/sitemap.xml` w Google Search Console. Mapa zawiera stronę główną i pięćdziesiąt siedem adresów gier. Na stronie sklepu dodaj link do `/gry/`, żeby można było trafić na gry z menu lub stopki.
+5. Zgłoś `https://fajnafabryka.pl/gry/sitemap.xml` w Google Search Console. Mapa zawiera stronę główną i sześćdziesiąt osiem adresów gier. Na stronie sklepu dodaj link do `/gry/`, żeby można było trafić na gry z menu lub stopki.
 
 ## Automatyczne wdrożenie na OVH
 

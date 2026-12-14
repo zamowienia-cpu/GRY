@@ -91,7 +91,18 @@ const titles = {
   coding4: "Zaprogramuj robota",
   music4: "Rytm i dźwięk",
   art4: "Pracownia plastyczna",
-  tech4: "Projektant w pracowni"
+  tech4: "Projektant w pracowni",
+  myths5: "Mity i legendy",
+  writing5: "Pisz jak autor",
+  decimals5: "Ułamki zwykłe i dziesiętne",
+  geometry5: "Kąty, pola i bryły",
+  history5: "Od starożytności do średniowiecza",
+  biology5: "Komórki, rośliny i grzyby",
+  poland5: "Krajobrazy Polski",
+  world5: "Krajobrazy świata",
+  english5: "English w podróży",
+  informatics5: "Kod i arkusz",
+  health5: "Zdrowie na co dzień"
 };
 const settings = {};
 let moves;
