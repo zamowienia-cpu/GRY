@@ -20,6 +20,7 @@ const basicLevels = { easy: "Łatwy", hard: "Trudniejszy" };
 const advancedLevels = { veryHard: "Bardzo trudny", extreme: "Ekstremalny" };
 
 const key = "fajna-fabryka-gry-obrazki-v1";
+const appRoot = new URL("./", document.currentScript.src);
 const get = id => document.getElementById(id);
 const cards = get("cards");
 const advance = get("advance");
@@ -243,7 +244,8 @@ function start(mode, focus = true) {
     order = createPuzzle ? createPuzzle(size, hard) : shuffledRounds(items, size);
   }
   get("puzzle-clue").hidden = true;
-  get("home").hidden = true;
+  const home = get("home");
+  if (home) home.hidden = true;
   get("play").hidden = false;
   get("game-title").textContent = titles[mode];
   get("listen").hidden = mode === "memory" || !("speechSynthesis" in window);
@@ -509,7 +511,7 @@ function formatTime(milliseconds) {
 }
 
 async function rankingApi(payload, query) {
-  const url = new URL("ranking.php", location.href);
+  const url = new URL("ranking.php", appRoot);
   if (query) url.search = new URLSearchParams(query);
   const response = await fetch(url, {
     ...(payload ? {
@@ -698,27 +700,9 @@ function editField(item, index) {
 }
 
 get("prompt").tabIndex = -1;
-let gameLauncher;
-for (const tile of document.querySelectorAll("[data-game]")) {
-  tile.onclick = () => {
-    gameLauncher = tile;
-    start(tile.dataset.game);
-  };
-}
-
 get("difficulty").onchange = event => {
   settings[game] = event.target.value;
   start(game, false);
-};
-
-get("back").onclick = () => {
-  stopAudio();
-  clearTimeout(timer);
-  const previous = game;
-  game = undefined;
-  get("play").hidden = true;
-  get("home").hidden = false;
-  (gameLauncher?.isConnected ? gameLauncher : document.querySelector(`[data-game="${previous}"]`))?.focus();
 };
 
 get("edit").onclick = () => {
@@ -746,11 +730,18 @@ get("edit-form").onsubmit = event => {
   if (game) start(game, false);
 };
 
-const requestedGame = new URLSearchParams(location.search).get("gra");
-const replacedGames = { find: "reading", letter: "reading", count: "numbers" };
-const initialGame = Object.hasOwn(replacedGames, requestedGame) ? replacedGames[requestedGame] : requestedGame;
-if (Object.hasOwn(titles, initialGame)) start(initialGame);
-
+const pageGame = document.body.dataset.playGame;
+if (Object.hasOwn(titles, pageGame)) {
+  start(pageGame, false);
+} else {
+  const requestedGame = new URLSearchParams(location.search).get("gra");
+  const replacedGames = { find: "reading", letter: "reading", count: "numbers" };
+  const initialGame = Object.hasOwn(replacedGames, requestedGame) ? replacedGames[requestedGame] : requestedGame;
+  if (Object.hasOwn(titles, initialGame)) {
+    const link = document.querySelector(`a[data-game="${initialGame}"]`);
+    if (link) location.replace(link.href);
+  }
+}
 
 async function showVisitCount() {
   try {

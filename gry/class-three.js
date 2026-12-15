@@ -395,7 +395,7 @@ function showPolandMap(location) {
   frame.hidden = !location;
   if (!location) return;
   const image = frame.querySelector("img");
-  const source = location.image || "images/polska-mapa.png";
+  const source = new URL(location.image || "images/polska-mapa.png", appRoot).href;
   if (image.getAttribute("src") !== source) image.src = source;
   const marker = frame.querySelector(".map-marker");
   const x = location.x ?? (7 + 86 * (location.longitude - 14) / 10.5);

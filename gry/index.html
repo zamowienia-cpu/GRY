@@ -11,18 +11,18 @@
   <meta property="og:title" content="Fabryka Gier – gry edukacyjne dla dzieci online | Fajna Fabryka">
   <meta property="og:description" content="W pełni darmowe gry dla dzieci bez reklam. Zagraj w memory i labirynt lub wybierz gry edukacyjne według klasy. Rywalizuj w rankingu online.">
   <meta property="og:url" content="https://fajnafabryka.pl/gry/">
-  <link rel="stylesheet" href="style.css?v=19">
+  <link rel="stylesheet" href="style.css?v=24">
   <script src="challenges.js?v=9" defer></script>
   <script src="arcade.js?v=18" defer></script>
   <script src="class-one.js?v=13" defer></script>
   <script src="class-two.js?v=13" defer></script>
-  <script src="class-three.js?v=21" defer></script>
+  <script src="class-three.js?v=24" defer></script>
   <script src="class-four.js?v=19" defer></script>
   <script src="class-five.js?v=20" defer></script>
   <script src="class-six.js?v=21" defer></script>
   <script src="class-seven.js?v=22" defer></script>
   <script src="class-eight.js?v=23" defer></script>
-  <script src="app.js?v=23" defer></script>
+  <script src="app.js?v=24" defer></script>
 </head>
 <body>
   <header class="top">
@@ -57,46 +57,46 @@
       <section id="dla-mozgu" aria-labelledby="brain-title">
         <h2 id="brain-title">Gry dobre dla mózgu</h2>
         <div class="games">
-          <button class="game lemon" data-game="odd">
+          <a class="game lemon" data-game="odd" href="co-tu-nie-pasuje/">
             <span class="game-icon" aria-hidden="true">👀</span>
             <span><strong>Co tu nie pasuje?</strong><small>Wskaż obrazek, który jest inny.</small></span>
             <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-          <button class="game mint" data-game="sequence">
+          </a>
+          <a class="game mint" data-game="sequence" href="detektyw-wzorow/">
             <span class="game-icon" aria-hidden="true">🧠</span>
             <span><strong>Detektyw wzorów</strong><small>Odkryj regułę ukrytą w ciągu liczb.</small></span>
             <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-          <button class="game lilac" data-game="cipher">
+          </a>
+          <a class="game lilac" data-game="cipher" href="lamacze-szyfrow/">
             <span class="game-icon" aria-hidden="true">🔐</span>
             <span><strong>Łamacze szyfrów</strong><small>Odszyfruj słowa zapisane tajnym kodem.</small></span>
             <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-          <button class="game lilac" data-game="memory">
+          </a>
+          <a class="game lilac" data-game="memory" href="memory/">
             <span class="game-icon" aria-hidden="true">🧩</span>
             <span><strong>Memory</strong><small>Odkrywaj karty i łącz je w pary.</small></span>
             <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-          <button class="game sky" data-game="maze">
+          </a>
+          <a class="game sky" data-game="maze" href="labirynt/">
             <span class="game-icon" aria-hidden="true">🧭</span>
             <span><strong>Labirynt</strong><small>Znajdź drogę do mety.</small></span>
             <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-          <button class="game peach" data-game="reflex">
+          </a>
+          <a class="game peach" data-game="reflex" href="zlap-gwiazde/">
             <span class="game-icon" aria-hidden="true">⭐</span>
             <span><strong>Złap gwiazdę</strong><small>Trafiaj w gwiazdy pojawiające się na planszy.</small></span>
             <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-          <button class="game snow-tile" data-game="snowball">
+          </a>
+          <a class="game snow-tile" data-game="snowball" href="sniezki-mikolaja/">
             <span class="game-icon" aria-hidden="true">🎅</span>
             <span><strong>Śnieżki Mikołaja</strong><small>Rzucaj w świąteczne psotniki i uważaj na renifery.</small></span>
             <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-          <button class="game lilac" data-game="sleigh">
+          </a>
+          <a class="game lilac" data-game="sleigh" href="rajd-san-mikolaja/">
             <span class="game-icon" aria-hidden="true">🛷</span>
             <span><strong>Rajd sań Mikołaja</strong><small>Zbieraj prezenty i omijaj zaspy podczas nocnego lotu.</small></span>
             <span class="arrow" aria-hidden="true">↗</span>
-          </button>
+          </a>
         </div>
       </section>
       <section id="edukacyjne" aria-labelledby="school-title">
@@ -112,649 +112,775 @@
           <a class="outline" href="#klasa-7">Klasa 7</a>
           <a class="outline" href="#klasa-8">Klasa 8</a>
         </nav>
-        <h3 id="klasa-1">Klasa 1</h3>
-        <h4>Edukacja polonistyczna</h4>
-        <div class="games">
-          <button class="game sky" data-game="reading">
-            <span class="game-icon" aria-hidden="true">🔤</span>
-            <span><strong>Czytanie i alfabet</strong><small>Poznawaj litery drukowane i pisane, składaj głoski i dziel wyrazy na sylaby.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-          <button class="game peach" data-game="writing">
-            <span class="game-icon" aria-hidden="true">✍️</span>
-            <span><strong>Pisanie w liniaturze</strong><small>Pisz litery po śladzie i samodzielnie. Przepisuj wyrazy i krótkie zdania.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-          <button class="game mint" data-game="language">
-            <span class="game-icon" aria-hidden="true">💬</span>
-            <span><strong>Świadomość językowa</strong><small>Rozróżniaj głoski, litery i dwuznaki. Ćwicz wielkie litery w imionach i zdaniach.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-          <button class="game lilac" data-game="listening">
-            <span class="game-icon" aria-hidden="true">🎧</span>
-            <span><strong>Słuchanie i mówienie</strong><small>Słuchaj poleceń, opowiadań i fragmentów o pierwszych lekturach. Ćwicz pełne zdania.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h4>Edukacja matematyczna</h4>
-        <div class="games">
-          <button class="game lemon" data-game="numbers">
-            <span class="game-icon" aria-hidden="true">🔢</span>
-            <span><strong>Liczby i działania</strong><small>Licz w przód i wspak do 20, porównuj zbiory oraz dodawaj i odejmuj.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-          <button class="game sky" data-game="shapes">
-            <span class="game-icon" aria-hidden="true">🔺</span>
-            <span><strong>Geometria i przestrzeń</strong><small>Rozpoznawaj kierunki i figury. Uzupełniaj lustrzane odbicia.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-          <button class="game mint" data-game="measures">
-            <span class="game-icon" aria-hidden="true">📏</span>
-            <span><strong>Pomiary i obliczenia praktyczne</strong><small>Czytaj linijkę i zegar. Porównuj masę, licz monety i porządkuj kalendarz.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h4>Edukacja przyrodnicza i społeczna</h4>
-        <div class="games">
-          <button class="game mint" data-game="nature">
-            <span class="game-icon" aria-hidden="true">🌿</span>
-            <span><strong>Środowisko i pory roku</strong><small>Poznawaj rośliny i zwierzęta, pogodę oraz zasady dbania o przyrodę.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-          <button class="game peach" data-game="safety">
-            <span class="game-icon" aria-hidden="true">🚦</span>
-            <span><strong>Bezpieczeństwo</strong><small>Poznaj numer alarmowy, znaki drogowe i zasady bezpiecznego przechodzenia przez jezdnię.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-          <button class="game lilac" data-game="community">
-            <span class="game-icon" aria-hidden="true">🤝</span>
-            <span><strong>Relacje i tożsamość</strong><small>Ćwicz współpracę i zasady w klasie. Rozpoznawaj flagę, godło i hymn Polski.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h3 id="klasa-2">Klasa 2</h3>
-        <h4>Edukacja polonistyczna</h4>
-        <div class="games">
-          <button class="game sky" data-game="texts2">
-            <span class="game-icon" aria-hidden="true">📖</span>
-            <span><strong>Czytanie i słuchanie</strong><small>Czytaj na głos lub po cichu, odsłuchuj opowiadania i odpowiadaj na pytania o tekst.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-          <button class="game peach" data-game="writing2">
-            <span class="game-icon" aria-hidden="true">✒️</span>
-            <span><strong>Pisanie i kaligrafia</strong><small>Ćwicz pismo w liniaturze oraz przepisywanie zdań, zapis z pamięci i dyktando.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-          <button class="game mint" data-game="composition2">
-            <span class="game-icon" aria-hidden="true">📝</span>
-            <span><strong>Formy wypowiedzi</strong><small>Napisz krótkie opowiadanie, opis, życzenia lub list i porównaj tekst z przykładem.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-          <button class="game lilac" data-game="spelling2">
-            <span class="game-icon" aria-hidden="true">🔤</span>
-            <span><strong>Ortografia i gramatyka</strong><small>Ćwicz ó i u, rz i ż, ch i h, wielkie litery oraz podstawowe części mowy.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h4>Edukacja matematyczna</h4>
-        <div class="games">
-        <button class="game mint" data-game="addition">
-          <span class="game-icon" aria-hidden="true">➕</span>
-          <span><strong>Dodawanie i odejmowanie</strong><small>Matematyka · Liczenie w pamięci w zakresie 100.</small></span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </button>
-          <button class="game mint" data-game="multiply2">
-            <span class="game-icon" aria-hidden="true">✖️</span>
-            <span><strong>Mnożenie i dzielenie</strong><small>Zamieniaj powtarzające się dodawanie na mnożenie i dziel przedmioty po równo.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-          <button class="game sky" data-game="wordproblems2">
-            <span class="game-icon" aria-hidden="true">🧮</span>
-            <span><strong>Zadania tekstowe</strong><small>Rozwiązuj zadania z treścią. Zapisz działanie i wpisz odpowiedź.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-          <button class="game peach" data-game="practical2">
-            <span class="game-icon" aria-hidden="true">🕒</span>
-            <span><strong>Obliczenia praktyczne</strong><small>Odczytuj zegar i kalendarz, licz złote i grosze oraz przeliczaj miary.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-          <button class="game lemon" data-game="geometry2">
-            <span class="game-icon" aria-hidden="true">📐</span>
-            <span><strong>Geometria</strong><small>Rozpoznawaj koło, trójkąt, kwadrat i prostokąt. Rysuj odcinki między punktami.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h4>Edukacja przyrodnicza i społeczna</h4>
-        <div class="games">
-          <button class="game mint" data-game="nature2">
-            <span class="game-icon" aria-hidden="true">🌳</span>
-            <span><strong>Świat przyrody</strong><small>Poznawaj budowę roślin, pory roku i zwierzęta lasu, łąki i pola.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-          <button class="game sky" data-game="health2">
-            <span class="game-icon" aria-hidden="true">♻️</span>
-            <span><strong>Ekologia i zdrowie</strong><small>Ćwicz segregację odpadów, ochronę przyrody, zdrowe odżywianie i higienę.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-          <button class="game lilac" data-game="citizenship2">
-            <span class="game-icon" aria-hidden="true">🚦</span>
-            <span><strong>Społeczeństwo i bezpieczeństwo</strong><small>Poznaj prawa i obowiązki ucznia, zasady ruchu, numery alarmowe i symbole Polski.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h3 id="klasa-3">Klasa 2</h3>
-        <h4>Edukacja polonistyczna</h4>
-        <div class="games">
-          <button class="game sky" data-game="reading3">
-            <span class="game-icon" aria-hidden="true">📖</span>
-            <span><strong>Czytanie i praca z tekstem</strong><small>Czytaj ze zrozumieniem i wskaż bohaterów, miejsce, czas oraz kolejność zdarzeń.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-          <button class="game peach" data-game="writing3">
-            <span class="game-icon" aria-hidden="true">✍️</span>
-            <span><strong>Pisanie i redagowanie</strong><small>Ćwicz dyktanda, zapis z pamięci oraz samodzielne tworzenie dłuższych tekstów.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-          <button class="game lilac" data-game="grammar3">
-            <span class="game-icon" aria-hidden="true">🔤</span>
-            <span><strong>Gramatyka i ortografia</strong><small>Rozpoznawaj części mowy i ćwicz alfabet, sylaby, pisownię oraz interpunkcję.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h4>Edukacja matematyczna</h4>
-        <div class="games">
-        <button class="game lilac" data-game="times">
-          <span class="game-icon" aria-hidden="true">✖️</span>
-          <span><strong>Tabliczka mnożenia</strong><small>Matematyka · Mnożenie i dzielenie w zakresie 100.</small></span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </button>
-          <button class="game mint" data-game="numbers3">
-            <span class="game-icon" aria-hidden="true">🔢</span>
-            <span><strong>Liczby i działania do 1000</strong><small>Licz do 1000, ćwicz dodawanie, odejmowanie, dzielenie i równania z x.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-          <button class="game sky" data-game="problems3">
-            <span class="game-icon" aria-hidden="true">🧮</span>
-            <span><strong>Wieloetapowe zadania tekstowe</strong><small>Rozwiąż zadanie w kilku krokach. Wpisz obliczenia oraz wynik.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-          <button class="game lemon" data-game="practical3">
-            <span class="game-icon" aria-hidden="true">📐</span>
-            <span><strong>Geometria i praktyczne obliczenia</strong><small>Rozpoznawaj figury, licz ich obwody i ćwicz obliczenia z życia codziennego.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h4>Edukacja przyrodnicza i społeczna</h4>
-        <div class="games">
-          <button class="game mint" data-game="nature3">
-            <span class="game-icon" aria-hidden="true">🌍</span>
-            <span><strong>Przyroda i ekologia</strong><small>Poznaj ekosystemy, pogodę, Układ Słoneczny i zasady ochrony przyrody.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-          <button class="game peach" data-game="health3">
-            <span class="game-icon" aria-hidden="true">🍎</span>
-            <span><strong>Człowiek i zdrowie</strong><small>Poznaj podstawy działania organizmu, zdrowe nawyki i numery alarmowe.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-          <button class="game sky" data-game="poland3">
-            <span class="game-icon" aria-hidden="true">🗺️</span>
-            <span><strong>Geografia i historia Polski</strong><small>Rozpoznaj rzeki, góry i krainy na mapie. Powtórz ważne wydarzenia i symbole narodowe.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h3 id="klasa-4">Klasa 4</h3>
-        <p class="curriculum-note">Gry ćwiczą wybrane wymagania nowej podstawy obowiązującej w klasie IV od roku szkolnego 2026/2027. Wiele wymagań jest wspólnych dla klas IV–VI, a kolejność tematów zależy od programu szkoły. <a href="https://eli.gov.pl/eli/DU/2026/378/ogl">Podstawa programowa</a> · <a href="https://eli.gov.pl/eli/DU/2026/958/ogl">Zmiana rozporządzenia</a></p>
-        <h4>Język polski</h4>
-        <div class="games">
-          <button class="game sky" data-game="texts4">
-            <span class="game-icon" aria-hidden="true">📚</span>
-            <span><strong>Detektyw tekstu</strong><small>Odczytuj opowiadania, wiersz i ogłoszenie. Oddzielaj fakty, znaczenia i fikcję.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-          <button class="game peach" data-game="language4">
-            <span class="game-icon" aria-hidden="true">✍️</span>
-            <span><strong>Polski w praktyce</strong><small>Rozpoznawaj części mowy i zdania. Ćwicz przypadki, pisownię i interpunkcję.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h4>Matematyka</h4>
-        <div class="games">
-        <button class="game sky" data-game="order">
-          <span class="game-icon" aria-hidden="true">🧮</span>
-          <span><strong>Kolejność działań</strong><small>Matematyka · Nawiasy, mnożenie i ułamki.</small></span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </button>
-        <button class="game mint" data-game="units">
-          <span class="game-icon" aria-hidden="true">📏</span>
-          <span><strong>Mistrz jednostek</strong><small>Matematyka · Zamiana jednostek masy i długości.</small></span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </button>
-          <button class="game mint" data-game="naturals4">
-            <span class="game-icon" aria-hidden="true">🔢</span>
-            <span><strong>Liczby, reszty i znaki rzymskie</strong><small>Odczytuj liczby rzymskie, zaokrąglaj i sprawdzaj resztę z dzielenia.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-          <button class="game lilac" data-game="fractions4">
-            <span class="game-icon" aria-hidden="true">🟪</span>
-            <span><strong>Pracownia ułamków</strong><small>Odczytuj ułamki z ilustracji, porównuj je, rozszerzaj i dodawaj.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h4>Historia</h4>
-        <div class="games">
-          <button class="game lemon" data-game="history4">
-            <span class="game-icon" aria-hidden="true">⏳</span>
-            <span><strong>Oś czasu i źródła</strong><small>Uporządkuj daty, zamień rok na wiek i oceń źródło historyczne.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h4>Przyroda</h4>
-        <div class="games">
-          <button class="game mint" data-game="nature4">
-            <span class="game-icon" aria-hidden="true">🧭</span>
-            <span><strong>Badacz przyrody i mapy</strong><small>Korzystaj z planu, dobieraj narzędzia i ucz się obserwować najbliższe otoczenie.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h4>Język obcy nowożytny · angielski</h4>
-        <div class="games">
-          <button class="game sky" data-game="english4">
-            <span class="game-icon" aria-hidden="true">🇬🇧</span>
-            <span><strong>English na co dzień</strong><small>Rozumiej krótkie angielskie wypowiedzi o szkole, domu i codziennych zajęciach.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h4>Informatyka</h4>
-        <div class="games">
-          <button class="game lilac" data-game="coding4">
-            <span class="game-icon" aria-hidden="true">🤖</span>
-            <span><strong>Zaprogramuj robota</strong><small>Przewiduj ruch robota na planszy i poznaj zasady bezpiecznego korzystania z sieci.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h4>Muzyka i plastyka</h4>
-        <div class="games">
-          <button class="game peach" data-game="music4">
-            <span class="game-icon" aria-hidden="true">♫</span>
-            <span><strong>Rytm i dźwięk</strong><small>Rozpoznawaj tempo, dynamikę, wartości nut i metrum.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-          <button class="game sky" data-game="art4">
-            <span class="game-icon" aria-hidden="true">🎨</span>
-            <span><strong>Pracownia plastyczna</strong><small>Rozpoznawaj kompozycję, kontrast, techniki oraz plany na obrazie.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h4>Zajęcia praktyczno-techniczne</h4>
-        <div class="games">
-          <button class="game lemon" data-game="tech4">
-            <span class="game-icon" aria-hidden="true">🛠️</span>
-            <span><strong>Projektant w pracowni</strong><small>Wybieraj materiały, planuj model i bezpiecznie organizuj pracę.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h3 id="klasa-5">Klasa 4</h3>
-        <p class="curriculum-note">Gry ćwiczą wybrane wymagania klasy V w roku szkolnym 2026/2027. Dla większości przedmiotów obowiązuje podstawa z 2017 r. ze zmianami, a dla edukacji zdrowotnej obowiązują odrębne przepisy przejściowe. <a href="https://eli.gov.pl/eli/DU/2017/356/ogl">Podstawa z 2017 r.</a> · <a href="https://eli.gov.pl/eli/DU/2024/996/ogl">Zmiany z 2024 r.</a> · <a href="https://eli.gov.pl/eli/DU/2026/958/ogl">Przepisy przejściowe</a></p>
-        <h4>Język polski</h4>
-        <div class="games">
-        <button class="game peach" data-game="cases">
-          <span class="game-icon" aria-hidden="true">✍️</span>
-          <span><strong>Mistrz przypadków</strong><small>Polski · Odmiana rzeczownika przez przypadki.</small></span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </button>
-          <button class="game sky" data-game="myths5">
-            <span class="game-icon" aria-hidden="true">🏺</span>
-            <span><strong>Mity i legendy</strong><small>Czytaj opowieści o Ikarze, Tezeuszu, Syzyfie i smoku wawelskim.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-          <button class="game peach" data-game="writing5">
-            <span class="game-icon" aria-hidden="true">✍️</span>
-            <span><strong>Pisz jak autor</strong><small>Napisz opis, opowiadanie z dialogiem, ogłoszenie lub zaproszenie.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h4>Matematyka</h4>
-        <div class="games">
-          <button class="game mint" data-game="decimals5">
-            <span class="game-icon" aria-hidden="true">🧮</span>
-            <span><strong>Ułamki zwykłe i dziesiętne</strong><small>Zamieniaj ułamki, porównuj je i wykonuj działania na liczbach dziesiętnych.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-          <button class="game lilac" data-game="geometry5">
-            <span class="game-icon" aria-hidden="true">📐</span>
-            <span><strong>Kąty, pola i bryły</strong><small>Rozpoznawaj kąty, obliczaj pola i obwody oraz objętość prostopadłościanu.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h4>Historia</h4>
-        <div class="games">
-          <button class="game lemon" data-game="history5">
-            <span class="game-icon" aria-hidden="true">🏛️</span>
-            <span><strong>Od starożytności do średniowiecza</strong><small>Poznaj Egipt, Grecję i Rzym, życie w średniowieczu oraz początki Polski.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h4>Biologia</h4>
-        <div class="games">
-          <button class="game mint" data-game="biology5">
-            <span class="game-icon" aria-hidden="true">🌱</span>
-            <span><strong>Komórki, rośliny i grzyby</strong><small>Poznaj budowę komórki, fotosyntezę, funkcje organów roślin i rolę grzybów.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h4>Geografia</h4>
-        <div class="games">
-          <button class="game sky" data-game="poland5">
-            <span class="game-icon" aria-hidden="true">🗺️</span>
-            <span><strong>Krajobrazy Polski</strong><small>Dopasuj polskie krainy do mapy i charakterystycznych cech krajobrazu.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-          <button class="game mint" data-game="world5">
-            <span class="game-icon" aria-hidden="true">🌍</span>
-            <span><strong>Krajobrazy świata</strong><small>Powtórz kontynenty i oceany, równik oraz cechy tajgi, tundry, sawanny i innych stref.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h4>Język obcy nowożytny · angielski</h4>
-        <div class="games">
-          <button class="game sky" data-game="english5">
-            <span class="game-icon" aria-hidden="true">🇬🇧</span>
-            <span><strong>English w podróży</strong><small>Czytaj i odsłuchuj angielskie zdania o podróży, zakupach i życiu codziennym.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h4>Informatyka</h4>
-        <div class="games">
-          <button class="game lilac" data-game="informatics5">
-            <span class="game-icon" aria-hidden="true">💻</span>
-            <span><strong>Kod i arkusz</strong><small>Przewiduj wynik pętli i warunków oraz czytaj proste formuły arkusza.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h4>Edukacja zdrowotna</h4>
-        <div class="games">
-          <button class="game peach" data-game="health5">
-            <span class="game-icon" aria-hidden="true">🍎</span>
-            <span><strong>Zdrowie na co dzień</strong><small>Ćwicz codzienne decyzje o ruchu, śnie, jedzeniu, ekranach i relacjach.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h3 id="klasa-6">Klasa 6</h3>
-        <p class="curriculum-note">Gry ćwiczą wybrane wymagania klasy VI w roku szkolnym 2026/2027. Dla większości przedmiotów obowiązuje podstawa z 2017 r. ze zmianami, a dla edukacji zdrowotnej obowiązują odrębne przepisy przejściowe. <a href="https://eli.gov.pl/eli/DU/2017/356/ogl">Podstawa z 2017 r.</a> · <a href="https://eli.gov.pl/eli/DU/2024/996/ogl">Zmiany z 2024 r.</a> · <a href="https://eli.gov.pl/eli/DU/2026/378/ogl">Harmonogram zmian</a> · <a href="https://eli.gov.pl/eli/DU/2026/958/ogl">Przepisy przejściowe</a></p>
-        <h4>Język polski</h4>
-        <div class="games">
-          <button class="game sky" data-game="texts6">
-            <span class="game-icon" aria-hidden="true">📖</span>
-            <span><strong>Czytam i interpretuję</strong><small>Czytaj krótkie teksty i odkrywaj, co mówią narrator, bohaterowie i środki stylistyczne.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-          <button class="game lilac" data-game="writing6">
-            <span class="game-icon" aria-hidden="true">✍️</span>
-            <span><strong>Piszę z planem</strong><small>Układaj wypowiedzi z planem i sprawdzaj je według podanych kryteriów.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h4>Matematyka</h4>
-        <div class="games">
-        <button class="game sky" data-game="math">
-          <span class="game-icon" aria-hidden="true">🧮</span>
-          <span><strong>Matematyczna misja</strong><small>Matematyka · Powtórka ułamków, pól i działań.</small></span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </button>
-          <button class="game mint" data-game="integers6">
-            <span class="game-icon" aria-hidden="true">🌡️</span>
-            <span><strong>Liczby całkowite</strong><small>Porównuj liczby dodatnie i ujemne oraz trenuj działania na liczbach całkowitych.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-          <button class="game sky" data-game="scale6">
-            <span class="game-icon" aria-hidden="true">📐</span>
-            <span><strong>Skala, pola i procenty</strong><small>Obliczaj odległości w skali, pola figur, objętości i proste procenty.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h4>Historia</h4>
-        <div class="games">
-          <button class="game peach" data-game="history6">
-            <span class="game-icon" aria-hidden="true">🏰</span>
-            <span><strong>Od renesansu do rozbiorów</strong><small>Porządkuj wydarzenia od wielkich odkryć i renesansu po rozbiory Polski.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h4>Biologia</h4>
-        <div class="games">
-          <button class="game mint" data-game="animals6">
-            <span class="game-icon" aria-hidden="true">🐾</span>
-            <span><strong>Świat zwierząt</strong><small>Rozpoznawaj grupy bezkręgowców i kręgowców po ich budowie i trybie życia.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h4>Geografia</h4>
-        <div class="games">
-          <button class="game sky" data-game="earth6">
-            <span class="game-icon" aria-hidden="true">🌍</span>
-            <span><strong>Ziemia w ruchu i współrzędne</strong><small>Ćwicz odczytywanie współrzędnych oraz wyjaśniaj skutki obrotu i obiegu Ziemi.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-          <button class="game mint" data-game="europe6">
-            <span class="game-icon" aria-hidden="true">🗺️</span>
-            <span><strong>Europa i sąsiedzi Polski</strong><small>Rozpoznawaj miejsca na mapie Europy i poznawaj sąsiadów Polski.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h4>Język angielski</h4>
-        <div class="games">
-          <button class="game lilac" data-game="english6">
-            <span class="game-icon" aria-hidden="true">💬</span>
-            <span><strong>English w codziennych sytuacjach</strong><small>Czytaj krótkie dialogi po angielsku i dobieraj odpowiedzi do codziennych sytuacji.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h4>Informatyka</h4>
-        <div class="games">
-          <button class="game lilac" data-game="informatics6">
-            <span class="game-icon" aria-hidden="true">💻</span>
-            <span><strong>Dane i algorytmy</strong><small>Przewiduj działanie algorytmów i obliczaj wyniki prostych formuł arkusza.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h4>Edukacja zdrowotna</h4>
-        <div class="games">
-          <button class="game peach" data-game="health6">
-            <span class="game-icon" aria-hidden="true">🍎</span>
-            <span><strong>Zdrowe nawyki i relacje</strong><small>Podejmuj decyzje o śnie, ruchu, jedzeniu, ekranach i relacjach.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h3 id="klasa-7">Klasa 7</h3>
-        <p class="curriculum-note">Gry ćwiczą wybrane wymagania klasy VII w roku szkolnym 2026/2027. Dla większości przedmiotów obowiązuje podstawa z 2017 r. ze zmianami, a dla edukacji zdrowotnej obowiązują odrębne przepisy przejściowe. <a href="https://eli.gov.pl/eli/DU/2017/356/ogl">Podstawa z 2017 r.</a> · <a href="https://eli.gov.pl/eli/DU/2024/996/ogl">Zmiany z 2024 r.</a> · <a href="https://eli.gov.pl/eli/DU/2026/378/ogl">Harmonogram zmian</a> · <a href="https://eli.gov.pl/eli/DU/2026/958/ogl">Przepisy przejściowe</a></p>
-        <h4>Język polski</h4>
-        <div class="games">
-          <button class="game lilac" data-game="literature7">
-            <span class="game-icon" aria-hidden="true">📚</span>
-            <span><strong>Lektury i język</strong><small>Sprawdź znajomość „Zemsty”, „Balladyny” i II części „Dziadów” oraz poćwicz analizę wypowiedzi.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h4>Matematyka</h4>
-        <div class="games">
-        <button class="game sky" data-game="equations">
-          <span class="game-icon" aria-hidden="true">⚖️</span>
-          <span><strong>Równania z x</strong><small>Matematyka · Równania z jedną niewiadomą.</small></span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </button>
-          <button class="game sky" data-game="algebra7">
-            <span class="game-icon" aria-hidden="true">📐</span>
-            <span><strong>Algebra, potęgi i procenty</strong><small>Obliczaj wartości wyrażeń, upraszczaj potęgi, wyciągaj pierwiastki i licz procenty.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h4>Historia</h4>
-        <div class="games">
-          <button class="game peach" data-game="history7">
-            <span class="game-icon" aria-hidden="true">🏛️</span>
-            <span><strong>Od kongresu wiedeńskiego do niepodległości</strong><small>Połącz wydarzenia XIX wieku z odzyskaniem przez Polskę niepodległości w 1918 roku.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h4>Geografia</h4>
-        <div class="games">
-          <button class="game mint" data-game="poland7">
-            <span class="game-icon" aria-hidden="true">🗺️</span>
-            <span><strong>Polska na mapie</strong><small>Rozpoznawaj miasta wojewódzkie i poznawaj rzeki, klimat, ludność i gospodarkę Polski.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h4>Biologia</h4>
-        <div class="games">
-          <button class="game peach" data-game="body7">
-            <span class="game-icon" aria-hidden="true">🫀</span>
-            <span><strong>Człowiek od środka</strong><small>Sprawdź, jak działają narządy i jak współpracują układy organizmu człowieka.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h4>Fizyka</h4>
-        <div class="games">
-          <button class="game sky" data-game="physics7">
-            <span class="game-icon" aria-hidden="true">🚲</span>
-            <span><strong>Ruch, siły i gęstość</strong><small>Obliczaj prędkość, przyspieszenie, siłę wypadkową i gęstość.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h4>Chemia</h4>
-        <div class="games">
-          <button class="game mint" data-game="chemistry7">
-            <span class="game-icon" aria-hidden="true">⚗️</span>
-            <span><strong>Atomy i roztwory</strong><small>Licz protony i neutrony, odczytuj wzory cząsteczek i obliczaj stężenie roztworów.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h4>Język angielski</h4>
-        <div class="games">
-          <button class="game lilac" data-game="english7">
-            <span class="game-icon" aria-hidden="true">💬</span>
-            <span><strong>English w rozmowie</strong><small>Czytaj po angielsku wiadomości i dialogi oraz reaguj w codziennych sytuacjach.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h4>Informatyka</h4>
-        <div class="games">
-          <button class="game sky" data-game="algorithms7">
-            <span class="game-icon" aria-hidden="true">💻</span>
-            <span><strong>Algorytmy i arkusze</strong><small>Śledź pętle i warunki, rozpoznawaj sposoby wyszukiwania i obliczaj wyniki formuł.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h4>Edukacja zdrowotna</h4>
-        <div class="games">
-          <button class="game peach" data-game="health7">
-            <span class="game-icon" aria-hidden="true">🍎</span>
-            <span><strong>Zdrowie, decyzje i granice</strong><small>Przećwicz podejmowanie decyzji dotyczących odpoczynku, relacji i bezpieczeństwa w sieci.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h3 id="klasa-8">Klasa 8</h3>
-        <p class="curriculum-note">Gry ćwiczą wybrane wymagania klasy VIII w roku szkolnym 2026/2027. Dla większości przedmiotów obowiązuje podstawa z 2017 r. ze zmianami, a dla edukacji zdrowotnej obowiązują odrębne przepisy przejściowe. <a href="https://eli.gov.pl/eli/DU/2017/356/ogl">Podstawa z 2017 r.</a> · <a href="https://eli.gov.pl/eli/DU/2024/996/ogl">Zmiany z 2024 r.</a> · <a href="https://eli.gov.pl/eli/DU/2026/378/ogl">Harmonogram zmian</a> · <a href="https://eli.gov.pl/eli/DU/2026/958/ogl">Przepisy przejściowe</a></p>
-        <h4>Język polski</h4>
-        <div class="games">
-          <button class="game lilac" data-game="literature8">
-            <span class="game-icon" aria-hidden="true">📚</span>
-            <span><strong>Lektury i argumentacja</strong><small>Powtórz lektury i ćwicz rozpoznawanie tezy, argumentu i wniosku.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h4>Matematyka</h4>
-        <div class="games">
-        <button class="game mint" data-game="powers">
-          <span class="game-icon" aria-hidden="true">²</span>
-          <span><strong>Potęgi i pierwiastki</strong><small>Matematyka · Kwadraty i pierwiastki kwadratowe.</small></span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </button>
-          <button class="game sky" data-game="geometry8">
-            <span class="game-icon" aria-hidden="true">📐</span>
-            <span><strong>Pitagoras, bryły i szanse</strong><small>Obliczaj boki trójkątów, parametry brył i prawdopodobieństwo prostych zdarzeń.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h4>Historia</h4>
-        <div class="games">
-          <button class="game peach" data-game="history8">
-            <span class="game-icon" aria-hidden="true">🏛️</span>
-            <span><strong>Polska i świat w XX wieku</strong><small>Porządkuj wydarzenia od II Rzeczypospolitej przez wojnę i PRL po przemiany demokratyczne.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h4>Geografia</h4>
-        <div class="games">
-          <button class="game mint" data-game="world8">
-            <span class="game-icon" aria-hidden="true">🌍</span>
-            <span><strong>Kontynenty i ich kontrasty</strong><small>Wyjaśniaj zjawiska zachodzące w Azji, Afryce, Amerykach, Australii i na obszarach polarnych.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h4>Biologia</h4>
-        <div class="games">
-          <button class="game mint" data-game="genetics8">
-            <span class="game-icon" aria-hidden="true">🌱</span>
-            <span><strong>Geny i ekosystemy</strong><small>Rozwiązuj proste krzyżówki genetyczne i poznawaj zależności w ekosystemach.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h4>Fizyka</h4>
-        <div class="games">
-          <button class="game sky" data-game="physics8">
-            <span class="game-icon" aria-hidden="true">💡</span>
-            <span><strong>Prąd, fale i światło</strong><small>Obliczaj wielkości elektryczne i częstotliwość oraz wyjaśniaj zjawiska optyczne.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h4>Chemia</h4>
-        <div class="games">
-          <button class="game lilac" data-game="chemistry8">
-            <span class="game-icon" aria-hidden="true">⚗️</span>
-            <span><strong>Chemia związków węgla</strong><small>Rozpoznawaj węglowodory, ich pochodne i związki obecne w żywności.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h4>Wiedza o społeczeństwie</h4>
-        <div class="games">
-          <button class="game peach" data-game="citizens8">
-            <span class="game-icon" aria-hidden="true">⚖️</span>
-            <span><strong>Obywatel w Polsce i Europie</strong><small>Poznaj prawa obywatela, samorząd, wybory i instytucje publiczne.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h4>Edukacja dla bezpieczeństwa</h4>
-        <div class="games">
-          <button class="game peach" data-game="safety8">
-            <span class="game-icon" aria-hidden="true">🩹</span>
-            <span><strong>Pierwsza pomoc i alarm</strong><small>Przećwicz rozpoznawanie zagrożenia, wezwanie pomocy i podstawowe reakcje świadka.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h4>Język angielski</h4>
-        <div class="games">
-          <button class="game lilac" data-game="english8">
-            <span class="game-icon" aria-hidden="true">💬</span>
-            <span><strong>English w tekstach i dialogach</strong><small>Czytaj angielskie wiadomości, ogłoszenia i dialogi oraz reaguj w codziennych sytuacjach.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h4>Informatyka</h4>
-        <div class="games">
-          <button class="game sky" data-game="data8">
-            <span class="game-icon" aria-hidden="true">💻</span>
-            <span><strong>Od danych do wyniku</strong><small>Przetwarzaj listy liczb, przewiduj wyniki programów i obliczaj wartości formuł.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <h4>Edukacja zdrowotna</h4>
-        <div class="games">
-          <button class="game mint" data-game="health8">
-            <span class="game-icon" aria-hidden="true">🍎</span>
-            <span><strong>Zdrowie, odpoczynek i wsparcie</strong><small>Ćwicz wybory związane ze snem, stresem, relacjami, ruchem i informacjami o zdrowiu.</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
+        <section class="school-class" id="klasa-1" aria-labelledby="klasa-1-title">
+          <h3 id="klasa-1-title">Klasa 1</h3>
+          <section class="school-subject" aria-labelledby="klasa-1-przedmiot-1">
+            <h4 id="klasa-1-przedmiot-1">Edukacja polonistyczna</h4>
+            <div class="games">
+              <a class="game sky" data-game="reading" href="czytanie-i-alfabet/">
+                <span class="game-icon" aria-hidden="true">🔤</span>
+                <span><strong>Czytanie i alfabet</strong><small>Poznawaj litery drukowane i pisane, składaj głoski i dziel wyrazy na sylaby.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="game peach" data-game="writing" href="pisanie-w-liniaturze/">
+                <span class="game-icon" aria-hidden="true">✍️</span>
+                <span><strong>Pisanie w liniaturze</strong><small>Pisz litery po śladzie i samodzielnie. Przepisuj wyrazy i krótkie zdania.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="game mint" data-game="language" href="swiadomosc-jezykowa/">
+                <span class="game-icon" aria-hidden="true">💬</span>
+                <span><strong>Świadomość językowa</strong><small>Rozróżniaj głoski, litery i dwuznaki. Ćwicz wielkie litery w imionach i zdaniach.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="game lilac" data-game="listening" href="sluchanie-i-mowienie/">
+                <span class="game-icon" aria-hidden="true">🎧</span>
+                <span><strong>Słuchanie i mówienie</strong><small>Słuchaj poleceń, opowiadań i fragmentów o pierwszych lekturach. Ćwicz pełne zdania.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+          <section class="school-subject" aria-labelledby="klasa-1-przedmiot-2">
+            <h4 id="klasa-1-przedmiot-2">Edukacja matematyczna</h4>
+            <div class="games">
+              <a class="game lemon" data-game="numbers" href="liczby-i-dzialania/">
+                <span class="game-icon" aria-hidden="true">🔢</span>
+                <span><strong>Liczby i działania</strong><small>Licz w przód i wspak do 20, porównuj zbiory oraz dodawaj i odejmuj.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="game sky" data-game="shapes" href="geometria-i-przestrzen/">
+                <span class="game-icon" aria-hidden="true">🔺</span>
+                <span><strong>Geometria i przestrzeń</strong><small>Rozpoznawaj kierunki i figury. Uzupełniaj lustrzane odbicia.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="game mint" data-game="measures" href="pomiary-praktyczne/">
+                <span class="game-icon" aria-hidden="true">📏</span>
+                <span><strong>Pomiary i obliczenia praktyczne</strong><small>Czytaj linijkę i zegar. Porównuj masę, licz monety i porządkuj kalendarz.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+          <section class="school-subject" aria-labelledby="klasa-1-przedmiot-3">
+            <h4 id="klasa-1-przedmiot-3">Edukacja przyrodnicza i społeczna</h4>
+            <div class="games">
+              <a class="game mint" data-game="nature" href="srodowisko-i-pory-roku/">
+                <span class="game-icon" aria-hidden="true">🌿</span>
+                <span><strong>Środowisko i pory roku</strong><small>Poznawaj rośliny i zwierzęta, pogodę oraz zasady dbania o przyrodę.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="game peach" data-game="safety" href="bezpieczenstwo/">
+                <span class="game-icon" aria-hidden="true">🚦</span>
+                <span><strong>Bezpieczeństwo</strong><small>Poznaj numer alarmowy, znaki drogowe i zasady bezpiecznego przechodzenia przez jezdnię.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="game lilac" data-game="community" href="relacje-i-tozsamosc/">
+                <span class="game-icon" aria-hidden="true">🤝</span>
+                <span><strong>Relacje i tożsamość</strong><small>Ćwicz współpracę i zasady w klasie. Rozpoznawaj flagę, godło i hymn Polski.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+        </section>
+        <section class="school-class" id="klasa-2" aria-labelledby="klasa-2-title">
+          <h3 id="klasa-2-title">Klasa 2</h3>
+          <section class="school-subject" aria-labelledby="klasa-2-przedmiot-1">
+            <h4 id="klasa-2-przedmiot-1">Edukacja polonistyczna</h4>
+            <div class="games">
+              <a class="game sky" data-game="texts2" href="czytanie-i-sluchanie/">
+                <span class="game-icon" aria-hidden="true">📖</span>
+                <span><strong>Czytanie i słuchanie</strong><small>Czytaj na głos lub po cichu, odsłuchuj opowiadania i odpowiadaj na pytania o tekst.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="game peach" data-game="writing2" href="pisanie-i-kaligrafia/">
+                <span class="game-icon" aria-hidden="true">✒️</span>
+                <span><strong>Pisanie i kaligrafia</strong><small>Ćwicz pismo w liniaturze oraz przepisywanie zdań, zapis z pamięci i dyktando.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="game mint" data-game="composition2" href="formy-wypowiedzi/">
+                <span class="game-icon" aria-hidden="true">📝</span>
+                <span><strong>Formy wypowiedzi</strong><small>Napisz krótkie opowiadanie, opis, życzenia lub list i porównaj tekst z przykładem.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="game lilac" data-game="spelling2" href="ortografia-i-gramatyka/">
+                <span class="game-icon" aria-hidden="true">🔤</span>
+                <span><strong>Ortografia i gramatyka</strong><small>Ćwicz ó i u, rz i ż, ch i h, wielkie litery oraz podstawowe części mowy.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+          <section class="school-subject" aria-labelledby="klasa-2-przedmiot-2">
+            <h4 id="klasa-2-przedmiot-2">Edukacja matematyczna</h4>
+            <div class="games">
+            <a class="game mint" data-game="addition" href="dodawanie-i-odejmowanie/">
+              <span class="game-icon" aria-hidden="true">➕</span>
+              <span><strong>Dodawanie i odejmowanie</strong><small>Matematyka · Liczenie w pamięci w zakresie 100.</small></span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+              <a class="game mint" data-game="multiply2" href="mnozenie-i-dzielenie/">
+                <span class="game-icon" aria-hidden="true">✖️</span>
+                <span><strong>Mnożenie i dzielenie</strong><small>Zamieniaj powtarzające się dodawanie na mnożenie i dziel przedmioty po równo.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="game sky" data-game="wordproblems2" href="zadania-tekstowe/">
+                <span class="game-icon" aria-hidden="true">🧮</span>
+                <span><strong>Zadania tekstowe</strong><small>Rozwiązuj zadania z treścią. Zapisz działanie i wpisz odpowiedź.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="game peach" data-game="practical2" href="obliczenia-praktyczne/">
+                <span class="game-icon" aria-hidden="true">🕒</span>
+                <span><strong>Obliczenia praktyczne</strong><small>Odczytuj zegar i kalendarz, licz złote i grosze oraz przeliczaj miary.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="game lemon" data-game="geometry2" href="geometria-klasa-2/">
+                <span class="game-icon" aria-hidden="true">📐</span>
+                <span><strong>Geometria</strong><small>Rozpoznawaj koło, trójkąt, kwadrat i prostokąt. Rysuj odcinki między punktami.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+          <section class="school-subject" aria-labelledby="klasa-2-przedmiot-3">
+            <h4 id="klasa-2-przedmiot-3">Edukacja przyrodnicza i społeczna</h4>
+            <div class="games">
+              <a class="game mint" data-game="nature2" href="swiat-przyrody/">
+                <span class="game-icon" aria-hidden="true">🌳</span>
+                <span><strong>Świat przyrody</strong><small>Poznawaj budowę roślin, pory roku i zwierzęta lasu, łąki i pola.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="game sky" data-game="health2" href="ekologia-i-zdrowie/">
+                <span class="game-icon" aria-hidden="true">♻️</span>
+                <span><strong>Ekologia i zdrowie</strong><small>Ćwicz segregację odpadów, ochronę przyrody, zdrowe odżywianie i higienę.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="game lilac" data-game="citizenship2" href="spoleczenstwo-i-bezpieczenstwo/">
+                <span class="game-icon" aria-hidden="true">🚦</span>
+                <span><strong>Społeczeństwo i bezpieczeństwo</strong><small>Poznaj prawa i obowiązki ucznia, zasady ruchu, numery alarmowe i symbole Polski.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+        </section>
+        <section class="school-class" id="klasa-3" aria-labelledby="klasa-3-title">
+          <h3 id="klasa-3-title">Klasa 3</h3>
+          <section class="school-subject" aria-labelledby="klasa-3-przedmiot-1">
+            <h4 id="klasa-3-przedmiot-1">Edukacja polonistyczna</h4>
+            <div class="games">
+              <a class="game sky" data-game="reading3" href="czytanie-i-praca-z-tekstem/">
+                <span class="game-icon" aria-hidden="true">📖</span>
+                <span><strong>Czytanie i praca z tekstem</strong><small>Czytaj ze zrozumieniem i wskaż bohaterów, miejsce, czas oraz kolejność zdarzeń.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="game peach" data-game="writing3" href="pisanie-i-redagowanie/">
+                <span class="game-icon" aria-hidden="true">✍️</span>
+                <span><strong>Pisanie i redagowanie</strong><small>Ćwicz dyktanda, zapis z pamięci oraz samodzielne tworzenie dłuższych tekstów.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="game lilac" data-game="grammar3" href="gramatyka-i-ortografia-klasa-3/">
+                <span class="game-icon" aria-hidden="true">🔤</span>
+                <span><strong>Gramatyka i ortografia</strong><small>Rozpoznawaj części mowy i ćwicz alfabet, sylaby, pisownię oraz interpunkcję.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+          <section class="school-subject" aria-labelledby="klasa-3-przedmiot-2">
+            <h4 id="klasa-3-przedmiot-2">Edukacja matematyczna</h4>
+            <div class="games">
+            <a class="game lilac" data-game="times" href="tabliczka-mnozenia/">
+              <span class="game-icon" aria-hidden="true">✖️</span>
+              <span><strong>Tabliczka mnożenia</strong><small>Matematyka · Mnożenie i dzielenie w zakresie 100.</small></span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+              <a class="game mint" data-game="numbers3" href="liczby-do-1000/">
+                <span class="game-icon" aria-hidden="true">🔢</span>
+                <span><strong>Liczby i działania do 1000</strong><small>Licz do 1000, ćwicz dodawanie, odejmowanie, dzielenie i równania z x.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="game sky" data-game="problems3" href="wieloetapowe-zadania-tekstowe/">
+                <span class="game-icon" aria-hidden="true">🧮</span>
+                <span><strong>Wieloetapowe zadania tekstowe</strong><small>Rozwiąż zadanie w kilku krokach. Wpisz obliczenia oraz wynik.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="game lemon" data-game="practical3" href="geometria-i-praktyczne-obliczenia/">
+                <span class="game-icon" aria-hidden="true">📐</span>
+                <span><strong>Geometria i praktyczne obliczenia</strong><small>Rozpoznawaj figury, licz ich obwody i ćwicz obliczenia z życia codziennego.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+          <section class="school-subject" aria-labelledby="klasa-3-przedmiot-3">
+            <h4 id="klasa-3-przedmiot-3">Edukacja przyrodnicza i społeczna</h4>
+            <div class="games">
+              <a class="game mint" data-game="nature3" href="przyroda-i-ekologia/">
+                <span class="game-icon" aria-hidden="true">🌍</span>
+                <span><strong>Przyroda i ekologia</strong><small>Poznaj ekosystemy, pogodę, Układ Słoneczny i zasady ochrony przyrody.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="game peach" data-game="health3" href="czlowiek-i-zdrowie/">
+                <span class="game-icon" aria-hidden="true">🍎</span>
+                <span><strong>Człowiek i zdrowie</strong><small>Poznaj podstawy działania organizmu, zdrowe nawyki i numery alarmowe.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="game sky" data-game="poland3" href="geografia-i-historia-polski/">
+                <span class="game-icon" aria-hidden="true">🗺️</span>
+                <span><strong>Geografia i historia Polski</strong><small>Rozpoznaj rzeki, góry i krainy na mapie. Powtórz ważne wydarzenia i symbole narodowe.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+        </section>
+        <section class="school-class" id="klasa-4" aria-labelledby="klasa-4-title">
+          <h3 id="klasa-4-title">Klasa 4</h3>
+          <p class="curriculum-note">Gry ćwiczą wybrane wymagania nowej podstawy obowiązującej w klasie IV od roku szkolnego 2026/2027. Wiele wymagań jest wspólnych dla klas IV–VI, a kolejność tematów zależy od programu szkoły. <a href="https://eli.gov.pl/eli/DU/2026/378/ogl">Podstawa programowa</a> · <a href="https://eli.gov.pl/eli/DU/2026/958/ogl">Zmiana rozporządzenia</a></p>
+          <section class="school-subject" aria-labelledby="klasa-4-przedmiot-1">
+            <h4 id="klasa-4-przedmiot-1">Język polski</h4>
+            <div class="games">
+              <a class="game sky" data-game="texts4" href="detektyw-tekstu/">
+                <span class="game-icon" aria-hidden="true">📚</span>
+                <span><strong>Detektyw tekstu</strong><small>Odczytuj opowiadania, wiersz i ogłoszenie. Oddzielaj fakty, znaczenia i fikcję.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="game peach" data-game="language4" href="polski-w-praktyce/">
+                <span class="game-icon" aria-hidden="true">✍️</span>
+                <span><strong>Polski w praktyce</strong><small>Rozpoznawaj części mowy i zdania. Ćwicz przypadki, pisownię i interpunkcję.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+          <section class="school-subject" aria-labelledby="klasa-4-przedmiot-2">
+            <h4 id="klasa-4-przedmiot-2">Matematyka</h4>
+            <div class="games">
+            <a class="game sky" data-game="order" href="kolejnosc-dzialan/">
+              <span class="game-icon" aria-hidden="true">🧮</span>
+              <span><strong>Kolejność działań</strong><small>Matematyka · Nawiasy, mnożenie i ułamki.</small></span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="game mint" data-game="units" href="mistrz-jednostek/">
+              <span class="game-icon" aria-hidden="true">📏</span>
+              <span><strong>Mistrz jednostek</strong><small>Matematyka · Zamiana jednostek masy i długości.</small></span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+              <a class="game mint" data-game="naturals4" href="liczby-reszty-i-znaki-rzymskie/">
+                <span class="game-icon" aria-hidden="true">🔢</span>
+                <span><strong>Liczby, reszty i znaki rzymskie</strong><small>Odczytuj liczby rzymskie, zaokrąglaj i sprawdzaj resztę z dzielenia.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="game lilac" data-game="fractions4" href="pracownia-ulamkow/">
+                <span class="game-icon" aria-hidden="true">🟪</span>
+                <span><strong>Pracownia ułamków</strong><small>Odczytuj ułamki z ilustracji, porównuj je, rozszerzaj i dodawaj.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+          <section class="school-subject" aria-labelledby="klasa-4-przedmiot-3">
+            <h4 id="klasa-4-przedmiot-3">Historia</h4>
+            <div class="games">
+              <a class="game lemon" data-game="history4" href="os-czasu-i-zrodla/">
+                <span class="game-icon" aria-hidden="true">⏳</span>
+                <span><strong>Oś czasu i źródła</strong><small>Uporządkuj daty, zamień rok na wiek i oceń źródło historyczne.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+          <section class="school-subject" aria-labelledby="klasa-4-przedmiot-4">
+            <h4 id="klasa-4-przedmiot-4">Przyroda</h4>
+            <div class="games">
+              <a class="game mint" data-game="nature4" href="badacz-przyrody-i-mapy/">
+                <span class="game-icon" aria-hidden="true">🧭</span>
+                <span><strong>Badacz przyrody i mapy</strong><small>Korzystaj z planu, dobieraj narzędzia i ucz się obserwować najbliższe otoczenie.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+          <section class="school-subject" aria-labelledby="klasa-4-przedmiot-5">
+            <h4 id="klasa-4-przedmiot-5">Język obcy nowożytny · angielski</h4>
+            <div class="games">
+              <a class="game sky" data-game="english4" href="english-na-co-dzien/">
+                <span class="game-icon" aria-hidden="true">🇬🇧</span>
+                <span><strong>English na co dzień</strong><small>Rozumiej krótkie angielskie wypowiedzi o szkole, domu i codziennych zajęciach.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+          <section class="school-subject" aria-labelledby="klasa-4-przedmiot-6">
+            <h4 id="klasa-4-przedmiot-6">Informatyka</h4>
+            <div class="games">
+              <a class="game lilac" data-game="coding4" href="zaprogramuj-robota/">
+                <span class="game-icon" aria-hidden="true">🤖</span>
+                <span><strong>Zaprogramuj robota</strong><small>Przewiduj ruch robota na planszy i poznaj zasady bezpiecznego korzystania z sieci.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+          <section class="school-subject" aria-labelledby="klasa-4-przedmiot-7">
+            <h4 id="klasa-4-przedmiot-7">Muzyka i plastyka</h4>
+            <div class="games">
+              <a class="game peach" data-game="music4" href="rytm-i-dzwiek/">
+                <span class="game-icon" aria-hidden="true">♫</span>
+                <span><strong>Rytm i dźwięk</strong><small>Rozpoznawaj tempo, dynamikę, wartości nut i metrum.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="game sky" data-game="art4" href="pracownia-plastyczna/">
+                <span class="game-icon" aria-hidden="true">🎨</span>
+                <span><strong>Pracownia plastyczna</strong><small>Rozpoznawaj kompozycję, kontrast, techniki oraz plany na obrazie.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+          <section class="school-subject" aria-labelledby="klasa-4-przedmiot-8">
+            <h4 id="klasa-4-przedmiot-8">Zajęcia praktyczno-techniczne</h4>
+            <div class="games">
+              <a class="game lemon" data-game="tech4" href="projektant-w-pracowni/">
+                <span class="game-icon" aria-hidden="true">🛠️</span>
+                <span><strong>Projektant w pracowni</strong><small>Wybieraj materiały, planuj model i bezpiecznie organizuj pracę.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+        </section>
+        <section class="school-class" id="klasa-5" aria-labelledby="klasa-5-title">
+          <h3 id="klasa-5-title">Klasa 5</h3>
+          <p class="curriculum-note">Gry ćwiczą wybrane wymagania klasy V w roku szkolnym 2026/2027. Dla większości przedmiotów obowiązuje podstawa z 2017 r. ze zmianami, a dla edukacji zdrowotnej obowiązują odrębne przepisy przejściowe. <a href="https://eli.gov.pl/eli/DU/2017/356/ogl">Podstawa z 2017 r.</a> · <a href="https://eli.gov.pl/eli/DU/2024/996/ogl">Zmiany z 2024 r.</a> · <a href="https://eli.gov.pl/eli/DU/2026/958/ogl">Przepisy przejściowe</a></p>
+          <section class="school-subject" aria-labelledby="klasa-5-przedmiot-1">
+            <h4 id="klasa-5-przedmiot-1">Język polski</h4>
+            <div class="games">
+            <a class="game peach" data-game="cases" href="mistrz-przypadkow/">
+              <span class="game-icon" aria-hidden="true">✍️</span>
+              <span><strong>Mistrz przypadków</strong><small>Polski · Odmiana rzeczownika przez przypadki.</small></span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+              <a class="game sky" data-game="myths5" href="mity-i-legendy/">
+                <span class="game-icon" aria-hidden="true">🏺</span>
+                <span><strong>Mity i legendy</strong><small>Czytaj opowieści o Ikarze, Tezeuszu, Syzyfie i smoku wawelskim.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="game peach" data-game="writing5" href="pisz-jak-autor/">
+                <span class="game-icon" aria-hidden="true">✍️</span>
+                <span><strong>Pisz jak autor</strong><small>Napisz opis, opowiadanie z dialogiem, ogłoszenie lub zaproszenie.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+          <section class="school-subject" aria-labelledby="klasa-5-przedmiot-2">
+            <h4 id="klasa-5-przedmiot-2">Matematyka</h4>
+            <div class="games">
+              <a class="game mint" data-game="decimals5" href="ulamki-zwykle-i-dziesietne/">
+                <span class="game-icon" aria-hidden="true">🧮</span>
+                <span><strong>Ułamki zwykłe i dziesiętne</strong><small>Zamieniaj ułamki, porównuj je i wykonuj działania na liczbach dziesiętnych.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="game lilac" data-game="geometry5" href="katy-pola-i-bryly/">
+                <span class="game-icon" aria-hidden="true">📐</span>
+                <span><strong>Kąty, pola i bryły</strong><small>Rozpoznawaj kąty, obliczaj pola i obwody oraz objętość prostopadłościanu.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+          <section class="school-subject" aria-labelledby="klasa-5-przedmiot-3">
+            <h4 id="klasa-5-przedmiot-3">Historia</h4>
+            <div class="games">
+              <a class="game lemon" data-game="history5" href="od-starozytnosci-do-sredniowiecza/">
+                <span class="game-icon" aria-hidden="true">🏛️</span>
+                <span><strong>Od starożytności do średniowiecza</strong><small>Poznaj Egipt, Grecję i Rzym, życie w średniowieczu oraz początki Polski.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+          <section class="school-subject" aria-labelledby="klasa-5-przedmiot-4">
+            <h4 id="klasa-5-przedmiot-4">Biologia</h4>
+            <div class="games">
+              <a class="game mint" data-game="biology5" href="komorki-rosliny-i-grzyby/">
+                <span class="game-icon" aria-hidden="true">🌱</span>
+                <span><strong>Komórki, rośliny i grzyby</strong><small>Poznaj budowę komórki, fotosyntezę, funkcje organów roślin i rolę grzybów.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+          <section class="school-subject" aria-labelledby="klasa-5-przedmiot-5">
+            <h4 id="klasa-5-przedmiot-5">Geografia</h4>
+            <div class="games">
+              <a class="game sky" data-game="poland5" href="krajobrazy-polski/">
+                <span class="game-icon" aria-hidden="true">🗺️</span>
+                <span><strong>Krajobrazy Polski</strong><small>Dopasuj polskie krainy do mapy i charakterystycznych cech krajobrazu.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="game mint" data-game="world5" href="krajobrazy-swiata/">
+                <span class="game-icon" aria-hidden="true">🌍</span>
+                <span><strong>Krajobrazy świata</strong><small>Powtórz kontynenty i oceany, równik oraz cechy tajgi, tundry, sawanny i innych stref.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+          <section class="school-subject" aria-labelledby="klasa-5-przedmiot-6">
+            <h4 id="klasa-5-przedmiot-6">Język obcy nowożytny · angielski</h4>
+            <div class="games">
+              <a class="game sky" data-game="english5" href="english-w-podrozy/">
+                <span class="game-icon" aria-hidden="true">🇬🇧</span>
+                <span><strong>English w podróży</strong><small>Czytaj i odsłuchuj angielskie zdania o podróży, zakupach i życiu codziennym.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+          <section class="school-subject" aria-labelledby="klasa-5-przedmiot-7">
+            <h4 id="klasa-5-przedmiot-7">Informatyka</h4>
+            <div class="games">
+              <a class="game lilac" data-game="informatics5" href="kod-i-arkusz/">
+                <span class="game-icon" aria-hidden="true">💻</span>
+                <span><strong>Kod i arkusz</strong><small>Przewiduj wynik pętli i warunków oraz czytaj proste formuły arkusza.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+          <section class="school-subject" aria-labelledby="klasa-5-przedmiot-8">
+            <h4 id="klasa-5-przedmiot-8">Edukacja zdrowotna</h4>
+            <div class="games">
+              <a class="game peach" data-game="health5" href="zdrowie-na-co-dzien/">
+                <span class="game-icon" aria-hidden="true">🍎</span>
+                <span><strong>Zdrowie na co dzień</strong><small>Ćwicz codzienne decyzje o ruchu, śnie, jedzeniu, ekranach i relacjach.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+        </section>
+        <section class="school-class" id="klasa-6" aria-labelledby="klasa-6-title">
+          <h3 id="klasa-6-title">Klasa 6</h3>
+          <p class="curriculum-note">Gry ćwiczą wybrane wymagania klasy VI w roku szkolnym 2026/2027. Dla większości przedmiotów obowiązuje podstawa z 2017 r. ze zmianami, a dla edukacji zdrowotnej obowiązują odrębne przepisy przejściowe. <a href="https://eli.gov.pl/eli/DU/2017/356/ogl">Podstawa z 2017 r.</a> · <a href="https://eli.gov.pl/eli/DU/2024/996/ogl">Zmiany z 2024 r.</a> · <a href="https://eli.gov.pl/eli/DU/2026/378/ogl">Harmonogram zmian</a> · <a href="https://eli.gov.pl/eli/DU/2026/958/ogl">Przepisy przejściowe</a></p>
+          <section class="school-subject" aria-labelledby="klasa-6-przedmiot-1">
+            <h4 id="klasa-6-przedmiot-1">Język polski</h4>
+            <div class="games">
+              <a class="game sky" data-game="texts6" href="czytam-i-interpretuje/">
+                <span class="game-icon" aria-hidden="true">📖</span>
+                <span><strong>Czytam i interpretuję</strong><small>Czytaj krótkie teksty i odkrywaj, co mówią narrator, bohaterowie i środki stylistyczne.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="game lilac" data-game="writing6" href="pisze-z-planem/">
+                <span class="game-icon" aria-hidden="true">✍️</span>
+                <span><strong>Piszę z planem</strong><small>Układaj wypowiedzi z planem i sprawdzaj je według podanych kryteriów.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+          <section class="school-subject" aria-labelledby="klasa-6-przedmiot-2">
+            <h4 id="klasa-6-przedmiot-2">Matematyka</h4>
+            <div class="games">
+            <a class="game sky" data-game="math" href="matematyczna-misja/">
+              <span class="game-icon" aria-hidden="true">🧮</span>
+              <span><strong>Matematyczna misja</strong><small>Matematyka · Powtórka ułamków, pól i działań.</small></span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+              <a class="game mint" data-game="integers6" href="liczby-calkowite/">
+                <span class="game-icon" aria-hidden="true">🌡️</span>
+                <span><strong>Liczby całkowite</strong><small>Porównuj liczby dodatnie i ujemne oraz trenuj działania na liczbach całkowitych.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="game sky" data-game="scale6" href="skala-pola-i-procenty/">
+                <span class="game-icon" aria-hidden="true">📐</span>
+                <span><strong>Skala, pola i procenty</strong><small>Obliczaj odległości w skali, pola figur, objętości i proste procenty.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+          <section class="school-subject" aria-labelledby="klasa-6-przedmiot-3">
+            <h4 id="klasa-6-przedmiot-3">Historia</h4>
+            <div class="games">
+              <a class="game peach" data-game="history6" href="od-renesansu-do-rozbiorow/">
+                <span class="game-icon" aria-hidden="true">🏰</span>
+                <span><strong>Od renesansu do rozbiorów</strong><small>Porządkuj wydarzenia od wielkich odkryć i renesansu po rozbiory Polski.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+          <section class="school-subject" aria-labelledby="klasa-6-przedmiot-4">
+            <h4 id="klasa-6-przedmiot-4">Biologia</h4>
+            <div class="games">
+              <a class="game mint" data-game="animals6" href="swiat-zwierzat/">
+                <span class="game-icon" aria-hidden="true">🐾</span>
+                <span><strong>Świat zwierząt</strong><small>Rozpoznawaj grupy bezkręgowców i kręgowców po ich budowie i trybie życia.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+          <section class="school-subject" aria-labelledby="klasa-6-przedmiot-5">
+            <h4 id="klasa-6-przedmiot-5">Geografia</h4>
+            <div class="games">
+              <a class="game sky" data-game="earth6" href="ziemia-w-ruchu/">
+                <span class="game-icon" aria-hidden="true">🌍</span>
+                <span><strong>Ziemia w ruchu i współrzędne</strong><small>Ćwicz odczytywanie współrzędnych oraz wyjaśniaj skutki obrotu i obiegu Ziemi.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="game mint" data-game="europe6" href="europa-i-sasiedzi-polski/">
+                <span class="game-icon" aria-hidden="true">🗺️</span>
+                <span><strong>Europa i sąsiedzi Polski</strong><small>Rozpoznawaj miejsca na mapie Europy i poznawaj sąsiadów Polski.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+          <section class="school-subject" aria-labelledby="klasa-6-przedmiot-6">
+            <h4 id="klasa-6-przedmiot-6">Język angielski</h4>
+            <div class="games">
+              <a class="game lilac" data-game="english6" href="english-w-codziennych-sytuacjach/">
+                <span class="game-icon" aria-hidden="true">💬</span>
+                <span><strong>English w codziennych sytuacjach</strong><small>Czytaj krótkie dialogi po angielsku i dobieraj odpowiedzi do codziennych sytuacji.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+          <section class="school-subject" aria-labelledby="klasa-6-przedmiot-7">
+            <h4 id="klasa-6-przedmiot-7">Informatyka</h4>
+            <div class="games">
+              <a class="game lilac" data-game="informatics6" href="dane-i-algorytmy/">
+                <span class="game-icon" aria-hidden="true">💻</span>
+                <span><strong>Dane i algorytmy</strong><small>Przewiduj działanie algorytmów i obliczaj wyniki prostych formuł arkusza.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+          <section class="school-subject" aria-labelledby="klasa-6-przedmiot-8">
+            <h4 id="klasa-6-przedmiot-8">Edukacja zdrowotna</h4>
+            <div class="games">
+              <a class="game peach" data-game="health6" href="zdrowe-nawyki-i-relacje/">
+                <span class="game-icon" aria-hidden="true">🍎</span>
+                <span><strong>Zdrowe nawyki i relacje</strong><small>Podejmuj decyzje o śnie, ruchu, jedzeniu, ekranach i relacjach.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+        </section>
+        <section class="school-class" id="klasa-7" aria-labelledby="klasa-7-title">
+          <h3 id="klasa-7-title">Klasa 7</h3>
+          <p class="curriculum-note">Gry ćwiczą wybrane wymagania klasy VII w roku szkolnym 2026/2027. Dla większości przedmiotów obowiązuje podstawa z 2017 r. ze zmianami, a dla edukacji zdrowotnej obowiązują odrębne przepisy przejściowe. <a href="https://eli.gov.pl/eli/DU/2017/356/ogl">Podstawa z 2017 r.</a> · <a href="https://eli.gov.pl/eli/DU/2024/996/ogl">Zmiany z 2024 r.</a> · <a href="https://eli.gov.pl/eli/DU/2026/378/ogl">Harmonogram zmian</a> · <a href="https://eli.gov.pl/eli/DU/2026/958/ogl">Przepisy przejściowe</a></p>
+          <section class="school-subject" aria-labelledby="klasa-7-przedmiot-1">
+            <h4 id="klasa-7-przedmiot-1">Język polski</h4>
+            <div class="games">
+              <a class="game lilac" data-game="literature7" href="lektury-i-jezyk/">
+                <span class="game-icon" aria-hidden="true">📚</span>
+                <span><strong>Lektury i język</strong><small>Sprawdź znajomość „Zemsty”, „Balladyny” i II części „Dziadów” oraz poćwicz analizę wypowiedzi.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+          <section class="school-subject" aria-labelledby="klasa-7-przedmiot-2">
+            <h4 id="klasa-7-przedmiot-2">Matematyka</h4>
+            <div class="games">
+            <a class="game sky" data-game="equations" href="rownania-z-x/">
+              <span class="game-icon" aria-hidden="true">⚖️</span>
+              <span><strong>Równania z x</strong><small>Matematyka · Równania z jedną niewiadomą.</small></span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+              <a class="game sky" data-game="algebra7" href="algebra-potegi-i-procenty/">
+                <span class="game-icon" aria-hidden="true">📐</span>
+                <span><strong>Algebra, potęgi i procenty</strong><small>Obliczaj wartości wyrażeń, upraszczaj potęgi, wyciągaj pierwiastki i licz procenty.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+          <section class="school-subject" aria-labelledby="klasa-7-przedmiot-3">
+            <h4 id="klasa-7-przedmiot-3">Historia</h4>
+            <div class="games">
+              <a class="game peach" data-game="history7" href="od-kongresu-wiedenskiego-do-niepodleglosci/">
+                <span class="game-icon" aria-hidden="true">🏛️</span>
+                <span><strong>Od kongresu wiedeńskiego do niepodległości</strong><small>Połącz wydarzenia XIX wieku z odzyskaniem przez Polskę niepodległości w 1918 roku.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+          <section class="school-subject" aria-labelledby="klasa-7-przedmiot-4">
+            <h4 id="klasa-7-przedmiot-4">Geografia</h4>
+            <div class="games">
+              <a class="game mint" data-game="poland7" href="polska-na-mapie/">
+                <span class="game-icon" aria-hidden="true">🗺️</span>
+                <span><strong>Polska na mapie</strong><small>Rozpoznawaj miasta wojewódzkie i poznawaj rzeki, klimat, ludność i gospodarkę Polski.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+          <section class="school-subject" aria-labelledby="klasa-7-przedmiot-5">
+            <h4 id="klasa-7-przedmiot-5">Biologia</h4>
+            <div class="games">
+              <a class="game peach" data-game="body7" href="czlowiek-od-srodka/">
+                <span class="game-icon" aria-hidden="true">🫀</span>
+                <span><strong>Człowiek od środka</strong><small>Sprawdź, jak działają narządy i jak współpracują układy organizmu człowieka.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+          <section class="school-subject" aria-labelledby="klasa-7-przedmiot-6">
+            <h4 id="klasa-7-przedmiot-6">Fizyka</h4>
+            <div class="games">
+              <a class="game sky" data-game="physics7" href="ruch-sily-i-gestosc/">
+                <span class="game-icon" aria-hidden="true">🚲</span>
+                <span><strong>Ruch, siły i gęstość</strong><small>Obliczaj prędkość, przyspieszenie, siłę wypadkową i gęstość.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+          <section class="school-subject" aria-labelledby="klasa-7-przedmiot-7">
+            <h4 id="klasa-7-przedmiot-7">Chemia</h4>
+            <div class="games">
+              <a class="game mint" data-game="chemistry7" href="atomy-i-roztwory/">
+                <span class="game-icon" aria-hidden="true">⚗️</span>
+                <span><strong>Atomy i roztwory</strong><small>Licz protony i neutrony, odczytuj wzory cząsteczek i obliczaj stężenie roztworów.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+          <section class="school-subject" aria-labelledby="klasa-7-przedmiot-8">
+            <h4 id="klasa-7-przedmiot-8">Język angielski</h4>
+            <div class="games">
+              <a class="game lilac" data-game="english7" href="english-w-rozmowie/">
+                <span class="game-icon" aria-hidden="true">💬</span>
+                <span><strong>English w rozmowie</strong><small>Czytaj po angielsku wiadomości i dialogi oraz reaguj w codziennych sytuacjach.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+          <section class="school-subject" aria-labelledby="klasa-7-przedmiot-9">
+            <h4 id="klasa-7-przedmiot-9">Informatyka</h4>
+            <div class="games">
+              <a class="game sky" data-game="algorithms7" href="algorytmy-i-arkusze/">
+                <span class="game-icon" aria-hidden="true">💻</span>
+                <span><strong>Algorytmy i arkusze</strong><small>Śledź pętle i warunki, rozpoznawaj sposoby wyszukiwania i obliczaj wyniki formuł.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+          <section class="school-subject" aria-labelledby="klasa-7-przedmiot-10">
+            <h4 id="klasa-7-przedmiot-10">Edukacja zdrowotna</h4>
+            <div class="games">
+              <a class="game peach" data-game="health7" href="zdrowie-decyzje-i-granice/">
+                <span class="game-icon" aria-hidden="true">🍎</span>
+                <span><strong>Zdrowie, decyzje i granice</strong><small>Przećwicz podejmowanie decyzji dotyczących odpoczynku, relacji i bezpieczeństwa w sieci.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+        </section>
+        <section class="school-class" id="klasa-8" aria-labelledby="klasa-8-title">
+          <h3 id="klasa-8-title">Klasa 8</h3>
+          <p class="curriculum-note">Gry ćwiczą wybrane wymagania klasy VIII w roku szkolnym 2026/2027. Dla większości przedmiotów obowiązuje podstawa z 2017 r. ze zmianami, a dla edukacji zdrowotnej obowiązują odrębne przepisy przejściowe. <a href="https://eli.gov.pl/eli/DU/2017/356/ogl">Podstawa z 2017 r.</a> · <a href="https://eli.gov.pl/eli/DU/2024/996/ogl">Zmiany z 2024 r.</a> · <a href="https://eli.gov.pl/eli/DU/2026/378/ogl">Harmonogram zmian</a> · <a href="https://eli.gov.pl/eli/DU/2026/958/ogl">Przepisy przejściowe</a></p>
+          <section class="school-subject" aria-labelledby="klasa-8-przedmiot-1">
+            <h4 id="klasa-8-przedmiot-1">Język polski</h4>
+            <div class="games">
+              <a class="game lilac" data-game="literature8" href="lektury-i-argumentacja/">
+                <span class="game-icon" aria-hidden="true">📚</span>
+                <span><strong>Lektury i argumentacja</strong><small>Powtórz lektury i ćwicz rozpoznawanie tezy, argumentu i wniosku.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+          <section class="school-subject" aria-labelledby="klasa-8-przedmiot-2">
+            <h4 id="klasa-8-przedmiot-2">Matematyka</h4>
+            <div class="games">
+            <a class="game mint" data-game="powers" href="potegi-i-pierwiastki/">
+              <span class="game-icon" aria-hidden="true">²</span>
+              <span><strong>Potęgi i pierwiastki</strong><small>Matematyka · Kwadraty i pierwiastki kwadratowe.</small></span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+              <a class="game sky" data-game="geometry8" href="pitagoras-bryly-i-szanse/">
+                <span class="game-icon" aria-hidden="true">📐</span>
+                <span><strong>Pitagoras, bryły i szanse</strong><small>Obliczaj boki trójkątów, parametry brył i prawdopodobieństwo prostych zdarzeń.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+          <section class="school-subject" aria-labelledby="klasa-8-przedmiot-3">
+            <h4 id="klasa-8-przedmiot-3">Historia</h4>
+            <div class="games">
+              <a class="game peach" data-game="history8" href="polska-i-swiat-w-xx-wieku/">
+                <span class="game-icon" aria-hidden="true">🏛️</span>
+                <span><strong>Polska i świat w XX wieku</strong><small>Porządkuj wydarzenia od II Rzeczypospolitej przez wojnę i PRL po przemiany demokratyczne.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+          <section class="school-subject" aria-labelledby="klasa-8-przedmiot-4">
+            <h4 id="klasa-8-przedmiot-4">Geografia</h4>
+            <div class="games">
+              <a class="game mint" data-game="world8" href="kontynenty-i-ich-kontrasty/">
+                <span class="game-icon" aria-hidden="true">🌍</span>
+                <span><strong>Kontynenty i ich kontrasty</strong><small>Wyjaśniaj zjawiska zachodzące w Azji, Afryce, Amerykach, Australii i na obszarach polarnych.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+          <section class="school-subject" aria-labelledby="klasa-8-przedmiot-5">
+            <h4 id="klasa-8-przedmiot-5">Biologia</h4>
+            <div class="games">
+              <a class="game mint" data-game="genetics8" href="geny-i-ekosystemy/">
+                <span class="game-icon" aria-hidden="true">🌱</span>
+                <span><strong>Geny i ekosystemy</strong><small>Rozwiązuj proste krzyżówki genetyczne i poznawaj zależności w ekosystemach.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+          <section class="school-subject" aria-labelledby="klasa-8-przedmiot-6">
+            <h4 id="klasa-8-przedmiot-6">Fizyka</h4>
+            <div class="games">
+              <a class="game sky" data-game="physics8" href="prad-fale-i-swiatlo/">
+                <span class="game-icon" aria-hidden="true">💡</span>
+                <span><strong>Prąd, fale i światło</strong><small>Obliczaj wielkości elektryczne i częstotliwość oraz wyjaśniaj zjawiska optyczne.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+          <section class="school-subject" aria-labelledby="klasa-8-przedmiot-7">
+            <h4 id="klasa-8-przedmiot-7">Chemia</h4>
+            <div class="games">
+              <a class="game lilac" data-game="chemistry8" href="chemia-zwiazkow-wegla/">
+                <span class="game-icon" aria-hidden="true">⚗️</span>
+                <span><strong>Chemia związków węgla</strong><small>Rozpoznawaj węglowodory, ich pochodne i związki obecne w żywności.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+          <section class="school-subject" aria-labelledby="klasa-8-przedmiot-8">
+            <h4 id="klasa-8-przedmiot-8">Wiedza o społeczeństwie</h4>
+            <div class="games">
+              <a class="game peach" data-game="citizens8" href="obywatel-w-polsce-i-europie/">
+                <span class="game-icon" aria-hidden="true">⚖️</span>
+                <span><strong>Obywatel w Polsce i Europie</strong><small>Poznaj prawa obywatela, samorząd, wybory i instytucje publiczne.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+          <section class="school-subject" aria-labelledby="klasa-8-przedmiot-9">
+            <h4 id="klasa-8-przedmiot-9">Edukacja dla bezpieczeństwa</h4>
+            <div class="games">
+              <a class="game peach" data-game="safety8" href="pierwsza-pomoc-i-alarm/">
+                <span class="game-icon" aria-hidden="true">🩹</span>
+                <span><strong>Pierwsza pomoc i alarm</strong><small>Przećwicz rozpoznawanie zagrożenia, wezwanie pomocy i podstawowe reakcje świadka.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+          <section class="school-subject" aria-labelledby="klasa-8-przedmiot-10">
+            <h4 id="klasa-8-przedmiot-10">Język angielski</h4>
+            <div class="games">
+              <a class="game lilac" data-game="english8" href="english-w-tekstach-i-dialogach/">
+                <span class="game-icon" aria-hidden="true">💬</span>
+                <span><strong>English w tekstach i dialogach</strong><small>Czytaj angielskie wiadomości, ogłoszenia i dialogi oraz reaguj w codziennych sytuacjach.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+          <section class="school-subject" aria-labelledby="klasa-8-przedmiot-11">
+            <h4 id="klasa-8-przedmiot-11">Informatyka</h4>
+            <div class="games">
+              <a class="game sky" data-game="data8" href="od-danych-do-wyniku/">
+                <span class="game-icon" aria-hidden="true">💻</span>
+                <span><strong>Od danych do wyniku</strong><small>Przetwarzaj listy liczb, przewiduj wyniki programów i obliczaj wartości formuł.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+          <section class="school-subject" aria-labelledby="klasa-8-przedmiot-12">
+            <h4 id="klasa-8-przedmiot-12">Edukacja zdrowotna</h4>
+            <div class="games">
+              <a class="game mint" data-game="health8" href="zdrowie-odpoczynek-i-wsparcie/">
+                <span class="game-icon" aria-hidden="true">🍎</span>
+                <span><strong>Zdrowie, odpoczynek i wsparcie</strong><small>Ćwicz wybory związane ze snem, stresem, relacjami, ruchem i informacjami o zdrowiu.</small></span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+        </section>
       </section>
       <nav class="game-guides" aria-labelledby="guides-title">
         <h2 id="guides-title">Zasady gier i czego uczą</h2>
@@ -864,7 +990,7 @@
       </nav>
     </section>
     <section id="play" hidden>
-      <button id="back" class="outline">← Wróć do gier</button>
+      <a id="back" class="outline" href="./">← Wróć do gier</a>
       <div class="board">
         <h1 id="game-title" tabindex="-1"></h1>
         <div class="game-settings">
