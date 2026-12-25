@@ -743,6 +743,21 @@ if (Object.hasOwn(titles, pageGame)) {
   }
 }
 
+const classNav = document.querySelector(".class-nav");
+if (classNav) {
+  function openClass(hash) {
+    const section = get(hash.slice(1));
+    if (section?.matches("details.school-class")) section.open = true;
+  }
+
+  openClass(location.hash);
+  window.addEventListener("hashchange", () => openClass(location.hash));
+  classNav.addEventListener("click", event => {
+    const link = event.target.closest("a");
+    if (link && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) openClass(link.hash);
+  });
+}
+
 async function showVisitCount() {
   try {
     const { visits } = await rankingApi({ action: "visit" });
