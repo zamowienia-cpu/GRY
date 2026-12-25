@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Szachy z Babcią i Dziadkiem | Fabryka Gier</title>
+  <meta name="description" content="Darmowa gra bez reklam. Klasyczne szachy dla dwóch osób na jednym ekranie. Zagraj w Dzień Babci i Dziadka.">
+  <link rel="canonical" href="https://fajnafabryka.pl/gry/szachy/">
+  <link rel="stylesheet" href="../style.css?v=25">
+  <link rel="stylesheet" href="../rodzinne-plansze.css?v=1">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Szachy z Babcią i Dziadkiem", "url": "https://fajnafabryka.pl/gry/szachy/", "description": "Darmowa gra bez reklam. Klasyczne szachy dla dwóch osób na jednym ekranie. Zagraj w Dzień Babci i Dziadka.", "inLanguage": "pl", "gamePlatform": "Przeglądarka", "isAccessibleForFree": true}</script>
+  <script type="module" src="../rodzinne-plansze.js?v=1"></script>
+</head>
+<body data-board-game="chess">
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="../"><img src="../logo.svg" width="40" height="56" alt=""><span>Fabryka Gier</span></a>
+      <a class="outline" href="../">Wszystkie gry</a>
+    </div>
+  </header>
+  <aside class="wrap sponsor-banner" aria-label="Sponsor Fabryki Gier">
+    <p>Sponsorem platformy jest <strong>Fajnafabryka.pl</strong>. Dzięki temu wszystkie gry są w pełni darmowe i bez reklam.</p>
+    <a class="outline" href="https://fajnafabryka.pl/" rel="sponsored">Przejdź do sklepu sponsora</a>
+  </aside>
+  <main class="wrap">
+    <section class="family-match">
+      <h1><span aria-hidden="true">♥</span> Szachy z Babcią i Dziadkiem</h1>
+      <p>Klasyczne szachy dla dwóch osób na jednym ekranie.</p>
+      <div class="family-controls">
+        <p id="match-status" role="status"></p>
+        <button id="new-match" class="outline" type="button">Nowa partia</button>
+      </div>
+      <div class="family-board" role="group" aria-label="Plansza 8 na 8"></div>
+      <details class="family-rules">
+        <summary>Zasady gry</summary>
+        <p>Wybierz figurę i zaznaczone pole. Zaczynają białe. Obowiązują szach, mat, roszada, bicie w przelocie i promocja piona. Gra rozpoznaje także pat i inne typowe remisy.</p>
+        <p>Wybierz pionek lub figurę, a potem pole docelowe. Klawiaturą poruszaj się po planszy strzałkami. Enter lub spacja wybierają pole.</p>
+      </details>
+      <noscript><p>Włącz JavaScript, aby zagrać.</p></noscript>
+    </section>
+  </main>
+  <dialog id="promotion" aria-labelledby="promotion-title">
+    <h2 id="promotion-title">Na jaką figurę zamieniasz piona?</h2>
+    <form method="dialog" class="promotion-options">
+      <button class="outline" value="q">Hetman</button>
+      <button class="outline" value="r">Wieża</button>
+      <button class="outline" value="b">Goniec</button>
+      <button class="outline" value="n">Skoczek</button>
+    </form>
+  </dialog>
+  <footer class="wrap">by Agatka i Olcia</footer>
+</body>
+</html>
