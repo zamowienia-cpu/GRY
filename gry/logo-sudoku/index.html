@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Logo Sudoku | Fabryka Gier</title>
+  <meta name="description" content="Darmowe obrazkowe sudoku bez reklam. Ułóż logo Fajnej Fabryki na planszy 4 × 4 lub 6 × 6.">
+  <link rel="canonical" href="https://fajnafabryka.pl/gry/logo-sudoku/">
+  <link rel="stylesheet" href="../style.css?v=25">
+  <link rel="stylesheet" href="../logo-sudoku.css?v=1">
+  <script src="../logo-sudoku.js?v=1" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Logo Sudoku","url":"https://fajnafabryka.pl/gry/logo-sudoku/","inLanguage":"pl","gamePlatform":"Przeglądarka","isAccessibleForFree":true}</script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="../"><img src="../logo.svg" width="40" height="56" alt=""><span>Fabryka Gier</span></a>
+      <a class="outline" href="../">Wszystkie gry</a>
+    </div>
+  </header>
+  <aside class="wrap sponsor-banner" aria-label="Sponsor Fabryki Gier">
+    <p>Sponsorem platformy jest <strong>Fajnafabryka.pl</strong>. Dzięki temu wszystkie gry są w pełni darmowe i bez reklam.</p>
+    <a class="outline" href="https://fajnafabryka.pl/" rel="sponsored">Przejdź do sklepu sponsora</a>
+  </aside>
+  <main class="wrap">
+    <section class="logo-sudoku">
+      <h1>Logo Sudoku</h1>
+      <p>Uzupełnij planszę tak, aby każdy numer logo pojawił się raz w każdym wierszu, każdej kolumnie i każdym bloku z grubą obwódką.</p>
+      <div class="logo-tools">
+        <label for="logo-size">Plansza</label>
+        <select id="logo-size">
+          <option value="4">4 × 4</option>
+          <option value="6">6 × 6</option>
+        </select>
+        <button id="logo-new" class="outline" type="button">Nowa plansza</button>
+      </div>
+      <div class="logo-board" role="group"></div>
+      <div class="logo-palette" role="group" aria-label="Logo do wstawienia"></div>
+      <div class="logo-tools">
+        <button id="logo-erase" class="outline" type="button">Wyczyść pole</button>
+        <button id="logo-check" class="outline" type="button">Sprawdź powtórzenia</button>
+      </div>
+      <p id="logo-status" role="status"></p>
+      <noscript><p>Włącz JavaScript, aby zagrać.</p></noscript>
+    </section>
+  </main>
+  <footer class="wrap">by Agatka i Olcia</footer>
+</body>
+</html>
